@@ -8,7 +8,18 @@ interface Props {
 
 const { risk } = Astro.props;
 const score = Math.max(0, Math.min(100, Math.round(risk.composite_score)));
-const pillars = normalizePillars(risk);
+const pillarRows = normalizePillars(risk).map((pillar) => {
+  const pScore = Math.max(0, Math.min(100, Math.round(pillar.sub_score)));
+  const weightPct = pillar.weight <= 1 ? Math.round(pillar.weight * 100) : Math.round(pillar.weight);
+  const barColor =
+    pScore <= 35 ? 'bg-emerald-600' : pScore <= 65 ? 'bg-amber-500' : 'bg-rose-600';
+  return {
+    ...pillar,
+    pScore,
+    weightPct,
+    barColor,
+  };
+});
 
 // Semi-circle SVG geometry (180 degrees from left 180deg to right 0deg)
 // Center (150, 145), radius 115
@@ -162,31 +173,25 @@ const deltaFormatted =
         </div>
 
         <div class="space-y-3">
-          {pillars.map((pillar) => {
-            const pScore = Math.max(0, Math.min(100, Math.round(pillar.sub_score)));
-            const weightPct = pillar.weight <= 1 ? Math.round(pillar.weight * 100) : Math.round(pillar.weight);
-            const barColor =
-              pScore <= 35 ? 'bg-emerald-600' : pScore <= 65 ? 'bg-amber-500' : 'bg-rose-600';
-            return (
-              <div>
-                <div class="flex items-center justify-between text-xs mb-1">
-                  <span class="font-medium text-slate-700">
-                    {pillar.labelZh}
-                    <span class="text-slate-400 font-normal ml-1.5">權重 {weightPct}%</span>
-                  </span>
-                  <span class="font-mono tabular-nums font-semibold text-ink">{pScore} / 100</span>
-                </div>
-                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                  <div class:list={['h-full rounded-full', barColor]} style={`width: ${pScore}%`} />
-                </div>
-                {pillar.summary_zh && (
-                  <div class="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
-                    {pillar.summary_zh}
-                  </div>
-                )}
+          {pillarRows.map((pillar) => (
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-medium text-slate-700">
+                  {pillar.labelZh}
+                  <span class="text-slate-400 font-normal ml-1.5">權重 {pillar.weightPct}%</span>
+                </span>
+                <span class="font-mono tabular-nums font-semibold text-ink">{pillar.pScore} / 100</span>
               </div>
-            );
-          })}
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class:list={['h-full rounded-full', pillar.barColor]} style={`width: ${pillar.pScore}%`} />
+              </div>
+              {pillar.summary_zh && (
+                <div class="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
+                  {pillar.summary_zh}
+                </div>
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </div>

@@ -21,6 +21,7 @@ const zoneText =
     : riskZoneAtPublish === 'RED'
       ? '高風險防禦'
       : '中性震盪';
+const hasTags = tags.length > 0;
 ---
 
 <BaseLayout
@@ -57,7 +58,7 @@ const zoneText =
         <p class="text-base text-slate-600 leading-relaxed">{subtitle}</p>
       )}
 
-      {tags.length > 0 && (
+      {hasTags && (
         <div class="flex flex-wrap gap-2 pt-1">
           {tags.map((tag) => (
             <span class="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded">#{tag}</span>

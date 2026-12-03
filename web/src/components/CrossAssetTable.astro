@@ -27,6 +27,23 @@ function getChgClass(val: number): string {
   if (val < 0) return 'text-rose-700 bg-rose-50/70';
   return 'text-slate-600 bg-slate-50';
 }
+
+const assetRows = assets.map((item) => {
+  const isYield = item.id === 'us10y' || item.ticker === '^TNX';
+  const bpsText =
+    isYield && typeof item.daily_chg_bps === 'number'
+      ? `${item.daily_chg_bps > 0 ? '+' : ''}${item.daily_chg_bps.toFixed(1)} bps`
+      : null;
+  return {
+    ...item,
+    closeText: formatClose(item),
+    dailyText: formatPct(item.daily_chg_pct, item.formatted?.daily),
+    dailyClass: getChgClass(item.daily_chg_pct),
+    weeklyText: formatPct(item.weekly_chg_pct, item.formatted?.weekly),
+    weeklyClass: getChgClass(item.weekly_chg_pct),
+    bpsText,
+  };
+});
 ---
 
 <section id="cross-asset" class="bg-white border border-slate-200/90 rounded-lg shadow-sm overflow-hidden">
@@ -56,49 +73,46 @@ function getChgClass(val: number): string {
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100 text-sm">
-        {assets.map((item) => {
-          const isYield = item.id === 'us10y' || item.ticker === '^TNX';
-          return (
-            <tr class="hover:bg-slate-50/80 transition-colors">
-              <td class="py-3 px-4 sm:px-6">
-                <div class="font-medium text-ink flex items-center gap-2">
-                  <span>{item.name_zh}</span>
-                  {item.is_holiday_carry && (
-                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-normal">休市沿用</span>
-                  )}
-                </div>
-                <div class="text-xs text-slate-400">
-                  {item.name_en} <span class="font-mono ml-1">({item.ticker})</span>
-                </div>
-              </td>
-
-              <td class="py-3 px-3 text-right font-mono tabular-nums font-semibold text-ink">
-                {formatClose(item)}
-              </td>
-
-              <td class="py-3 px-3 text-right font-mono tabular-nums">
-                <span class:list={['inline-block px-2 py-0.5 rounded text-xs font-semibold', getChgClass(item.daily_chg_pct)]}>
-                  {formatPct(item.daily_chg_pct, item.formatted?.daily)}
-                </span>
-                {isYield && typeof item.daily_chg_bps === 'number' && (
-                  <div class="text-[10px] text-slate-400 mt-0.5">
-                    {item.daily_chg_bps > 0 ? '+' : ''}{item.daily_chg_bps.toFixed(1)} bps
-                  </div>
+        {assetRows.map((item) => (
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-3 px-4 sm:px-6">
+              <div class="font-medium text-ink flex items-center gap-2">
+                <span>{item.name_zh}</span>
+                {item.is_holiday_carry && (
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-normal">休市沿用</span>
                 )}
-              </td>
+              </div>
+              <div class="text-xs text-slate-400">
+                {item.name_en} <span class="font-mono ml-1">({item.ticker})</span>
+              </div>
+            </td>
 
-              <td class="py-3 px-3 sm:px-6 text-right font-mono tabular-nums">
-                <span class:list={['inline-block px-2 py-0.5 rounded text-xs font-semibold', getChgClass(item.weekly_chg_pct)]}>
-                  {formatPct(item.weekly_chg_pct, item.formatted?.weekly)}
-                </span>
-              </td>
+            <td class="py-3 px-3 text-right font-mono tabular-nums font-semibold text-ink">
+              {item.closeText}
+            </td>
 
-              <td class="py-3 px-4 text-right text-xs font-mono tabular-nums text-slate-400 hidden md:table-cell">
-                {item.as_of_date}
-              </td>
-            </tr>
-          );
-        })}
+            <td class="py-3 px-3 text-right font-mono tabular-nums">
+              <span class:list={['inline-block px-2 py-0.5 rounded text-xs font-semibold', item.dailyClass]}>
+                {item.dailyText}
+              </span>
+              {item.bpsText && (
+                <div class="text-[10px] text-slate-400 mt-0.5">
+                  {item.bpsText}
+                </div>
+              )}
+            </td>
+
+            <td class="py-3 px-3 sm:px-6 text-right font-mono tabular-nums">
+              <span class:list={['inline-block px-2 py-0.5 rounded text-xs font-semibold', item.weeklyClass]}>
+                {item.weeklyText}
+              </span>
+            </td>
+
+            <td class="py-3 px-4 text-right text-xs font-mono tabular-nums text-slate-400 hidden md:table-cell">
+              {item.as_of_date}
+            </td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>
