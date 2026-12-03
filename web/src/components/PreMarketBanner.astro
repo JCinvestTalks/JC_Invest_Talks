@@ -1,4 +1,6 @@
 ---
+import { COPY, type Lang } from '../lib/i18n';
+
 interface Props {
   slug: string;
   title: string;
@@ -8,6 +10,7 @@ interface Props {
   riskZone: 'GREEN' | 'YELLOW' | 'RED';
   riskZoneLabelZh: string;
   summary: string;
+  lang?: Lang;
 }
 
 const {
@@ -19,9 +22,13 @@ const {
   riskZone,
   riskZoneLabelZh,
   summary,
+  lang = 'zh-hk',
 } = Astro.props;
 
-const sessionLabel = session === 'pre_hk' ? '港股盤前速覽 (HKT 08:30)' : '美股盤前速覽 (HKT 20:30)';
+const t = COPY[lang].brief;
+const zoneLabel = lang === 'zh-hk' ? riskZoneLabelZh : COPY[lang].risk.zones[riskZone];
+const sessionLabel = session === 'pre_hk' ? t.sessionHk : t.sessionUs;
+const showOriginalBadge = Boolean(t.originalLangBadge);
 
 const zoneBadgeClass = {
   GREEN: 'bg-emerald-50 text-emerald-800 border-emerald-200',
@@ -37,8 +44,13 @@ const zoneBadgeClass = {
         {sessionLabel}
       </span>
       <span class:list={['inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded border text-xs font-semibold font-mono tabular-nums', zoneBadgeClass]}>
-        風險溫度計：{riskScore}/100（{riskZoneLabelZh}）
+        {t.riskScorePrefix}：{riskScore}/100（{zoneLabel}）
       </span>
+      {showOriginalBadge && (
+        <span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-500 text-[11px]">
+          {t.originalLangBadge}
+        </span>
+      )}
     </div>
     <span class="text-xs text-slate-400 font-mono tabular-nums">{publishedAtHkt} HKT</span>
   </div>
@@ -60,7 +72,7 @@ const zoneBadgeClass = {
         href={`/briefs/${slug}`}
         class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-medium transition-colors"
       >
-        閱讀完整盤前清單 &rarr;
+        {t.readMore} &rarr;
       </a>
     </div>
   </div>

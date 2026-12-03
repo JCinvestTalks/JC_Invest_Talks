@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RiskGauge from './RiskGauge.astro';
+import PreMarketBanner from './PreMarketBanner.astro';
+import CrossAssetTable from './CrossAssetTable.astro';
+import ArticleCard from './ArticleCard.astro';
+import { loadMarketSnapshot, loadRiskIndicator } from '../lib/marketData';
+import { COPY, localizedPath, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh-hk' } = Astro.props;
+const t = COPY[lang];
+const currentPath = localizedPath(lang, '/');
+const articlesHref = localizedPath(lang, '/articles');
+
+const snapshot = loadMarketSnapshot();
+const risk = loadRiskIndicator();
+
+const briefs = (await getCollection('briefs')).sort((a, b) =>
+  b.data.publishedAtHkt.localeCompare(a.data.publishedAtHkt)
+);
+const latestBrief = briefs[0];
+
+const articles = (await getCollection('articles'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 4);
+---
+
+<BaseLayout title={t.nav.home} currentPath={currentPath} lang={lang}>
+  <!-- Editorial Hero Masthead -->
+  <section class="bg-navy-900 text-white border-b border-navy-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="max-w-3xl space-y-3">
+        <div class="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-accent-gold tracking-wider uppercase">
+          <span>{t.hero.kicker[0]}</span>
+          <span class="text-navy-700">|</span>
+          <span>{t.hero.kicker[1]}</span>
+          <span class="text-navy-700">|</span>
+          <span>{t.hero.kicker[2]}</span>
+        </div>
+        <h1 class="font-serif font-bold text-2xl sm:text-4xl text-white leading-tight">
+          {t.hero.headline}
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          {t.hero.subheadline}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Modules -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+    <!-- Module 1: Daily Market Risk Indicator -->
+    <RiskGauge risk={risk} lang={lang} />
+
+    <!-- Module 2: Pre-Market Daily Watchlist Banner -->
+    {latestBrief && (
+      <PreMarketBanner
+        slug={latestBrief.id}
+        title={latestBrief.data.title}
+        session={latestBrief.data.session}
+        publishedAtHkt={latestBrief.data.publishedAtHkt}
+        riskScore={latestBrief.data.riskScore}
+        riskZone={latestBrief.data.riskZone}
+        riskZoneLabelZh={latestBrief.data.riskZoneLabelZh}
+        summary={latestBrief.data.summary}
+        lang={lang}
+      />
+    )}
+
+    <!-- Module 3: Cross-Asset Market Data Summary Table -->
+    <CrossAssetTable snapshot={snapshot} lang={lang} />
+
+    <!-- Module 4: Weekly Deep-Dive Articles -->
+    <section class="space-y-4">
+      <div class="flex items-end justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h2 class="font-serif font-bold text-xl text-ink">
+            {t.articles.homeTitle} <span class="text-slate-400 font-sans font-normal text-xs ml-1.5">{t.articles.homeSubtitle}</span>
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            {t.articles.homeDescription}
+          </p>
+        </div>
+        <a href={articlesHref} class="text-xs sm:text-sm font-semibold text-navy-800 hover:text-accent-gold transition-colors">
+          {t.articles.viewAll} &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {articles.map((article) => (
+          <ArticleCard
+            slug={article.id}
+            title={article.data.title}
+            date={article.data.date}
+            category={article.data.category}
+            summary={article.data.summary}
+            tags={article.data.tags}
+            readingTimeMin={article.data.readingTimeMin}
+            riskScoreAtPublish={article.data.riskScoreAtPublish}
+            riskZoneAtPublish={article.data.riskZoneAtPublish}
+            lang={lang}
+          />
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

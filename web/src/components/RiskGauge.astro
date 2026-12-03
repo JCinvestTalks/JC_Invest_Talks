@@ -1,34 +1,43 @@
 ---
 import type { RiskIndicator } from '../lib/marketData';
 import { normalizePillars } from '../lib/marketData';
+import { COPY, localizedPath, type Lang } from '../lib/i18n';
 
 interface Props {
   risk: RiskIndicator;
+  lang?: Lang;
 }
 
-const { risk } = Astro.props;
+const { risk, lang = 'zh-hk' } = Astro.props;
+const t = COPY[lang].risk;
+const methodologyHref = `${localizedPath(lang, '/about')}#methodology`;
+
 const score = Math.max(0, Math.min(100, Math.round(risk.composite_score)));
+const zoneLabel = lang === 'zh-hk' ? (risk.zone_label_zh || t.zones[risk.zone]) : t.zones[risk.zone];
+const defenseTip = lang === 'zh-hk' ? (risk.defense_tip_zh || t.defenseTips[risk.zone]) : t.defenseTips[risk.zone];
+
 const pillarRows = normalizePillars(risk).map((pillar) => {
   const pScore = Math.max(0, Math.min(100, Math.round(pillar.sub_score)));
   const weightPct = pillar.weight <= 1 ? Math.round(pillar.weight * 100) : Math.round(pillar.weight);
   const barColor =
     pScore <= 35 ? 'bg-emerald-600' : pScore <= 65 ? 'bg-amber-500' : 'bg-rose-600';
+  const label = t.pillarNames[pillar.key] || pillar.labelZh;
   return {
     ...pillar,
+    label,
     pScore,
     weightPct,
     barColor,
+    showSummary: lang === 'zh-hk' && Boolean(pillar.summary_zh),
   };
 });
 
 // Semi-circle SVG geometry (180 degrees from left 180deg to right 0deg)
-// Center (150, 145), radius 115
 const cx = 150;
 const cy = 145;
 const r = 115;
 
 function polarToCartesian(centerX: number, centerY: number, radius: number, scoreVal: number) {
-  // score 0 -> 180 deg (left), score 100 -> 0 deg (right)
   const angleRad = Math.PI * (1 - scoreVal / 100);
   return {
     x: centerX + radius * Math.cos(angleRad),
@@ -48,23 +57,17 @@ const zoneConfig = {
   GREEN: {
     badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     dot: 'bg-emerald-600',
-    accentText: 'text-emerald-700',
     tipBg: 'bg-emerald-50/70 border-emerald-200/80',
-    rangeText: '0–35 低風險進攻',
   },
   YELLOW: {
     badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
     dot: 'bg-amber-500',
-    accentText: 'text-amber-700',
     tipBg: 'bg-amber-50/70 border-amber-200/80',
-    rangeText: '36–65 中性震盪',
   },
   RED: {
     badgeBg: 'bg-rose-50 text-rose-800 border-rose-200',
     dot: 'bg-rose-600',
-    accentText: 'text-rose-700',
     tipBg: 'bg-rose-50/70 border-rose-200/80',
-    rangeText: '66–100 高風險防禦',
   },
 }[risk.zone];
 
@@ -81,34 +84,28 @@ const deltaFormatted =
     <div class="flex items-center gap-2.5">
       <span class="w-2 h-2 rounded-full bg-accent-gold"></span>
       <h2 class="font-serif font-bold text-lg tracking-wide">
-        每日市場風險溫度計 <span class="text-slate-400 font-sans font-normal text-xs ml-1.5">Daily Market Risk Indicator</span>
+        {t.title} <span class="text-slate-400 font-sans font-normal text-xs ml-1.5">{t.subtitle}</span>
       </h2>
     </div>
     <div class="text-xs text-slate-300 font-mono tabular-nums">
-      更新時間：{risk.generated_at_hkt} (HKT)
+      {t.updatedLabel}：{risk.generated_at_hkt} (HKT)
     </div>
   </div>
 
   <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
     <!-- Left: Semi-circle SVG Gauge -->
     <div class="lg:col-span-5 flex flex-col items-center">
-      <svg viewBox="0 0 300 175" class="w-full max-w-[300px]" role="img" aria-label={`市場風險溫度計分數 ${score} 分，區間：${risk.zone_label_zh}`}>
-        <!-- Background track -->
+      <svg viewBox="0 0 300 175" class="w-full max-w-[300px]" role="img" aria-label={`${t.title} ${score}/100 (${zoneLabel})`}>
         <path d={describeArc(0, 100)} fill="none" stroke="#E2E8F0" stroke-width="20" stroke-linecap="butt" />
-        <!-- Green Zone 0-35 -->
         <path d={describeArc(0, 35)} fill="none" stroke="#16A34A" stroke-width="20" stroke-linecap="butt" />
-        <!-- Yellow Zone 35-65 -->
         <path d={describeArc(35.5, 65)} fill="none" stroke="#D97706" stroke-width="20" stroke-linecap="butt" />
-        <!-- Red Zone 65-100 -->
         <path d={describeArc(65.5, 100)} fill="none" stroke="#DC2626" stroke-width="20" stroke-linecap="butt" />
 
-        <!-- Tick labels -->
         <text x="26" y="164" font-size="11" fill="#64748B" text-anchor="middle" font-family="JetBrains Mono, monospace">0</text>
         <text x="92" y="42" font-size="10" fill="#64748B" text-anchor="middle" font-family="JetBrains Mono, monospace">35</text>
         <text x="208" y="42" font-size="10" fill="#64748B" text-anchor="middle" font-family="JetBrains Mono, monospace">65</text>
         <text x="274" y="164" font-size="11" fill="#64748B" text-anchor="middle" font-family="JetBrains Mono, monospace">100</text>
 
-        <!-- Needle -->
         <line
           x1={cx}
           y1={cy}
@@ -137,38 +134,36 @@ const deltaFormatted =
         <div class="flex items-center justify-center gap-2">
           <span class:list={['inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-sm font-semibold', zoneConfig.badgeBg]}>
             <span class:list={['w-2 h-2 rounded-full', zoneConfig.dot]}></span>
-            {risk.zone_label_zh}
+            {zoneLabel}
           </span>
         </div>
 
         <div class="flex items-center justify-center gap-3 text-[11px] text-slate-500 pt-1">
-          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>0–35 進攻</span>
-          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>36–65 震盪</span>
-          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-600"></span>66–100 防禦</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>{t.legend.green}</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>{t.legend.yellow}</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-600"></span>{t.legend.red}</span>
         </div>
       </div>
     </div>
 
     <!-- Right: Defense Tip + 5-Pillar Breakdown -->
     <div class="lg:col-span-7 space-y-5">
-      <!-- 1-Line Buy-Side Defense Tip -->
       <div class:list={['rounded-md border p-4', zoneConfig.tipBg]}>
         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
-          買方風控一句話提示・Buy-Side Defense Tip
+          {t.defenseTipLabel}
         </div>
         <p class="text-sm sm:text-base font-medium text-ink leading-relaxed">
-          {risk.defense_tip_zh}
+          {defenseTip}
         </p>
       </div>
 
-      <!-- 5-Pillar Breakdown -->
       <div>
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            五大風險維度拆解 (5-Pillar Breakdown)
+            {t.pillarsHeading}
           </h3>
-          <a href="/about#methodology" class="text-xs text-navy-700 hover:underline font-medium">
-            計算方法論 &rarr;
+          <a href={methodologyHref} class="text-xs text-navy-700 hover:underline font-medium">
+            {t.methodologyLink} &rarr;
           </a>
         </div>
 
@@ -177,15 +172,15 @@ const deltaFormatted =
             <div>
               <div class="flex items-center justify-between text-xs mb-1">
                 <span class="font-medium text-slate-700">
-                  {pillar.labelZh}
-                  <span class="text-slate-400 font-normal ml-1.5">權重 {pillar.weightPct}%</span>
+                  {pillar.label}
+                  <span class="text-slate-400 font-normal ml-1.5">{t.weightLabel} {pillar.weightPct}%</span>
                 </span>
                 <span class="font-mono tabular-nums font-semibold text-ink">{pillar.pScore} / 100</span>
               </div>
               <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                 <div class:list={['h-full rounded-full', pillar.barColor]} style={`width: ${pillar.pScore}%`} />
               </div>
-              {pillar.summary_zh && (
+              {pillar.showSummary && (
                 <div class="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
                   {pillar.summary_zh}
                 </div>

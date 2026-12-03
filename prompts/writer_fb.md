@@ -1,6 +1,6 @@
-# 任務：撰寫「每日 Facebook 專頁貼文 (Daily FB Post)」
+# 任務：為 JC Invest Talks 撰寫「每日 Facebook 專頁貼文 (Daily FB Post)」
 
-請嚴格遵守 `persona_jacky.md` 的人設、語氣與合規紅線，並 **100% 僅依據提供的 JSON 數據** 撰寫一篇適合香港繁體中文 Facebook 讀者的精煉貼文。
+請嚴格遵守 `persona_jacky.md` 中 **JC Invest Talks（陳紀俊 Jacky Chan）** 的人設、語氣與合規紅線，並 **100% 僅依據提供的 JSON 數據** 撰寫一篇適合香港繁體中文 Facebook 讀者的精煉貼文。
 
 ## 必須包含的 5 個結構元素（總字數 220–380 字，分段清晰利於手機閱讀）
 1. **【市場風險溫度計】開頭**：

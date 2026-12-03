@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DisclaimerBox from './DisclaimerBox.astro';
+import { COPY, localizedPath, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh-hk' } = Astro.props;
+const a = COPY[lang].about;
+const currentPath = localizedPath(lang, '/about');
+
+const zoneStyles = {
+  green: {
+    box: 'border-emerald-200 bg-emerald-50/60',
+    title: 'text-emerald-800',
+  },
+  yellow: {
+    box: 'border-amber-200 bg-amber-50/60',
+    title: 'text-amber-800',
+  },
+  red: {
+    box: 'border-rose-200 bg-rose-50/60',
+    title: 'text-rose-800',
+  },
+};
+
+const styledZones = a.zones.map((z) => ({
+  ...z,
+  boxClass: zoneStyles[z.tone].box,
+  titleClass: zoneStyles[z.tone].title,
+}));
+---
+
+<BaseLayout
+  title={a.pageTitle}
+  description={a.pageDescription}
+  currentPath={currentPath}
+  lang={lang}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <!-- Founder Bio -->
+    <section class="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="space-y-1.5 border-b border-slate-100 pb-5">
+        <div class="text-xs font-semibold uppercase tracking-wider text-accent-gold">
+          {a.eyebrow}
+        </div>
+        <h1 class="font-serif font-bold text-2xl sm:text-3xl text-ink">
+          {a.founderHeading}
+        </h1>
+        <p class="text-sm font-medium text-navy-700">
+          {a.founderSubheading}
+        </p>
+      </div>
+
+      <div class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+        <p>{a.introLead}</p>
+        <p class="text-slate-600">{a.introBody}</p>
+      </div>
+
+      <!-- 3 Core Pillars of Background -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+        {a.highlights.map((item) => (
+          <div class="bg-slate-50 border border-slate-200/80 rounded-md p-4 space-y-1.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-accent-gold">
+              {item.tag}
+            </div>
+            <div class="text-sm font-bold text-navy-900 leading-snug">
+              {item.title}
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              {item.body}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Core Differentiation -->
+      <div class="bg-navy-900 text-slate-100 rounded-md p-5 sm:p-6 space-y-2">
+        <h2 class="font-serif font-bold text-base sm:text-lg text-accent-gold">
+          {a.diffTitle}
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+          {a.diffBody}
+        </p>
+      </div>
+
+      <!-- UHNW Empathy + Trilingual -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 pt-1">
+        <div class="md:col-span-7 bg-slate-50 border border-slate-200/80 rounded-md p-5 space-y-3">
+          <h2 class="font-serif font-bold text-base text-ink">{a.uhnwTitle}</h2>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+            {a.uhnwItems.map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent-gold shrink-0"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="md:col-span-5 bg-slate-50 border border-slate-200/80 rounded-md p-5 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <h2 class="font-serif font-bold text-base text-ink">{a.trilingualTitle}</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {a.trilingualBody}
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2">
+            <span class="text-[11px] font-medium px-2.5 py-1 rounded bg-white border border-slate-200 text-navy-800">粵語 / Cantonese</span>
+            <span class="text-[11px] font-medium px-2.5 py-1 rounded bg-white border border-slate-200 text-navy-800">English</span>
+            <span class="text-[11px] font-medium px-2.5 py-1 rounded bg-white border border-slate-200 text-navy-800">普通話 / Mandarin</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission 4 Pillars -->
+      <div class="space-y-3 pt-1">
+        <h2 class="font-serif font-bold text-base sm:text-lg text-ink">
+          {a.missionTitle}
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {a.missionPillars.map((mp) => (
+            <div class="border border-slate-200 rounded-md p-4 bg-white">
+              <div class="font-serif font-bold text-sm text-navy-900 mb-1">{mp.label}</div>
+              <p class="text-xs text-slate-600 leading-relaxed">{mp.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Risk Indicator Methodology -->
+    <section id="methodology" class="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-sm space-y-6">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-accent-gold mb-1">
+          {a.methodEyebrow}
+        </div>
+        <h2 class="font-serif font-bold text-xl sm:text-2xl text-ink">
+          {a.methodTitle}
+        </h2>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          {a.methodIntro}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {styledZones.map((z) => (
+          <div class:list={['border rounded-md p-4', z.boxClass]}>
+            <div class:list={['font-mono font-bold text-sm', z.titleClass]}>{z.range}</div>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">{z.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-50 border-y border-slate-200 text-xs text-slate-500">
+              <th class="py-2.5 px-3">{a.tableHeaders[0]}</th>
+              <th class="py-2.5 px-3 text-right">{a.tableHeaders[1]}</th>
+              <th class="py-2.5 px-3">{a.tableHeaders[2]}</th>
+              <th class="py-2.5 px-3">{a.tableHeaders[3]}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+            {a.pillarsTable.map((row) => (
+              <tr>
+                <td class="py-3 px-3 font-medium text-ink">{row.name}</td>
+                <td class="py-3 px-3 text-right font-mono tabular-nums">{row.weight}</td>
+                <td class="py-3 px-3 font-mono text-slate-600">{row.indicator}</td>
+                <td class="py-3 px-3 text-slate-600">{row.logic}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <DisclaimerBox variant="light" lang={lang} />
+  </div>
+</BaseLayout>

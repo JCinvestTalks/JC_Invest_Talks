@@ -1,5 +1,6 @@
 ---
 import DisclaimerBox from '../components/DisclaimerBox.astro';
+import { COPY, LANG_META, getSwitchTargets, localizedPath, type Lang } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -7,57 +8,76 @@ interface Props {
   ogType?: 'website' | 'article';
   publishedTime?: string;
   currentPath?: string;
+  lang?: Lang;
 }
 
 const {
   title,
-  description = '陳紀俊 (Jacky Chan) 個人投資知識平台 — 20年實業進出口現金流與外匯對沖視角，結合買方多資產風險管理與每日市場風險溫度計。',
+  description,
   ogType = 'website',
   publishedTime,
   currentPath = '/',
+  lang = 'zh-hk',
 } = Astro.props;
 
-const siteName = '陳紀俊 Jacky Chan｜宏觀與買方筆記';
-const fullTitle = title === '首頁' ? siteName : `${title}｜${siteName}`;
+const t = COPY[lang];
+const meta = LANG_META[lang];
+const resolvedDescription = description || t.defaultDescription;
+const siteName = t.brandName;
+const isHomeTitle = title === '首頁' || title === '首页' || title === 'Home';
+const fullTitle = isHomeTitle ? `${siteName}｜${t.brandTagline}` : `${title}｜${siteName}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://jc-invest-talks.vercel.app').toString();
 
-const navLinks = [
-  { href: '/', label: '首頁' },
-  { href: '/#risk-gauge', label: '風險溫度計' },
-  { href: '/#cross-asset', label: '跨資產數據' },
-  { href: '/articles', label: '深度筆記' },
-  { href: '/about', label: '關於陳紀俊' },
+const homeHref = localizedPath(lang, '/');
+const articlesHref = localizedPath(lang, '/articles');
+const aboutHref = localizedPath(lang, '/about');
+
+const navItems = [
+  { href: homeHref, label: t.nav.home, isActive: currentPath === homeHref },
+  { href: `${homeHref}#risk-gauge`, label: t.nav.riskGauge, isActive: false },
+  { href: `${homeHref}#cross-asset`, label: t.nav.crossAsset, isActive: false },
+  { href: articlesHref, label: t.nav.articles, isActive: currentPath.startsWith(articlesHref) },
+  { href: aboutHref, label: t.nav.about, isActive: currentPath === aboutHref },
 ];
+
+const switchTargets = getSwitchTargets(currentPath);
+const langSwitchItems: Array<{ code: Lang; label: string; href: string; active: boolean }> = [
+  { code: 'zh-hk', label: LANG_META['zh-hk'].label, href: switchTargets['zh-hk'], active: lang === 'zh-hk' },
+  { code: 'zh-cn', label: LANG_META['zh-cn'].label, href: switchTargets['zh-cn'], active: lang === 'zh-cn' },
+  { code: 'en', label: LANG_META.en.label, href: switchTargets.en, active: lang === 'en' },
+];
+
+const currentYear = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="zh-Hant-HK" class="scroll-smooth">
+<html lang={meta.htmlLang} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={resolvedDescription} />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- OpenGraph / Facebook -->
     <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content="zh_HK" />
+    <meta property="og:locale" content={meta.ogLocale} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={resolvedDescription} />
     <meta property="og:url" content={canonicalUrl} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={resolvedDescription} />
 
-    <!-- Traditional Chinese Google Fonts -->
+    <!-- Traditional & Simplified Chinese + Institutional Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -65,50 +85,65 @@ const navLinks = [
     <!-- Top Institutional Header -->
     <header class="bg-navy-950 text-white border-b border-navy-800 sticky top-0 z-40">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
-          <a href="/" class="flex items-center gap-3 group">
-            <div class="w-9 h-9 rounded-sm bg-navy-800 border border-accent-gold/50 flex items-center justify-center font-serif font-bold text-accent-gold text-lg tracking-tight group-hover:border-accent-gold transition-colors">
-              陳
+        <div class="flex items-center justify-between h-16 gap-3">
+          <a href={homeHref} class="flex items-center gap-3 group shrink-0">
+            <div class="w-9 h-9 rounded-sm bg-navy-800 border border-accent-gold/60 flex items-center justify-center font-serif font-bold text-accent-gold text-sm tracking-tight group-hover:border-accent-gold transition-colors">
+              JC
             </div>
             <div>
               <div class="font-serif font-bold text-base sm:text-lg tracking-wide text-white leading-tight">
-                陳紀俊 <span class="text-slate-400 font-sans font-normal text-xs sm:text-sm ml-1">Jacky Chan</span>
+                {t.brandName}
               </div>
-              <div class="text-[11px] text-slate-400 tracking-wider uppercase">
-                宏觀趨勢・實業現金流・買方風控
+              <div class="text-[11px] text-slate-400 tracking-wider hidden sm:block">
+                {t.brandTagline}
               </div>
             </div>
           </a>
 
-          <nav aria-label="主導覽" class="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => {
-              const isActive =
-                link.href === '/'
-                  ? currentPath === '/'
-                  : link.href.startsWith('/articles')
-                    ? currentPath.startsWith('/articles')
-                    : currentPath === link.href;
-              return (
+          <div class="flex items-center gap-2 sm:gap-4">
+            <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1">
+              {navItems.map((link) => (
                 <a
                   href={link.href}
                   class:list={[
-                    'px-3.5 py-2 text-sm font-medium rounded transition-colors',
-                    isActive
+                    'px-3 py-2 text-sm font-medium rounded transition-colors',
+                    link.isActive
                       ? 'text-white bg-navy-800 border-b-2 border-accent-gold'
                       : 'text-slate-300 hover:text-white hover:bg-navy-900',
                   ]}
                 >
                   {link.label}
                 </a>
-              );
-            })}
-          </nav>
+              ))}
+            </nav>
 
-          <!-- Mobile compact links -->
-          <nav aria-label="行動版導覽" class="flex md:hidden items-center gap-3 text-xs font-medium">
-            <a href="/articles" class="text-slate-200 hover:text-white">筆記</a>
-            <a href="/about" class="text-slate-200 hover:text-white">關於</a>
-          </nav>
+            <!-- Mobile compact links -->
+            <nav aria-label="Mobile navigation" class="flex md:hidden items-center gap-2.5 text-xs font-medium">
+              <a href={articlesHref} class="text-slate-200 hover:text-white">{t.nav.mobileArticles}</a>
+              <a href={aboutHref} class="text-slate-200 hover:text-white">{t.nav.mobileAbout}</a>
+            </nav>
+
+            <!-- Sleek Language Switcher -->
+            <div
+              role="navigation"
+              aria-label="Language switcher"
+              class="inline-flex items-center rounded border border-navy-700 bg-navy-900 p-0.5 text-[11px] font-medium"
+            >
+              {langSwitchItems.map((item) => (
+                <a
+                  href={item.href}
+                  class:list={[
+                    'px-2 py-1 rounded-sm transition-colors',
+                    item.active
+                      ? 'bg-accent-gold text-navy-950 font-semibold'
+                      : 'text-slate-300 hover:text-white',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -123,23 +158,23 @@ const navLinks = [
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-navy-800 pb-6">
           <div>
-            <div class="font-serif font-bold text-white text-lg">陳紀俊 Jacky Chan｜宏觀與買方筆記</div>
+            <div class="font-serif font-bold text-white text-lg">{t.brandName}</div>
             <p class="text-xs text-slate-400 mt-1">
-              純個人投資知識與宏觀市場觀察分享・專注多資產配置、實業現金流與風險管理教育
+              {t.footer.subtitle}
             </p>
           </div>
           <div class="flex items-center gap-5 text-xs text-slate-400">
-            <a href="/" class="hover:text-white transition-colors">首頁</a>
-            <a href="/articles" class="hover:text-white transition-colors">深度筆記</a>
-            <a href="/about" class="hover:text-white transition-colors">關於作者與指標方法論</a>
+            <a href={homeHref} class="hover:text-white transition-colors">{t.footer.linkHome}</a>
+            <a href={articlesHref} class="hover:text-white transition-colors">{t.footer.linkArticles}</a>
+            <a href={aboutHref} class="hover:text-white transition-colors">{t.footer.linkAbout}</a>
           </div>
         </div>
 
-        <DisclaimerBox variant="dark" />
+        <DisclaimerBox variant="dark" lang={lang} />
 
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-slate-500 pt-2">
-          <span>&copy; {new Date().getFullYear()} 陳紀俊 (Jacky Chan). All rights reserved.</span>
-          <span>數據來源：公開市場數據 (Yahoo Finance / FRED)，僅供教育及研究參考。</span>
+          <span>&copy; {currentYear} {t.footer.copyright}</span>
+          <span>{t.footer.dataSource}</span>
         </div>
       </div>
     </footer>

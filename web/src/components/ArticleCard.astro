@@ -1,4 +1,6 @@
 ---
+import { COPY, type Lang } from '../lib/i18n';
+
 interface Props {
   slug: string;
   title: string;
@@ -9,6 +11,7 @@ interface Props {
   readingTimeMin?: number;
   riskScoreAtPublish?: number;
   riskZoneAtPublish?: 'GREEN' | 'YELLOW' | 'RED';
+  lang?: Lang;
 }
 
 const {
@@ -21,7 +24,13 @@ const {
   readingTimeMin = 4,
   riskScoreAtPublish,
   riskZoneAtPublish,
+  lang = 'zh-hk',
 } = Astro.props;
+
+const t = COPY[lang].articles;
+const showRiskScore = typeof riskScoreAtPublish === 'number';
+const showOriginalBadge = Boolean(t.originalLangBadge);
+const displayTags = tags.slice(0, 4);
 
 const zoneDot =
   riskZoneAtPublish === 'GREEN'
@@ -34,15 +43,20 @@ const zoneDot =
 <article class="bg-white border border-slate-200/90 rounded-lg p-5 sm:p-6 hover:border-navy-700/50 hover:shadow-sm transition-all flex flex-col justify-between">
   <div>
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-3">
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">{category}</span>
         <span class="font-mono tabular-nums">{date}</span>
-        <span>・約 {readingTimeMin} 分鐘閱讀</span>
+        <span>· {readingTimeMin} {t.readingTime}</span>
+        {showOriginalBadge && (
+          <span class="text-[11px] bg-amber-50 text-amber-800 border border-amber-200/80 px-2 py-0.5 rounded">
+            {t.originalLangBadge}
+          </span>
+        )}
       </div>
-      {typeof riskScoreAtPublish === 'number' && (
+      {showRiskScore && (
         <span class="inline-flex items-center gap-1.5 font-mono tabular-nums text-[11px] text-slate-600 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded">
           <span class:list={['w-1.5 h-1.5 rounded-full', zoneDot]}></span>
-          發布時風險指數 {riskScoreAtPublish}
+          {t.riskAtPublish} {riskScoreAtPublish}
         </span>
       )}
     </div>
@@ -60,14 +74,14 @@ const zoneDot =
 
   <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
     <div class="flex flex-wrap gap-1.5">
-      {tags.slice(0, 4).map((tag) => (
+      {displayTags.map((tag) => (
         <span class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200/80 px-2 py-0.5 rounded">
           #{tag}
         </span>
       ))}
     </div>
     <a href={`/articles/${slug}`} class="text-xs font-semibold text-navy-800 hover:text-accent-gold transition-colors">
-      閱讀全文 &rarr;
+      {t.readArticle} &rarr;
     </a>
   </div>
 </article>

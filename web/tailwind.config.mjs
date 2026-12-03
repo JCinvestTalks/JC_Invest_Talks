@@ -27,15 +27,20 @@ export default {
       fontFamily: {
         sans: [
           '"Noto Sans TC"',
+          '"Noto Sans SC"',
           '"PingFang HK"',
           '"PingFang TC"',
+          '"PingFang SC"',
           '"Microsoft JhengHei"',
+          '"Microsoft YaHei"',
           'system-ui',
           'sans-serif',
         ],
         serif: [
           '"Noto Serif TC"',
+          '"Noto Serif SC"',
           '"Songti TC"',
+          '"Songti SC"',
           'Georgia',
           'serif',
         ],

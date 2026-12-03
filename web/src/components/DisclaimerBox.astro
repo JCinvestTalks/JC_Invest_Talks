@@ -1,15 +1,18 @@
 ---
-import { MANDATORY_DISCLAIMER } from '../lib/disclaimer';
+import { COPY, type Lang } from '../lib/i18n';
 
 interface Props {
   variant?: 'light' | 'dark';
+  lang?: Lang;
 }
 
-const { variant = 'light' } = Astro.props;
+const { variant = 'light', lang = 'zh-hk' } = Astro.props;
+const disclaimerText = COPY[lang].disclaimer;
+const ariaLabel = lang === 'en' ? 'Disclaimer' : lang === 'zh-cn' ? '免责声明' : '免責聲明';
 ---
 
 <aside
-  aria-label="免責聲明"
+  aria-label={ariaLabel}
   class:list={[
     'rounded-md border px-4 py-3.5 text-xs leading-relaxed',
     variant === 'dark'
@@ -17,5 +20,5 @@ const { variant = 'light' } = Astro.props;
       : 'bg-slate-50 border-slate-200 text-slate-600',
   ]}
 >
-  <p class="m-0">{MANDATORY_DISCLAIMER}</p>
+  <p class="m-0">{disclaimerText}</p>
 </aside>

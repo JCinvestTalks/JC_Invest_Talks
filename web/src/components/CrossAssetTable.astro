@@ -1,12 +1,15 @@
 ---
 import type { MarketSnapshot } from '../lib/marketData';
 import { normalizeCrossAssets } from '../lib/marketData';
+import { COPY, type Lang } from '../lib/i18n';
 
 interface Props {
   snapshot: MarketSnapshot;
+  lang?: Lang;
 }
 
-const { snapshot } = Astro.props;
+const { snapshot, lang = 'zh-hk' } = Astro.props;
+const t = COPY[lang].crossAsset;
 const assets = normalizeCrossAssets(snapshot);
 
 function formatPct(val: number, fallback?: string): string {
@@ -34,8 +37,12 @@ const assetRows = assets.map((item) => {
     isYield && typeof item.daily_chg_bps === 'number'
       ? `${item.daily_chg_bps > 0 ? '+' : ''}${item.daily_chg_bps.toFixed(1)} bps`
       : null;
+  const displayName = t.assetNames[item.id] || (lang === 'en' ? item.name_en : item.name_zh);
+  const subName = lang === 'en' ? item.ticker : `${item.name_en} (${item.ticker})`;
   return {
     ...item,
+    displayName,
+    subName,
     closeText: formatClose(item),
     dailyText: formatPct(item.daily_chg_pct, item.formatted?.daily),
     dailyClass: getChgClass(item.daily_chg_pct),
@@ -50,14 +57,14 @@ const assetRows = assets.map((item) => {
   <div class="px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
     <div>
       <h2 class="font-serif font-bold text-lg text-ink">
-        跨資產市場數據一覽 <span class="text-slate-400 font-sans font-normal text-xs ml-1.5">Cross-Asset Market Summary</span>
+        {t.title} <span class="text-slate-400 font-sans font-normal text-xs ml-1.5">{t.subtitle}</span>
       </h2>
       <p class="text-xs text-slate-500 mt-0.5">
-        涵蓋美股、港股、利率、匯率、黃金、加密資產及波動率共 10 項核心指標
+        {t.description}
       </p>
     </div>
     <div class="text-xs text-slate-500 font-mono tabular-nums">
-      快照時間：{snapshot.generated_at_hkt} (HKT)
+      {t.snapshotLabel}：{snapshot.generated_at_hkt} (HKT)
     </div>
   </div>
 
@@ -65,11 +72,11 @@ const assetRows = assets.map((item) => {
     <table class="w-full text-left border-collapse">
       <thead>
         <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-          <th class="py-3 px-4 sm:px-6">資產類別 / 指標</th>
-          <th class="py-3 px-3 text-right">最新收市 / 報價</th>
-          <th class="py-3 px-3 text-right">單日變動 (1D)</th>
-          <th class="py-3 px-3 sm:px-6 text-right">一週變動 (5D)</th>
-          <th class="py-3 px-4 text-right hidden md:table-cell">數據日期</th>
+          <th class="py-3 px-4 sm:px-6">{t.colAsset}</th>
+          <th class="py-3 px-3 text-right">{t.colClose}</th>
+          <th class="py-3 px-3 text-right">{t.col1d}</th>
+          <th class="py-3 px-3 sm:px-6 text-right">{t.col5d}</th>
+          <th class="py-3 px-4 text-right hidden md:table-cell">{t.colDate}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100 text-sm">
@@ -77,13 +84,13 @@ const assetRows = assets.map((item) => {
           <tr class="hover:bg-slate-50/80 transition-colors">
             <td class="py-3 px-4 sm:px-6">
               <div class="font-medium text-ink flex items-center gap-2">
-                <span>{item.name_zh}</span>
+                <span>{item.displayName}</span>
                 {item.is_holiday_carry && (
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-normal">休市沿用</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-normal">{t.holidayCarry}</span>
                 )}
               </div>
-              <div class="text-xs text-slate-400">
-                {item.name_en} <span class="font-mono ml-1">({item.ticker})</span>
+              <div class="text-xs text-slate-400 font-mono">
+                {item.subName}
               </div>
             </td>
 
