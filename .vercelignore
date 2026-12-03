@@ -1,0 +1,10 @@
+# Exclude Python pipeline, tests, prompts, workflows, and drafts so Vercel
+# never auto-detects Python and only uploads web/, data/, content/, vercel.json.
+pipeline/
+tests/
+drafts/
+prompts/
+.github/
+README.md
+.env
+.env.*
