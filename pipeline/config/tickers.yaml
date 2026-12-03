@@ -1,0 +1,154 @@
+# Canonical ticker mapping, fallbacks, formatting precision, and anomaly guardrails
+# Free public sources only: Yahoo Finance (yfinance) + FRED API / keyless FRED CSV
+
+cross_asset:
+  - id: sp500
+    name_zh: 標普500指數
+    name_en: S&P 500
+    ticker: "^GSPC"
+    fallback_ticker: "SPY"
+    asset_class: equity_us
+    unit: pts
+    precision: 2
+    max_abs_daily_chg_pct: 12.0
+    aliases: ["標普500", "標普", "S&P 500", "S&P500", "SPX"]
+
+  - id: nasdaq
+    name_zh: 納斯達克綜合指數
+    name_en: Nasdaq Composite
+    ticker: "^IXIC"
+    fallback_ticker: "QQQ"
+    asset_class: equity_us
+    unit: pts
+    precision: 2
+    max_abs_daily_chg_pct: 12.0
+    aliases: ["納斯達克", "納指", "Nasdaq", "IXIC"]
+
+  - id: hsi
+    name_zh: 恒生指數
+    name_en: Hang Seng Index
+    ticker: "^HSI"
+    fallback_ticker: "2800.HK"
+    asset_class: equity_hk
+    unit: pts
+    precision: 2
+    max_abs_daily_chg_pct: 12.0
+    aliases: ["恒生指數", "恒指", "恆生指數", "恆指", "HSI"]
+
+  - id: hstech
+    name_zh: 恒生科技指數
+    name_en: Hang Seng Tech
+    ticker: "^HSTECH"
+    fallback_ticker: "3033.HK"
+    asset_class: equity_hk
+    unit: pts
+    precision: 2
+    max_abs_daily_chg_pct: 15.0
+    aliases: ["恒生科技指數", "恒生科指", "科指", "HSTECH"]
+
+  - id: us10y
+    name_zh: 美國10年期國債息率
+    name_en: US 10Y Treasury Yield
+    ticker: "^TNX"
+    fred_series: "DGS10"
+    tnx_divide_by_10: true
+    asset_class: bond_yield
+    unit: "%"
+    precision: 2
+    min_value: 0.5
+    max_value: 10.0
+    max_abs_daily_chg_bps: 50.0
+    aliases: ["美國10年期國債", "10年期美債", "10年債息", "美債10年", "US 10Y", "10Y Yield", "10Y"]
+
+  - id: dxy
+    name_zh: 美元指數 (DXY)
+    name_en: US Dollar Index
+    ticker: "DX-Y.NYB"
+    fallback_ticker: "UUP"
+    asset_class: fx
+    unit: index
+    precision: 2
+    max_abs_daily_chg_pct: 4.0
+    aliases: ["美元指數", "美匯指數", "美匯", "DXY"]
+
+  - id: usdcnh
+    name_zh: 美元兌離岸人民幣
+    name_en: USD/CNH
+    ticker: "CNH=X"
+    fallback_ticker: "CNY=X"
+    asset_class: fx
+    unit: rate
+    precision: 4
+    max_abs_daily_chg_pct: 4.0
+    aliases: ["離岸人民幣", "美元兌離岸人民幣", "USD/CNH", "CNH"]
+
+  - id: gold
+    name_zh: 現貨/期貨黃金
+    name_en: Gold
+    ticker: "GC=F"
+    fallback_ticker: "GLD"
+    asset_class: commodity
+    unit: "USD/oz"
+    precision: 2
+    max_abs_daily_chg_pct: 8.0
+    aliases: ["黃金", "金價", "現貨金", "期金", "Gold"]
+
+  - id: btc
+    name_zh: 比特幣
+    name_en: Bitcoin
+    ticker: "BTC-USD"
+    asset_class: crypto
+    unit: USD
+    precision: 2
+    max_abs_daily_chg_pct: 25.0
+    aliases: ["比特幣", "Bitcoin", "BTC"]
+
+  - id: vix
+    name_zh: VIX恐慌指數
+    name_en: VIX Volatility Index
+    ticker: "^VIX"
+    fred_series: "VIXCLS"
+    asset_class: volatility
+    unit: index
+    precision: 2
+    min_value: 8.0
+    max_value: 95.0
+    max_abs_daily_chg_pct: 60.0
+    aliases: ["VIX", "恐慌指數", "波動率指數"]
+
+premarket_overnight:
+  us_indices:
+    - { id: sp500, name_zh: 標普500, name_en: S&P 500, ticker: "^GSPC", precision: 2 }
+    - { id: nasdaq, name_zh: 納斯達克, name_en: Nasdaq, ticker: "^IXIC", precision: 2 }
+    - { id: dow, name_zh: 道瓊斯工業平均指數, name_en: Dow Jones, ticker: "^DJI", precision: 2 }
+  us_futures:
+    - { id: es_f, name_zh: 標普500期貨, name_en: E-mini S&P 500 Futures, ticker: "ES=F", precision: 2 }
+    - { id: nq_f, name_zh: 納指100期貨, name_en: E-mini Nasdaq 100 Futures, ticker: "NQ=F", precision: 2 }
+    - { id: ym_f, name_zh: 道指期貨, name_en: Mini Dow Futures, ticker: "YM=F", precision: 2 }
+  china_adr:
+    - { id: kweb, name_zh: 中概互聯ETF (KWEB), name_en: KraneShares CSI China Internet ETF, ticker: "KWEB", precision: 2 }
+    - { id: pgj, name_zh: 金龍中國ETF (PGJ), name_en: Invesco Golden Dragon China ETF, ticker: "PGJ", precision: 2 }
+  hk_proxy:
+    - id: ewh
+      name_zh: 港股隔夜代理 (EWH ETF)
+      name_en: iShares MSCI Hong Kong ETF
+      ticker: "EWH"
+      source_type: proxy
+      proxy_note: "US-hours liquid ETF proxy for Hong Kong equities; not HKEX night futures"
+      precision: 2
+  usd_cnh:
+    id: usdcnh
+    name_zh: 美元兌離岸人民幣
+    name_en: USD/CNH
+    ticker: "CNH=X"
+    fallback_ticker: "CNY=X"
+    precision: 4
+
+risk_pillar_extra_tickers:
+  hyg: "HYG"
+  lqd: "LQD"
+  fred_dgs10: "DGS10"
+  fred_dgs2: "DGS2"
+  fred_t10y2y: "T10Y2Y"
+  fred_hy_oas: "BAMLH0A0HYM2"
+  fred_vix: "VIXCLS"

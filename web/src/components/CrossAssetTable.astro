@@ -1,0 +1,105 @@
+---
+import type { MarketSnapshot } from '../lib/marketData';
+import { normalizeCrossAssets } from '../lib/marketData';
+
+interface Props {
+  snapshot: MarketSnapshot;
+}
+
+const { snapshot } = Astro.props;
+const assets = normalizeCrossAssets(snapshot);
+
+function formatPct(val: number, fallback?: string): string {
+  if (fallback) return fallback;
+  const sign = val > 0 ? '+' : '';
+  return `${sign}${val.toFixed(2)}%`;
+}
+
+function formatClose(item: (typeof assets)[number]): string {
+  if (item.formatted?.close) return item.formatted.close;
+  if (item.id === 'us10y' || item.ticker === '^TNX') return `${item.latest_close.toFixed(2)}%`;
+  if (item.id === 'usdcnh' || item.ticker === 'CNH=X') return item.latest_close.toFixed(4);
+  return item.latest_close.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function getChgClass(val: number): string {
+  if (val > 0) return 'text-emerald-700 bg-emerald-50/70';
+  if (val < 0) return 'text-rose-700 bg-rose-50/70';
+  return 'text-slate-600 bg-slate-50';
+}
+---
+
+<section id="cross-asset" class="bg-white border border-slate-200/90 rounded-lg shadow-sm overflow-hidden">
+  <div class="px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div>
+      <h2 class="font-serif font-bold text-lg text-ink">
+        跨資產市場數據一覽 <span class="text-slate-400 font-sans font-normal text-xs ml-1.5">Cross-Asset Market Summary</span>
+      </h2>
+      <p class="text-xs text-slate-500 mt-0.5">
+        涵蓋美股、港股、利率、匯率、黃金、加密資產及波動率共 10 項核心指標
+      </p>
+    </div>
+    <div class="text-xs text-slate-500 font-mono tabular-nums">
+      快照時間：{snapshot.generated_at_hkt} (HKT)
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <th class="py-3 px-4 sm:px-6">資產類別 / 指標</th>
+          <th class="py-3 px-3 text-right">最新收市 / 報價</th>
+          <th class="py-3 px-3 text-right">單日變動 (1D)</th>
+          <th class="py-3 px-3 sm:px-6 text-right">一週變動 (5D)</th>
+          <th class="py-3 px-4 text-right hidden md:table-cell">數據日期</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 text-sm">
+        {assets.map((item) => {
+          const isYield = item.id === 'us10y' || item.ticker === '^TNX';
+          return (
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-3 px-4 sm:px-6">
+                <div class="font-medium text-ink flex items-center gap-2">
+                  <span>{item.name_zh}</span>
+                  {item.is_holiday_carry && (
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-normal">休市沿用</span>
+                  )}
+                </div>
+                <div class="text-xs text-slate-400">
+                  {item.name_en} <span class="font-mono ml-1">({item.ticker})</span>
+                </div>
+              </td>
+
+              <td class="py-3 px-3 text-right font-mono tabular-nums font-semibold text-ink">
+                {formatClose(item)}
+              </td>
+
+              <td class="py-3 px-3 text-right font-mono tabular-nums">
+                <span class:list={['inline-block px-2 py-0.5 rounded text-xs font-semibold', getChgClass(item.daily_chg_pct)]}>
+                  {formatPct(item.daily_chg_pct, item.formatted?.daily)}
+                </span>
+                {isYield && typeof item.daily_chg_bps === 'number' && (
+                  <div class="text-[10px] text-slate-400 mt-0.5">
+                    {item.daily_chg_bps > 0 ? '+' : ''}{item.daily_chg_bps.toFixed(1)} bps
+                  </div>
+                )}
+              </td>
+
+              <td class="py-3 px-3 sm:px-6 text-right font-mono tabular-nums">
+                <span class:list={['inline-block px-2 py-0.5 rounded text-xs font-semibold', getChgClass(item.weekly_chg_pct)]}>
+                  {formatPct(item.weekly_chg_pct, item.formatted?.weekly)}
+                </span>
+              </td>
+
+              <td class="py-3 px-4 text-right text-xs font-mono tabular-nums text-slate-400 hidden md:table-cell">
+                {item.as_of_date}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</section>

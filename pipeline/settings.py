@@ -1,0 +1,61 @@
+"""Central settings for the Jacky Chan Macro IP multi-agent pipeline."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+try:
+    from dotenv import load_dotenv
+except ImportError:  # pragma: no cover - optional in minimal test envs
+    def load_dotenv(*_args, **_kwargs) -> bool:
+        return False
+
+# Repository root (pipeline/settings.py -> repo root)
+REPO_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(REPO_ROOT / ".env")
+
+# Core directory paths
+DATA_DIR = REPO_ROOT / "data"
+HISTORY_DIR = DATA_DIR / "history"
+PROMPTS_DIR = REPO_ROOT / "prompts"
+CONTENT_DIR = REPO_ROOT / "content"
+DRAFTS_DIR = REPO_ROOT / "drafts"
+DRAFTS_PENDING_DIR = DRAFTS_DIR / "pending"
+DRAFTS_PUBLISHED_DIR = DRAFTS_DIR / "published"
+DRAFTS_REJECTED_DIR = DRAFTS_DIR / "rejected"
+
+# Data files
+MARKET_SNAPSHOT_PATH = DATA_DIR / "market_snapshot.json"
+RISK_INDICATOR_PATH = DATA_DIR / "risk_indicator.json"
+RISK_HISTORY_PATH = HISTORY_DIR / "risk_indicator_history.json"
+DISCLAIMER_PATH = PROMPTS_DIR / "disclaimer.txt"
+
+# Gemini API configuration (defaults: Flash for writer & independent auditor)
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "") or os.getenv("LLM_API_KEY", "")
+WRITER_MODEL = os.getenv("GEMINI_WRITER_MODEL", "gemini-2.5-flash")
+COMPLIANCE_MODEL = os.getenv("GEMINI_COMPLIANCE_MODEL", "gemini-2.5-flash")
+STYLE_MODEL = os.getenv("GEMINI_STYLE_MODEL", "gemini-2.5-flash")
+
+# Pipeline orchestration rules
+MAX_RETRIES = int(os.getenv("MAX_RETRIES", "3"))
+SITE_URL = (os.getenv("SITE_URL") or "https://jc-invest-talks.vercel.app").rstrip("/")
+
+# Telegram Bot notification settings (Draft Queue alerts)
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
+
+# GitHub PR settings (for Draft Queue)
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
+GITHUB_REPOSITORY = os.getenv("GITHUB_REPOSITORY", "")
+GITHUB_DEFAULT_BRANCH = os.getenv("GITHUB_DEFAULT_BRANCH", "main")
+
+
+def load_disclaimer() -> str:
+    """Return the exact verbatim mandatory SFC disclaimer string."""
+    return DISCLAIMER_PATH.read_text(encoding="utf-8").strip()
+
+
+def load_prompt(filename: str) -> str:
+    """Load a prompt template from prompts/."""
+    return (PROMPTS_DIR / filename).read_text(encoding="utf-8").strip()

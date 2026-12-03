@@ -1,0 +1,32 @@
+# Daily Market Risk Indicator (0-100) pillar weights and zone thresholds
+# 0-35: GREEN (低風險進攻) | 36-65: YELLOW (中性震盪) | 66-100: RED (高風險防禦)
+
+weights:
+  volatility: 0.25      # ^VIX level & 5D change
+  bond_stress: 0.20     # US 10Y yield level/spike & 10Y-2Y spread
+  credit_risk: 0.20     # HYG/LQD ratio 5D & 20D change
+  safe_haven: 0.15      # DXY & Gold short-term momentum + co-movement
+  equity_trend: 0.20    # S&P 500 deviation vs 50D & 200D moving averages
+
+zones:
+  green:
+    min_score: 0
+    max_score: 35
+    zone: "GREEN"
+    label_zh: "低風險進攻"
+    color_hex: "#16A34A"
+    default_defense_tip_zh: "宏觀波動受控且信用利差穩定，可維持核心配置節奏，同時保留基本流動性應對數據波動。"
+  yellow:
+    min_score: 36
+    max_score: 65
+    zone: "YELLOW"
+    label_zh: "中性震盪"
+    color_hex: "#D97706"
+    default_defense_tip_zh: "跨資產訊號分化、市場處於區間震盪期，買方宜控制倉位槓桿並加強匯率及利率對沖紀律。"
+  red:
+    min_score: 66
+    max_score: 100
+    zone: "RED"
+    label_zh: "高風險防禦"
+    color_hex: "#DC2626"
+    default_defense_tip_zh: "波動率與避險資金同步升溫，優先守住現金流及資產防線，審慎檢視匯率敞口與高Beta部位。"

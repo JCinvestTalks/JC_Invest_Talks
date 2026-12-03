@@ -1,0 +1,24 @@
+# Secrets & local environment files (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Astro / Node / Vercel
+web/node_modules/
+web/dist/
+.astro/
+web/.astro/
+.vercel/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

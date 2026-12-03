@@ -1,0 +1,85 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DisclaimerBox from '../../components/DisclaimerBox.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, subtitle, date, publishedAtHkt, category, tags, readingTimeMin, riskScoreAtPublish, riskZoneAtPublish, summary } = entry.data;
+
+const zoneText =
+  riskZoneAtPublish === 'GREEN'
+    ? '低風險進攻'
+    : riskZoneAtPublish === 'RED'
+      ? '高風險防禦'
+      : '中性震盪';
+---
+
+<BaseLayout
+  title={title}
+  description={summary}
+  ogType="article"
+  publishedTime={publishedAtHkt || date}
+  currentPath="/articles"
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <nav class="text-xs text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-navy-800">首頁</a>
+      <span>/</span>
+      <a href="/articles" class="hover:text-navy-800">深度筆記</a>
+    </nav>
+
+    <header class="border-b border-slate-200 pb-6 mb-8 space-y-4">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <span class="font-semibold text-navy-800 bg-slate-100 px-2.5 py-0.5 rounded">{category}</span>
+        <span class="font-mono tabular-nums">{publishedAtHkt || date}</span>
+        <span>・約 {readingTimeMin} 分鐘閱讀</span>
+        {typeof riskScoreAtPublish === 'number' && (
+          <span class="font-mono tabular-nums bg-slate-50 border border-slate-200 px-2 py-0.5 rounded text-slate-700">
+            發布時風險溫度計：{riskScoreAtPublish}/100 ({zoneText})
+          </span>
+        )}
+      </div>
+
+      <h1 class="font-serif font-bold text-2xl sm:text-3xl text-ink leading-snug">
+        {title}
+      </h1>
+
+      {subtitle && (
+        <p class="text-base text-slate-600 leading-relaxed">{subtitle}</p>
+      )}
+
+      {tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 pt-1">
+          {tags.map((tag) => (
+            <span class="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded">#{tag}</span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="prose prose-slate max-w-none prose-headings:font-serif prose-headings:text-ink prose-p:leading-relaxed prose-p:text-slate-700 prose-strong:text-ink prose-blockquote:border-l-accent-gold prose-blockquote:bg-slate-50 prose-blockquote:py-1 prose-blockquote:px-4">
+      <Content />
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-slate-200 space-y-6">
+      <DisclaimerBox variant="light" />
+      <div class="flex items-center justify-between text-sm">
+        <a href="/articles" class="font-medium text-navy-800 hover:text-accent-gold transition-colors">
+          &larr; 返回全部深度筆記
+        </a>
+        <a href="/" class="font-medium text-slate-600 hover:text-navy-800 transition-colors">
+          查看今日市場風險溫度計 &rarr;
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

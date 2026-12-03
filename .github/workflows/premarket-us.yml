@@ -1,0 +1,48 @@
+name: US Pre-Market Watchlist Draft (HKT 20:30)
+
+on:
+  schedule:
+    # Mon-Fri HKT 20:30 = UTC 12:30
+    # US DST Note:
+    #   - US EDT (Mar-Nov): US market opens at HKT 21:30 -> HKT 20:30 is T-60 min.
+    #   - US EST (Nov-Mar): US market opens at HKT 22:30 -> HKT 20:30 is T-120 min.
+    - cron: "30 12 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  premarket-us:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "pipeline/requirements.txt"
+
+      - name: Install pipeline dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Configure git bot identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Run US Pre-Market Brief Pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://jc-invest-talks.vercel.app' }}
+        run: |
+          python -m pipeline.orchestrator --mode premarket_us --collect

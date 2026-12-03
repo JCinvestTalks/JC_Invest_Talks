@@ -1,0 +1,21 @@
+---
+import { MANDATORY_DISCLAIMER } from '../lib/disclaimer';
+
+interface Props {
+  variant?: 'light' | 'dark';
+}
+
+const { variant = 'light' } = Astro.props;
+---
+
+<aside
+  aria-label="免責聲明"
+  class:list={[
+    'rounded-md border px-4 py-3.5 text-xs leading-relaxed',
+    variant === 'dark'
+      ? 'bg-navy-900/80 border-navy-700 text-slate-300'
+      : 'bg-slate-50 border-slate-200 text-slate-600',
+  ]}
+>
+  <p class="m-0">{MANDATORY_DISCLAIMER}</p>
+</aside>

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-01",
+  "notes": "Quarterly-maintained official central bank policy meeting dates (HKT) used as fallback/supplement to ForexFactory calendar.",
+  "events": [
+    {
+      "event": "US Non-Farm Payrolls (NFP) & Unemployment Rate",
+      "country": "USD",
+      "date_hkt": "2026-12-04",
+      "time_hkt": "21:30",
+      "impact": "High",
+      "forecast": "185K",
+      "previous": "172K",
+      "actual": null,
+      "source": "central_bank_fallback"
+    },
+    {
+      "event": "US CPI (YoY) Release",
+      "country": "USD",
+      "date_hkt": "2026-12-10",
+      "time_hkt": "21:30",
+      "impact": "High",
+      "forecast": "2.6%",
+      "previous": "2.6%",
+      "actual": null,
+      "source": "central_bank_fallback"
+    },
+    {
+      "event": "ECB Monetary Policy Rate Decision",
+      "country": "EUR",
+      "date_hkt": "2026-12-10",
+      "time_hkt": "21:15",
+      "impact": "High",
+      "forecast": "2.75%",
+      "previous": "3.00%",
+      "actual": null,
+      "source": "central_bank_fallback"
+    },
+    {
+      "event": "FOMC Rate Decision & Summary of Economic Projections",
+      "country": "USD",
+      "date_hkt": "2026-12-17",
+      "time_hkt": "03:00",
+      "impact": "High",
+      "forecast": "4.25%",
+      "previous": "4.50%",
+      "actual": null,
+      "source": "central_bank_fallback"
+    },
+    {
+      "event": "Bank of Japan (BOJ) Policy Rate Decision",
+      "country": "JPY",
+      "date_hkt": "2026-12-18",
+      "time_hkt": "11:00",
+      "impact": "High",
+      "forecast": "0.50%",
+      "previous": "0.50%",
+      "actual": null,
+      "source": "central_bank_fallback"
+    },
+    {
+      "event": "PBOC Loan Prime Rate (1Y/5Y LPR) Fixing",
+      "country": "CNY",
+      "date_hkt": "2026-12-21",
+      "time_hkt": "09:15",
+      "impact": "High",
+      "forecast": "3.10%",
+      "previous": "3.10%",
+      "actual": null,
+      "source": "central_bank_fallback"
+    }
+  ]
+}

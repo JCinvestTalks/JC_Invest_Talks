@@ -1,0 +1,249 @@
+"""Unit tests for Gate 2 (Compliance), Gate 3 (Style), and Orchestrator retry/rejection flows."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from pipeline import settings
+from pipeline.checkers.compliance_checker import ComplianceChecker
+from pipeline.checkers.schemas import CheckerResult
+from pipeline.checkers.style_checker import StyleChecker
+from pipeline.notifiers.notify import normalize_telegram_chat_id
+from pipeline.orchestrator import PipelineOrchestrator
+
+DISCLAIMER = settings.load_disclaimer()
+
+CLEAN_BRIEF = f"""---
+title: "2026-12-04 港股盤前速覽：美債孳息率回升與匯率防守"
+date: "2026-12-04"
+session: "pre_hk"
+risk_score: 47
+risk_zone: "中性震盪"
+---
+
+今日市場風險溫度計報 47/100（中性震盪）。從 20 年進出口廠家 FX Hedging 與買方多資產角度觀察，美債 10 年期孳息率報 4.38%，DXY 報 106.45，市場維持審慎觀望，重點留意流動性與現金流緩衝。
+
+{DISCLAIMER}
+"""
+
+CLEAN_FB_POST = f"""🟡 【市場風險溫度計】今日 47/100（中性震盪）
+
+1️⃣ 美國 10 年期國債孳息率報 4.38%，反映資金成本仍處高位。
+2️⃣ 美元指數 (DXY) 報 106.45，離岸人民幣 (USD/CNH) 報 7.2685，出口企業需留意 FX Hedging 節奏。
+3️⃣ 黃金報 2,668.40，避險配置需求平穩。
+
+【買方筆記】順周期看增長，逆周期看現金流與紀律，防守永遠比預測更有價值。
+
+完整數據與盤前速覽：https://jacky-macro-ip.vercel.app
+
+{DISCLAIMER}
+"""
+
+
+class FakeWriter:
+    """Mock WriterAgent returning scripted drafts and recording revision feedback."""
+
+    def __init__(self, drafts: list[str]) -> None:
+        self.drafts = drafts
+        self.calls: list[dict[str, Any]] = []
+
+    def generate(self, **kwargs: Any) -> str:
+        idx = min(len(self.calls), len(self.drafts) - 1)
+        self.calls.append(kwargs)
+        return self.drafts[idx]
+
+
+class FakeGeminiResponse:
+    def __init__(self, text: str) -> None:
+        self.text = text
+
+
+class FakeGeminiModels:
+    def __init__(self, text: str) -> None:
+        self._text = text
+
+    def generate_content(self, **kwargs: Any) -> FakeGeminiResponse:
+        return FakeGeminiResponse(self._text)
+
+
+class FakeGeminiClient:
+    def __init__(self, text: str) -> None:
+        self.models = FakeGeminiModels(text)
+
+
+# ---------------------------------------------------------------------------
+# Gate 2: Compliance Checker Tests
+# ---------------------------------------------------------------------------
+
+
+def test_compliance_passes_clean_educational_content() -> None:
+    checker = ComplianceChecker(enable_llm=False)
+    result = checker.check(CLEAN_BRIEF)
+    assert result.passed
+    assert result.status == "PASS"
+    assert result.errors == []
+    assert result.details["disclaimer_exact_match"] is True
+
+
+@pytest.mark.parametrize(
+    "forbidden_snippet",
+    [
+        "歡迎查詢雲鋒金融開戶服務。",
+        "本公司萬通保險提供最新理財方案。",
+        "聯絡 YF Life 客戶經理了解更多。",
+        "Yunfeng 專屬研究報告。",
+        "該股目標價 120 港元，建議買入。",
+        "現價買入價 50 元，止蝕位 45 元。",
+        "這個策略必賺，保證回報每年 8%。",
+        "私訊領取開戶優惠與儲蓄險方案。",
+    ],
+)
+def test_compliance_blocks_forbidden_terms(forbidden_snippet: str) -> None:
+    checker = ComplianceChecker(enable_llm=False)
+    bad_text = f"{CLEAN_BRIEF}\n{forbidden_snippet}\n{DISCLAIMER}"
+    result = checker.check(bad_text)
+    assert not result.passed
+    assert result.status == "FAIL"
+    assert any("[HARD_BLOCK]" in e for e in result.errors)
+
+
+def test_compliance_fails_when_disclaimer_missing_or_modified() -> None:
+    checker = ComplianceChecker(enable_llm=False)
+    no_disclaimer = CLEAN_BRIEF.replace(DISCLAIMER, "")
+    res_missing = checker.check(no_disclaimer)
+    assert not res_missing.passed
+    assert any("[DISCLAIMER_MISSING]" in e for e in res_missing.errors)
+
+    altered_disclaimer = CLEAN_BRIEF.replace("獨立專業顧問", "專業人士")
+    res_altered = checker.check(altered_disclaimer)
+    assert not res_altered.passed
+    assert any("[DISCLAIMER_MISSING]" in e for e in res_altered.errors)
+
+
+def test_compliance_llm_audit_blocks_subtle_violation() -> None:
+    fake_client = FakeGeminiClient(
+        '{"passed": false, "violations": ["暗示讀者於低位買入特定科技股"], "feedback_for_writer": "移除任何暗示個股買入的表述。"}'
+    )
+    checker = ComplianceChecker(client=fake_client, enable_llm=True)
+    result = checker.check(CLEAN_BRIEF)
+    assert not result.passed
+    assert any("[LLM_AUDIT]" in e for e in result.errors)
+    assert "移除任何暗示個股買入" in result.feedback_for_writer
+
+
+# ---------------------------------------------------------------------------
+# Gate 3: Style Checker Deterministic Tests
+# ---------------------------------------------------------------------------
+
+
+def test_style_blocks_clickbait_and_missing_fb_link() -> None:
+    checker = StyleChecker(enable_llm=False)
+
+    clickbait = f"震驚！！！市場全面崩盤倒數 🚀🚀🚀\n{DISCLAIMER}"
+    res_cb = checker.check(clickbait, content_type="article")
+    assert not res_cb.passed
+    assert any("[CLICKBAIT]" in e for e in res_cb.errors)
+
+    fb_no_link = CLEAN_FB_POST.replace("https://jacky-macro-ip.vercel.app", "（稍後補上）")
+    res_fb = checker.check(fb_no_link, content_type="fb_post")
+    assert not res_fb.passed
+    assert any("[FB_LINK_MISSING]" in e for e in res_fb.errors)
+
+    res_clean_fb = checker.check(CLEAN_FB_POST, content_type="fb_post")
+    assert res_clean_fb.passed
+
+
+# ---------------------------------------------------------------------------
+# Orchestrator Retry & Rejection Loop Tests
+# ---------------------------------------------------------------------------
+
+
+def test_orchestrator_retries_and_passes_on_second_attempt(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "DRAFTS_PENDING_DIR", tmp_path / "pending")
+    monkeypatch.setattr(settings, "DRAFTS_REJECTED_DIR", tmp_path / "rejected")
+    monkeypatch.setattr(settings, "REPO_ROOT", tmp_path)
+
+    bad_first_draft = f"這隻股票目標價 200 元，必賺！\n{DISCLAIMER}"
+    writer = FakeWriter([bad_first_draft, CLEAN_FB_POST])
+
+    pass_data_gate = lambda _text: CheckerResult(checker_name="data_accuracy", status="PASS")
+    orchestrator = PipelineOrchestrator(
+        writer=writer,  # type: ignore[arg-type]
+        compliance_checker=ComplianceChecker(enable_llm=False),
+        style_checker=StyleChecker(enable_llm=False),
+        data_stage_a_fn=lambda: CheckerResult(checker_name="data_accuracy", status="PASS"),
+        data_stage_b_fn=pass_data_gate,
+        max_retries=3,
+    )
+
+    outcome = orchestrator.run_single_item(
+        "fb_post",
+        market_snapshot={"dummy": True},
+        risk_indicator={"composite_score": 47, "zone_label_zh": "中性震盪"},
+        date_str="2026-12-04",
+        dry_run=True,
+    )
+
+    assert outcome.passed is True
+    assert outcome.attempts == 2
+    assert len(writer.calls) == 2
+    assert writer.calls[1]["revision_feedback"] is not None
+    assert outcome.output_path.exists()
+    assert "pending" in str(outcome.output_path)
+
+
+def test_orchestrator_rejects_after_max_retries(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "DRAFTS_PENDING_DIR", tmp_path / "pending")
+    monkeypatch.setattr(settings, "DRAFTS_REJECTED_DIR", tmp_path / "rejected")
+    monkeypatch.setattr(settings, "REPO_ROOT", tmp_path)
+
+    always_bad = "歡迎開戶萬通保險，目標價 100 元，必賺！"
+    writer = FakeWriter([always_bad, always_bad, always_bad])
+
+    pass_data_gate = lambda _text: CheckerResult(checker_name="data_accuracy", status="PASS")
+    orchestrator = PipelineOrchestrator(
+        writer=writer,  # type: ignore[arg-type]
+        compliance_checker=ComplianceChecker(enable_llm=False),
+        style_checker=StyleChecker(enable_llm=False),
+        data_stage_a_fn=lambda: CheckerResult(checker_name="data_accuracy", status="PASS"),
+        data_stage_b_fn=pass_data_gate,
+        max_retries=3,
+    )
+
+    outcome = orchestrator.run_single_item(
+        "article",
+        market_snapshot={"dummy": True},
+        risk_indicator={"composite_score": 47, "zone_label_zh": "中性震盪"},
+        date_str="2026-12-04",
+        dry_run=True,
+    )
+
+    assert outcome.passed is False
+    assert outcome.attempts == 3
+    assert outcome.output_path.exists()
+    assert "rejected" in str(outcome.output_path)
+    assert "REJECTED_AUDIT_LOG" in outcome.output_path.read_text(encoding="utf-8")
+    # Ensure nothing leaked into pending/
+    pending_articles = tmp_path / "pending" / "articles"
+    assert not pending_articles.exists() or not list(pending_articles.glob("*.md"))
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("t.me/JCinvestTalks", "@JCinvestTalks"),
+        ("https://t.me/JCinvestTalks", "@JCinvestTalks"),
+        ("http://t.me/JCinvestTalks/", "@JCinvestTalks"),
+        ("@JCinvestTalks", "@JCinvestTalks"),
+        ("-1001234567890", "-1001234567890"),
+    ],
+)
+def test_normalize_telegram_chat_id(raw: str, expected: str) -> None:
+    assert normalize_telegram_chat_id(raw) == expected
