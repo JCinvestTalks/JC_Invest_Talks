@@ -16,21 +16,50 @@ from pipeline.checkers.schemas import CheckerResult
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
         "Forbidden financial institution / insurance brand mention",
-        re.compile(r"(雲鋒金融|雲鋒|萬通保險|萬通|YF\s*Life|Yunfeng)", re.IGNORECASE),
+        re.compile(r"(雲鋒金融|雲鋒|云锋金融|云锋|萬通保險|萬通|万通保险|万通|YF\s*Life|Yunfeng)", re.IGNORECASE),
     ),
     (
         "Sell-side product promotion / solicitation",
-        re.compile(r"(儲蓄險|保單方案|開戶優惠|開戶獎賞|迎新優惠|私訊領取|PM\s*我|聯絡我開戶|免費領取方案)", re.IGNORECASE),
+        re.compile(
+            r"(儲蓄險|储蓄险|保單方案|保单方案|開戶優惠|开户优惠|開戶獎賞|开户奖赏|迎新優惠|私訊領取|私信领取|PM\s*我|聯絡我開戶|免费领取方案|免費領取方案)",
+            re.IGNORECASE,
+        ),
     ),
     (
         "Target price or specific buy/sell trading level",
-        re.compile(r"(目標價|上望\s*\d|下看\s*\d|買入價|沽出價|入場價|止蝕位|止賺位|止損位|建議買入|建議沽出|現價買入|逢低吸納|強力買入)", re.IGNORECASE),
+        re.compile(
+            r"(目標價|目标价|上望\s*\d|下看\s*\d|買入價|买入价|沽出價|卖出价|入場價|入场价|止蝕位|止賺位|止損位|止损位|止盈位|建議買入|建议买入|建議沽出|建议卖出|現價買入|现价买入|逢低吸納|逢低吸纳|強力買入|强力买入)",
+            re.IGNORECASE,
+        ),
     ),
     (
         "Guaranteed return or misleading claim",
-        re.compile(r"(必賺|穩賺|保證回報|無風險回報|零風險回報|穩贏|翻倍秘訣|抄底良機)", re.IGNORECASE),
+        re.compile(r"(必賺|必赚|穩賺|稳赚|保證回報|保证回报|無風險回報|无风险回报|零風險回報|零风险回报|穩贏|稳赢|翻倍秘訣|抄底良機|guaranteed\s+return)", re.IGNORECASE),
     ),
 ]
+
+LOCALIZED_DISCLAIMERS: dict[str, str] = {
+    "zh-cn": (
+        "免责声明：本内容纯属个人市场观察及一般财经知识分享，并不构成任何投资、法律或税务意见，"
+        "亦不构成任何证券或金融产品之买卖要约或招揽。投资涉及风险，过往表现不代表未来回报，"
+        "作出任何投资决定前请咨询独立专业顾问。"
+    ),
+    "en": (
+        "Disclaimer: This content is strictly personal market observation and general financial knowledge sharing. "
+        "It does not constitute investment, legal, or tax advice, nor an offer or solicitation to buy or sell any "
+        "securities or financial products. Investing involves risk, and past performance is not indicative of future "
+        "results. Please consult an independent professional advisor before making any investment decision."
+    ),
+}
+
+
+def get_expected_disclaimer(lang: str = "zh-hk") -> str:
+    """Return the exact mandatory SFC disclaimer string for the given locale."""
+    if lang == "zh-hk":
+        return settings.load_disclaimer()
+    if lang in LOCALIZED_DISCLAIMERS:
+        return LOCALIZED_DISCLAIMERS[lang]
+    raise ValueError(f"Unsupported disclaimer lang: {lang}")
 
 
 def _extract_json_object(raw_text: str) -> dict[str, Any]:
@@ -72,7 +101,7 @@ class ComplianceChecker:
             self._client = genai.Client(api_key=self.api_key)
         return self._client
 
-    def check_hard_rules(self, text: str) -> tuple[list[str], dict[str, Any]]:
+    def check_hard_rules(self, text: str, *, lang: str = "zh-hk") -> tuple[list[str], dict[str, Any]]:
         """Run deterministic regex blocklist and exact verbatim disclaimer verification."""
         errors: list[str] = []
         matched_rules: list[str] = []
@@ -84,14 +113,15 @@ class ComplianceChecker:
                 errors.append(f"[HARD_BLOCK] {label}: {', '.join(unique_hits)}")
                 matched_rules.append(label)
 
-        disclaimer = settings.load_disclaimer()
+        disclaimer = get_expected_disclaimer(lang)
         disclaimer_present = disclaimer in text
         if not disclaimer_present:
             errors.append(
-                "[DISCLAIMER_MISSING] Exact verbatim mandatory SFC disclaimer from prompts/disclaimer.txt is missing or altered."
+                f"[DISCLAIMER_MISSING] Exact verbatim mandatory SFC disclaimer for lang='{lang}' is missing or altered."
             )
 
         return errors, {
+            "lang": lang,
             "hard_rule_hits": matched_rules,
             "disclaimer_exact_match": disclaimer_present,
         }
@@ -119,17 +149,18 @@ class ComplianceChecker:
         feedback = str(parsed.get("feedback_for_writer", "")).strip()
         return passed, violations, feedback
 
-    def check(self, text: str) -> CheckerResult:
+    def check(self, text: str, *, lang: str = "zh-hk", run_llm: bool | None = None) -> CheckerResult:
         """Execute Layer A (hard rules + disclaimer) and optionally Layer B (independent LLM)."""
-        errors, details = self.check_hard_rules(text)
+        errors, details = self.check_hard_rules(text, lang=lang)
         feedback_parts: list[str] = []
 
         if errors:
             feedback_parts.append(
-                "必須立即移除所有違規詞彙（禁止提及雲鋒/萬通/YF Life、任何目標價/買入價/止蝕/必賺/開戶推銷），並確保文末一字不差附上標準免責聲明。"
+                "必須立即移除所有違規詞彙（禁止提及雲鋒/云锋/萬通/万通/YF Life、任何目標價/買入價/止蝕/必賺/開戶推銷），並確保文末一字不差附上對應語言的標準免責聲明。"
             )
 
-        if self.enable_llm and (self._client is not None or self.api_key):
+        use_llm = self.enable_llm if run_llm is None else run_llm
+        if use_llm and (self._client is not None or self.api_key):
             try:
                 llm_passed, llm_violations, llm_feedback = self.check_with_llm(text)
                 details["llm_audit_ran"] = True

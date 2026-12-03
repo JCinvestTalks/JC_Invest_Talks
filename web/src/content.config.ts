@@ -1,20 +1,32 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const articleSchema = z.object({
+  title: z.string(),
+  subtitle: z.string().optional(),
+  date: z.string(),
+  publishedAtHkt: z.string().optional(),
+  category: z.string().default('深度宏觀與買方筆記'),
+  tags: z.array(z.string()).default([]),
+  riskScoreAtPublish: z.number().optional(),
+  riskZoneAtPublish: z.enum(['GREEN', 'YELLOW', 'RED']).optional(),
+  summary: z.string(),
+  readingTimeMin: z.number().default(4),
+});
+
 const articles = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: '../content/articles' }),
-  schema: z.object({
-    title: z.string(),
-    subtitle: z.string().optional(),
-    date: z.string(),
-    publishedAtHkt: z.string().optional(),
-    category: z.string().default('深度宏觀與買方筆記'),
-    tags: z.array(z.string()).default([]),
-    riskScoreAtPublish: z.number().optional(),
-    riskZoneAtPublish: z.enum(['GREEN', 'YELLOW', 'RED']).optional(),
-    summary: z.string(),
-    readingTimeMin: z.number().default(4),
-  }),
+  loader: glob({ pattern: '*.md', base: '../content/articles' }),
+  schema: articleSchema,
+});
+
+const articlesZhCn = defineCollection({
+  loader: glob({ pattern: '*.md', base: '../content/articles/zh-cn' }),
+  schema: articleSchema,
+});
+
+const articlesEn = defineCollection({
+  loader: glob({ pattern: '*.md', base: '../content/articles/en' }),
+  schema: articleSchema,
 });
 
 const briefs = defineCollection({
@@ -34,5 +46,7 @@ const briefs = defineCollection({
 
 export const collections = {
   articles,
+  articlesZhCn,
+  articlesEn,
   briefs,
 };

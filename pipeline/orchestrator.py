@@ -30,6 +30,7 @@ class GenerationOutcome:
     draft_text: str
     output_path: Path
     checker_results: list[CheckerResult]
+    lang: str = "zh-hk"
 
 
 def _default_data_stage_a() -> CheckerResult:
@@ -180,6 +181,97 @@ class PipelineOrchestrator:
             checker_results=last_results,
         )
 
+    def translate_article_locales(
+        self,
+        zh_hk_outcome: GenerationOutcome,
+        market_snapshot: dict[str, Any],
+        risk_indicator: dict[str, Any],
+        *,
+        target_langs: tuple[str, ...] = ("zh-cn", "en"),
+        dry_run: bool = False,
+    ) -> list[GenerationOutcome]:
+        """Translate a passing zh-hk article into zh-cn and en, verifying Data Stage B + Compliance blocklist/disclaimer."""
+        slug_filename = zh_hk_outcome.output_path.name
+        translation_outcomes: list[GenerationOutcome] = []
+
+        for lang in target_langs:
+            revision_feedback: list[str] = []
+            previous_draft: str | None = None
+            last_results: list[CheckerResult] = []
+            translated_text = ""
+            passed = False
+
+            for attempt in range(1, self.max_retries + 1):
+                translated_text = self.writer.translate_article(
+                    zh_hk_outcome.draft_text,
+                    lang,  # type: ignore[arg-type]
+                    market_snapshot,
+                    risk_indicator,
+                    revision_feedback=revision_feedback or None,
+                    previous_draft=previous_draft,
+                )
+                gate1 = self.data_stage_b_fn(translated_text)
+                gate2 = self.compliance_checker.check(translated_text, lang=lang, run_llm=False)
+                last_results = [gate1, gate2]
+
+                if all(r.passed for r in last_results):
+                    out_dir = settings.DRAFTS_PENDING_DIR / "articles" / lang
+                    out_dir.mkdir(parents=True, exist_ok=True)
+                    out_path = out_dir / slug_filename
+                    out_path.write_text(translated_text + "\n", encoding="utf-8")
+                    translation_outcomes.append(
+                        GenerationOutcome(
+                            content_type="article",
+                            passed=True,
+                            attempts=attempt,
+                            draft_text=translated_text,
+                            output_path=out_path,
+                            checker_results=last_results,
+                            lang=lang,
+                        )
+                    )
+                    passed = True
+                    break
+
+                previous_draft = translated_text
+                revision_feedback = []
+                for r in last_results:
+                    if not r.passed:
+                        if r.feedback_for_writer:
+                            revision_feedback.append(f"[{r.checker_name}] {r.feedback_for_writer}")
+                        for err in r.errors:
+                            revision_feedback.append(f"[{r.checker_name}] {err}")
+
+            if not passed:
+                settings.DRAFTS_REJECTED_DIR.mkdir(parents=True, exist_ok=True)
+                stamp = datetime.now(HKT).strftime("%Y%m%d-%H%M%S")
+                rejected_path = settings.DRAFTS_REJECTED_DIR / f"{stamp}-article-{lang}-rejected.md"
+                audit_dump = json.dumps([r.model_dump() for r in last_results], ensure_ascii=False, indent=2)
+                rejected_path.write_text(
+                    f"{translated_text}\n\n<!-- REJECTED_AUDIT_LOG\n{audit_dump}\n-->\n",
+                    encoding="utf-8",
+                )
+                all_errors = [err for r in last_results if not r.passed for err in r.errors]
+                notify_pipeline_failure(
+                    content_type=f"article ({lang})",
+                    errors=all_errors,
+                    rejected_path=str(rejected_path.relative_to(settings.REPO_ROOT)),
+                    dry_run=dry_run,
+                )
+                translation_outcomes.append(
+                    GenerationOutcome(
+                        content_type="article",
+                        passed=False,
+                        attempts=self.max_retries,
+                        draft_text=translated_text,
+                        output_path=rejected_path,
+                        checker_results=last_results,
+                        lang=lang,
+                    )
+                )
+
+        return translation_outcomes
+
     def run_mode(
         self,
         mode: str,
@@ -232,18 +324,26 @@ class PipelineOrchestrator:
         today_hkt = datetime.now(HKT).strftime("%Y-%m-%d")
         outcomes: list[GenerationOutcome] = []
         for ctype in targets:
-            outcomes.append(
-                self.run_single_item(
-                    ctype,
-                    market_snapshot,
-                    risk_indicator,
-                    session=session,
-                    risk_history=risk_history if ctype == "article" else None,
-                    topic_hint=topic or None,
-                    date_str=today_hkt,
-                    dry_run=dry_run,
-                )
+            outcome = self.run_single_item(
+                ctype,
+                market_snapshot,
+                risk_indicator,
+                session=session,
+                risk_history=risk_history if ctype == "article" else None,
+                topic_hint=topic or None,
+                date_str=today_hkt,
+                dry_run=dry_run,
             )
+            outcomes.append(outcome)
+            if ctype == "article" and outcome.passed:
+                outcomes.extend(
+                    self.translate_article_locales(
+                        outcome,
+                        market_snapshot,
+                        risk_indicator,
+                        dry_run=dry_run,
+                    )
+                )
 
         passed_outcomes = [o for o in outcomes if o.passed]
         if passed_outcomes:

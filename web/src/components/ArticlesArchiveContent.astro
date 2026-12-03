@@ -12,7 +12,9 @@ const { lang = 'zh-hk' } = Astro.props;
 const t = COPY[lang].articles;
 const currentPath = localizedPath(lang, '/articles');
 
-const articles = (await getCollection('articles')).sort((a, b) =>
+const articleCollection =
+  lang === 'zh-cn' ? 'articlesZhCn' : lang === 'en' ? 'articlesEn' : 'articles';
+const articles = (await getCollection(articleCollection)).sort((a, b) =>
   b.data.date.localeCompare(a.data.date)
 );
 ---

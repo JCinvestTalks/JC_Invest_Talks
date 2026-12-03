@@ -1,5 +1,5 @@
 ---
-import { COPY, type Lang } from '../lib/i18n';
+import { COPY, localizedPath, type Lang } from '../lib/i18n';
 
 interface Props {
   slug: string;
@@ -28,8 +28,8 @@ const {
 } = Astro.props;
 
 const t = COPY[lang].articles;
+const articleHref = `${localizedPath(lang, '/articles')}/${slug}`;
 const showRiskScore = typeof riskScoreAtPublish === 'number';
-const showOriginalBadge = Boolean(t.originalLangBadge);
 const displayTags = tags.slice(0, 4);
 
 const zoneDot =
@@ -47,11 +47,6 @@ const zoneDot =
         <span class="font-semibold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">{category}</span>
         <span class="font-mono tabular-nums">{date}</span>
         <span>· {readingTimeMin} {t.readingTime}</span>
-        {showOriginalBadge && (
-          <span class="text-[11px] bg-amber-50 text-amber-800 border border-amber-200/80 px-2 py-0.5 rounded">
-            {t.originalLangBadge}
-          </span>
-        )}
       </div>
       {showRiskScore && (
         <span class="inline-flex items-center gap-1.5 font-mono tabular-nums text-[11px] text-slate-600 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded">
@@ -62,7 +57,7 @@ const zoneDot =
     </div>
 
     <h3 class="font-serif font-bold text-lg sm:text-xl text-ink leading-snug mb-2.5">
-      <a href={`/articles/${slug}`} class="hover:text-navy-700 transition-colors">
+      <a href={articleHref} class="hover:text-navy-700 transition-colors">
         {title}
       </a>
     </h3>
@@ -80,7 +75,7 @@ const zoneDot =
         </span>
       ))}
     </div>
-    <a href={`/articles/${slug}`} class="text-xs font-semibold text-navy-800 hover:text-accent-gold transition-colors">
+    <a href={articleHref} class="text-xs font-semibold text-navy-800 hover:text-accent-gold transition-colors">
       {t.readArticle} &rarr;
     </a>
   </div>

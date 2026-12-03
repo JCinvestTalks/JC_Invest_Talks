@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 
 from pipeline import settings
-from pipeline.checkers.compliance_checker import ComplianceChecker
+from pipeline.checkers.compliance_checker import ComplianceChecker, get_expected_disclaimer
 from pipeline.checkers.schemas import CheckerResult
 from pipeline.checkers.style_checker import StyleChecker
 from pipeline.notifiers.notify import normalize_telegram_chat_id
@@ -247,3 +247,62 @@ def test_orchestrator_rejects_after_max_retries(
 )
 def test_normalize_telegram_chat_id(raw: str, expected: str) -> None:
     assert normalize_telegram_chat_id(raw) == expected
+
+
+def test_trilingual_article_translation_and_compliance(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "DRAFTS_PENDING_DIR", tmp_path / "pending")
+    monkeypatch.setattr(settings, "DRAFTS_REJECTED_DIR", tmp_path / "rejected")
+    monkeypatch.setattr(settings, "REPO_ROOT", tmp_path)
+
+    zh_cn_disclaimer = get_expected_disclaimer("zh-cn")
+    en_disclaimer = get_expected_disclaimer("en")
+
+    class FakeTrilingualWriter(FakeWriter):
+        def translate_article(
+            self,
+            zh_hk_content: str,
+            target_lang: str,
+            snapshot: dict[str, Any],
+            risk: dict[str, Any],
+            **kwargs: Any,
+        ) -> str:
+            if target_lang == "zh-cn":
+                return f"---\ntitle: \"宏观深度笔记\"\n---\n\n简体中文深度内容 47/100。\n\n{zh_cn_disclaimer}"
+            return f"---\ntitle: \"Macro Deep Dive\"\n---\n\nEnglish institutional commentary 47/100.\n\n{en_disclaimer}"
+
+    writer = FakeTrilingualWriter([CLEAN_BRIEF])
+    pass_data = lambda _text: CheckerResult(checker_name="data_accuracy", status="PASS")
+    orchestrator = PipelineOrchestrator(
+        writer=writer,  # type: ignore[arg-type]
+        compliance_checker=ComplianceChecker(enable_llm=False),
+        style_checker=StyleChecker(enable_llm=False),
+        data_stage_a_fn=lambda: CheckerResult(checker_name="data_accuracy", status="PASS"),
+        data_stage_b_fn=pass_data,
+        max_retries=3,
+    )
+
+    zh_hk = orchestrator.run_single_item(
+        "article",
+        market_snapshot={"dummy": True},
+        risk_indicator={"composite_score": 47, "zone_label_zh": "中性震盪"},
+        date_str="2026-12-04",
+        dry_run=True,
+    )
+    assert zh_hk.passed
+    translations = orchestrator.translate_article_locales(
+        zh_hk,
+        market_snapshot={"dummy": True},
+        risk_indicator={"composite_score": 47, "zone_label_zh": "中性震盪"},
+        dry_run=True,
+    )
+    assert len(translations) == 2
+    assert all(t.passed for t in translations)
+    assert (tmp_path / "pending" / "articles" / "zh-cn" / "2026-12-04-weekly-macro.md").exists()
+    assert (tmp_path / "pending" / "articles" / "en" / "2026-12-04-weekly-macro.md").exists()
+
+    # Simplified Chinese forbidden brand check
+    checker = ComplianceChecker(enable_llm=False)
+    bad_cn = f"推荐云锋金融产品。\n{zh_cn_disclaimer}"
+    assert not checker.check(bad_cn, lang="zh-cn").passed

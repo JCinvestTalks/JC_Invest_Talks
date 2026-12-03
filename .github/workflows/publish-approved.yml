@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "drafts/pending/articles/*.md"
+      - "drafts/pending/articles/zh-cn/*.md"
+      - "drafts/pending/articles/en/*.md"
       - "drafts/pending/briefs/*.md"
       - "drafts/pending/fb/*.md"
 
@@ -24,11 +26,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          mkdir -p content/articles content/briefs drafts/published
+          mkdir -p content/articles content/articles/zh-cn content/articles/en content/briefs drafts/published
 
           shopt -s nullglob
           for f in drafts/pending/articles/*.md; do
             git mv "$f" "content/articles/$(basename "$f")"
+          done
+          for f in drafts/pending/articles/zh-cn/*.md; do
+            git mv "$f" "content/articles/zh-cn/$(basename "$f")"
+          done
+          for f in drafts/pending/articles/en/*.md; do
+            git mv "$f" "content/articles/en/$(basename "$f")"
           done
           for f in drafts/pending/briefs/*.md; do
             git mv "$f" "content/briefs/$(basename "$f")"

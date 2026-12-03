@@ -25,7 +25,9 @@ const briefs = (await getCollection('briefs')).sort((a, b) =>
 );
 const latestBrief = briefs[0];
 
-const articles = (await getCollection('articles'))
+const articleCollection =
+  lang === 'zh-cn' ? 'articlesZhCn' : lang === 'en' ? 'articlesEn' : 'articles';
+const articles = (await getCollection(articleCollection))
   .sort((a, b) => b.data.date.localeCompare(a.data.date))
   .slice(0, 4);
 ---

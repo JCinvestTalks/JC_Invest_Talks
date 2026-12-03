@@ -18,6 +18,15 @@ export function localizedPath(lang: Lang, basePath: '/' | '/articles' | '/about'
 
 export function getSwitchTargets(currentPath: string): Record<Lang, string> {
   const clean = currentPath.replace(/^\/(zh-cn|en)(?=\/|$)/, '') || '/';
+  const articleMatch = clean.match(/^\/articles\/([^/]+)\/?$/);
+  if (articleMatch) {
+    const slug = articleMatch[1];
+    return {
+      'zh-hk': `/articles/${slug}`,
+      'zh-cn': `/zh-cn/articles/${slug}`,
+      en: `/en/articles/${slug}`,
+    };
+  }
   const normalized =
     clean.startsWith('/about')
       ? '/about'

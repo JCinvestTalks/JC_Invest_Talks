@@ -136,3 +136,65 @@ class WriterAgent:
         if not text:
             raise RuntimeError(f"WriterAgent returned empty text for {content_type}.")
         return text
+
+    def translate_article(
+        self,
+        zh_hk_content: str,
+        target_lang: Literal["zh-cn", "en"],
+        snapshot: dict[str, Any],
+        risk: dict[str, Any],
+        *,
+        revision_feedback: list[str] | None = None,
+        previous_draft: str | None = None,
+    ) -> str:
+        """Translate an approved zh-hk deep-dive article into zh-cn or en preserving all numbers and frontmatter."""
+        if target_lang not in ("zh-cn", "en"):
+            raise ValueError(f"Unsupported target_lang: {target_lang}")
+
+        persona = settings.load_prompt("persona_jacky.md")
+        translate_prompt = settings.load_prompt("writer_article_translate.md")
+        system_instruction = f"{persona}\n\n---\n\n{translate_prompt}"
+
+        ground_truth = {
+            "target_lang": target_lang,
+            "risk_indicator": risk,
+            "market_snapshot": snapshot,
+        }
+        parts = [
+            f"目標語言 (`target_lang`): `{target_lang}`",
+            "\n### 已通過三重審核的香港繁體中文原文 (`zh-hk`)",
+            zh_hk_content,
+            "\n### 數據來源 JSON（翻譯後所有數字必須 100% 一致）",
+            "```json",
+            json.dumps(ground_truth, ensure_ascii=False, indent=2),
+            "```",
+        ]
+        if revision_feedback and previous_draft:
+            parts.extend(
+                [
+                    "\n### 審核退回修改要求（請逐項修正，並保留完整 Frontmatter、精確數字與對應語言免責聲明）",
+                    "\n".join(f"- {fb}" for fb in revision_feedback),
+                    "\n### 上一版翻譯草稿",
+                    previous_draft,
+                ]
+            )
+
+        try:
+            from google.genai import types
+
+            gen_config: Any = types.GenerateContentConfig(
+                system_instruction=system_instruction,
+                temperature=0.2,
+            )
+        except ImportError:
+            gen_config = {"system_instruction": system_instruction, "temperature": 0.2}
+
+        response = self.client.models.generate_content(
+            model=self.model,
+            contents="\n".join(parts),
+            config=gen_config,
+        )
+        text = (response.text or "").strip()
+        if not text:
+            raise RuntimeError(f"WriterAgent returned empty translation for target_lang={target_lang}.")
+        return text
