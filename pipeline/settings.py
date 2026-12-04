@@ -35,12 +35,12 @@ DISCLAIMER_PATH = PROMPTS_DIR / "disclaimer.txt"
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "auto").strip().lower()
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
 OPENROUTER_BASE_URL = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
-OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free")
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openrouter/free")
 OPENROUTER_FALLBACKS = [
     m.strip()
     for m in os.getenv(
         "OPENROUTER_FALLBACKS",
-        "meta-llama/llama-3.3-70b-instruct:free,openrouter/free",
+        "openrouter/free",
     ).split(",")
     if m.strip()
 ]

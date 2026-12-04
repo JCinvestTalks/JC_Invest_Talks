@@ -553,12 +553,8 @@ def test_openrouter_auto_resolution_json_retry_and_fallback(monkeypatch: pytest.
     monkeypatch.setattr(settings, "GROQ_API_KEY", "")
     monkeypatch.setattr(settings, "OPENAI_API_KEY", "sk-or-v1-test")
     monkeypatch.setattr(settings, "OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
-    monkeypatch.setattr(settings, "OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free")
-    monkeypatch.setattr(
-        settings,
-        "OPENROUTER_FALLBACKS",
-        ["meta-llama/llama-3.3-70b-instruct:free", "openrouter/free"],
-    )
+    monkeypatch.setattr(settings, "OPENROUTER_MODEL", "openrouter/free")
+    monkeypatch.setattr(settings, "OPENROUTER_FALLBACKS", ["openrouter/free"])
 
     assert resolve_provider() == "openrouter"
 
@@ -577,23 +573,25 @@ def test_openrouter_auto_resolution_json_retry_and_fallback(monkeypatch: pytest.
         assert url == "https://openrouter.ai/api/v1/chat/completions"
         assert headers["Authorization"] == "Bearer sk-or-v1-test"
         assert headers["X-Title"] == "JC Invest Talks"
-        assert timeout == 60.0
+        assert json["max_tokens"] == 8000
+        assert timeout == 90.0
         calls.append(dict(json))
-        # 1st model: HTTP 400 with response_format, then HTTP 429 on retry -> falls back to openrouter/free
-        if json["model"] == "meta-llama/llama-3.3-70b-instruct:free":
-            if "response_format" in json:
-                return FakeHttpResponse(400, {"error": "response_format unsupported"})
-            return FakeHttpResponse(429, {"error": "rate limited"})
+        # Call 1: HTTP 400 rejecting reasoning/response_format -> retries immediately without them (Call 2)
+        if len(calls) == 1:
+            return FakeHttpResponse(400, {"error": "reasoning unsupported"})
+        # Call 2: empty content with finish_reason=length -> triggers next openrouter/free attempt (Call 3)
+        if len(calls) == 2:
+            return FakeHttpResponse(200, {"choices": [{"finish_reason": "length", "message": {"content": ""}}]})
+        # Call 3: succeeds!
         return FakeHttpResponse(200, {"choices": [{"message": {"content": '{"passed": true}'}}]})
 
     monkeypatch.setattr(llm_client_mod.requests, "post", fake_post)
 
     out = generate_text("sys", "usr", json_mode=True)
     assert out == '{"passed": true}'
-    assert [c["model"] for c in calls] == [
-        "meta-llama/llama-3.3-70b-instruct:free",
-        "meta-llama/llama-3.3-70b-instruct:free",
-        "openrouter/free",
-    ]
+    assert len(calls) == 3
+    assert calls[0]["model"] == "openrouter/free"
+    assert calls[0]["reasoning"] == {"effort": "low"}
     assert "response_format" in calls[0]
+    assert "reasoning" not in calls[1]
     assert "response_format" not in calls[1]

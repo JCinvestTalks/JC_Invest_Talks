@@ -14,7 +14,9 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_TIMEOUT_SECONDS = 45.0
 GITHUB_MODELS_TIMEOUT_SECONDS = 60.0
+OPENROUTER_TIMEOUT_SECONDS = 90.0
 DEFAULT_MAX_TOKENS = 2500
+OPENROUTER_MAX_TOKENS = 8000
 GITHUB_MODELS_SECONDARY_BASE_URL = "https://models.inference.ai.azure.com"
 
 
@@ -297,9 +299,9 @@ def _call_openrouter_http(
     temperature: float,
     json_mode: bool,
     model_override: str | None = None,
-    max_tokens: int = DEFAULT_MAX_TOKENS,
+    max_tokens: int = OPENROUTER_MAX_TOKENS,
 ) -> str:
-    """Call OpenRouter /chat/completions via requests.post with HTTP 400 json_mode retry and model fallback chain."""
+    """Call OpenRouter /chat/completions via requests.post with reasoning cap, HTTP 400 retry, and 3x dynamic retries."""
     url = f"{settings.OPENROUTER_BASE_URL.rstrip('/')}/chat/completions"
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -308,9 +310,17 @@ def _call_openrouter_http(
         "X-Title": "JC Invest Talks",
     }
     candidates = _build_openrouter_model_candidates(model_override)
+    # Expand openrouter/free to 3 attempts so dynamic routing recovers from reasoning-length or rate-limit hits
+    attempts_plan: list[str] = []
+    for candidate in candidates:
+        if candidate == "openrouter/free":
+            attempts_plan.extend(["openrouter/free", "openrouter/free", "openrouter/free"])
+        else:
+            attempts_plan.append(candidate)
+
     errors: list[str] = []
 
-    for candidate in candidates:
+    for idx, candidate in enumerate(attempts_plan, start=1):
         base_payload: dict[str, Any] = {
             "model": candidate,
             "messages": [
@@ -321,6 +331,7 @@ def _call_openrouter_http(
             "max_tokens": max_tokens,
         }
         payload = dict(base_payload)
+        payload["reasoning"] = {"effort": "low"}
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
         try:
@@ -328,19 +339,20 @@ def _call_openrouter_http(
                 url,
                 headers=headers,
                 json=payload,
-                timeout=GITHUB_MODELS_TIMEOUT_SECONDS,
+                timeout=OPENROUTER_TIMEOUT_SECONDS,
             )
-            # Some free models reject response_format with HTTP 400 -> retry once without response_format
-            if resp.status_code == 400 and json_mode:
+            # Some free models reject 'reasoning' or 'response_format' with HTTP 400 -> retry once without them
+            if resp.status_code == 400:
                 logger.warning(
-                    "OpenRouter %s returned HTTP 400 with response_format; retrying without response_format.",
+                    "OpenRouter %s (attempt %d) returned HTTP 400 with reasoning/response_format; retrying with minimal payload.",
                     candidate,
+                    idx,
                 )
                 resp = requests.post(
                     url,
                     headers=headers,
                     json=base_payload,
-                    timeout=GITHUB_MODELS_TIMEOUT_SECONDS,
+                    timeout=OPENROUTER_TIMEOUT_SECONDS,
                 )
             if resp.status_code >= 400:
                 raise RuntimeError(
@@ -353,11 +365,11 @@ def _call_openrouter_http(
                 )
             return _extract_choice_content_from_dict(data, candidate)
         except Exception as exc:
-            msg = f"{candidate}: {exc}"
+            msg = f"{candidate}#{idx}: {exc}"
             errors.append(msg)
-            logger.warning("OpenRouter attempt failed (%s); trying next fallback if available.", msg)
+            logger.warning("OpenRouter attempt failed (%s); trying next attempt/fallback if available.", msg)
 
-    raise RuntimeError("All OpenRouter models failed: " + " | ".join(errors))
+    raise RuntimeError("All OpenRouter attempts failed: " + " | ".join(errors))
 
 
 def _build_groq_model_candidates(model_override: str | None) -> list[str]:
