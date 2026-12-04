@@ -383,3 +383,54 @@ def test_resolve_provider_priority_and_aq_key_fallback(monkeypatch: pytest.Monke
     monkeypatch.setattr(settings, "GITHUB_TOKEN", "")
     with pytest.raises(RuntimeError, match="GITHUB_TOKEN"):
         resolve_provider()
+
+
+def test_github_models_fallback_chain_on_empty_choices(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(settings, "GITHUB_MODELS_MODEL", "openai/gpt-4.1-mini")
+    monkeypatch.setattr(
+        settings,
+        "GITHUB_MODELS_FALLBACKS",
+        ["openai/gpt-4.1-mini", "openai/gpt-4o", "openai/gpt-4o-mini"],
+    )
+
+    tried_models: list[str] = []
+    seen_max_tokens: list[int] = []
+
+    class FakeMessage:
+        def __init__(self, content: str) -> None:
+            self.content = content
+
+    class FakeChoice:
+        def __init__(self, content: str) -> None:
+            self.message = FakeMessage(content)
+
+    class FakeResponse:
+        def __init__(self, choices: list[Any]) -> None:
+            self.choices = choices
+
+    class FakeCompletions:
+        def create(self, **kwargs: Any) -> FakeResponse:
+            model = kwargs["model"]
+            tried_models.append(model)
+            seen_max_tokens.append(kwargs["max_tokens"])
+            if model == "openai/gpt-4.1-mini":
+                return FakeResponse([])  # empty choices triggers fallback
+            return FakeResponse([FakeChoice("fallback ok")])
+
+    class FakeChat:
+        def __init__(self) -> None:
+            self.completions = FakeCompletions()
+
+    class FakeOpenAIClient:
+        def __init__(self) -> None:
+            self.chat = FakeChat()
+
+    result = generate_text(
+        "sys",
+        "usr",
+        provider="github_models",
+        client=FakeOpenAIClient(),
+    )
+    assert result == "fallback ok"
+    assert tried_models == ["openai/gpt-4.1-mini", "openai/gpt-4o"]
+    assert seen_max_tokens == [2500, 2500]

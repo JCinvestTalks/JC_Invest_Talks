@@ -34,7 +34,15 @@ DISCLAIMER_PATH = PROMPTS_DIR / "disclaimer.txt"
 # Unified LLM provider configuration: "auto" (default) | "github_models" | "openai_compat" | "gemini"
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "auto").strip().lower()
 GITHUB_MODELS_BASE_URL = os.getenv("GITHUB_MODELS_BASE_URL", "https://models.github.ai/inference")
-GITHUB_MODELS_MODEL = os.getenv("GITHUB_MODELS_MODEL", "openai/gpt-4o-mini")
+GITHUB_MODELS_MODEL = os.getenv("GITHUB_MODELS_MODEL", "openai/gpt-4.1-mini")
+GITHUB_MODELS_FALLBACKS = [
+    m.strip()
+    for m in os.getenv(
+        "GITHUB_MODELS_FALLBACKS",
+        "openai/gpt-4.1-mini,openai/gpt-4o,openai/gpt-4o-mini",
+    ).split(",")
+    if m.strip()
+]
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 LLM_BASE_URL = os.getenv("LLM_BASE_URL") or os.getenv("OPENAI_BASE_URL", "")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")

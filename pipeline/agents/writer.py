@@ -68,7 +68,7 @@ class WriterAgent:
         parts = [
             "以下是經系統校驗的唯一合法數據來源 (JSON)。嚴禁引用任何此 JSON 以外的市場價格、漲跌幅或分數：",
             "```json",
-            json.dumps(payload, ensure_ascii=False, indent=2),
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
             "```",
         ]
 
@@ -150,7 +150,7 @@ class WriterAgent:
             zh_hk_content,
             "\n### 數據來源 JSON（翻譯後所有數字必須 100% 一致）",
             "```json",
-            json.dumps(ground_truth, ensure_ascii=False, indent=2),
+            json.dumps(ground_truth, ensure_ascii=False, separators=(",", ":")),
             "```",
         ]
         if revision_feedback and previous_draft:
