@@ -31,8 +31,30 @@ RISK_INDICATOR_PATH = DATA_DIR / "risk_indicator.json"
 RISK_HISTORY_PATH = HISTORY_DIR / "risk_indicator_history.json"
 DISCLAIMER_PATH = PROMPTS_DIR / "disclaimer.txt"
 
-# Unified LLM provider configuration: "auto" (default) | "github_models" | "openai_compat" | "gemini"
+# Unified LLM provider configuration: "auto" (default) | "openrouter" | "groq" | "openai_compat" | "vertex_express" | "gemini" | "github_models"
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "auto").strip().lower()
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
+OPENROUTER_BASE_URL = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free")
+OPENROUTER_FALLBACKS = [
+    m.strip()
+    for m in os.getenv(
+        "OPENROUTER_FALLBACKS",
+        "meta-llama/llama-3.3-70b-instruct:free,openrouter/free",
+    ).split(",")
+    if m.strip()
+]
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_FALLBACKS = [
+    m.strip()
+    for m in os.getenv(
+        "GROQ_FALLBACKS",
+        "llama-3.3-70b-versatile,llama-3.1-8b-instant",
+    ).split(",")
+    if m.strip()
+]
 GITHUB_MODELS_BASE_URL = os.getenv("GITHUB_MODELS_BASE_URL", "https://models.github.ai/inference")
 GITHUB_MODELS_MODEL = os.getenv("GITHUB_MODELS_MODEL", "openai/gpt-4.1-mini")
 GITHUB_MODELS_FALLBACKS = [
@@ -69,6 +91,10 @@ GITHUB_DEFAULT_BRANCH = os.getenv("GITHUB_DEFAULT_BRANCH", "main")
 def has_llm_credentials(provider: str | None = None) -> bool:
     """Return True if any valid LLM provider can be resolved with current credentials."""
     active = (provider or LLM_PROVIDER).strip().lower()
+    if active == "openrouter":
+        return bool(OPENROUTER_API_KEY or OPENAI_API_KEY.startswith("sk-or-"))
+    if active == "groq":
+        return bool(GROQ_API_KEY or OPENAI_API_KEY.startswith("gsk_"))
     if active == "github_models":
         return bool(GITHUB_TOKEN)
     if active in ("openai_compat", "openai"):
@@ -77,7 +103,9 @@ def has_llm_credentials(provider: str | None = None) -> bool:
         return bool(GEMINI_API_KEY)
     if active == "auto":
         return bool(
-            OPENAI_API_KEY
+            OPENROUTER_API_KEY
+            or GROQ_API_KEY
+            or OPENAI_API_KEY
             or GEMINI_API_KEY.startswith("AQ.")
             or GEMINI_API_KEY.startswith("AIza")
             or GITHUB_TOKEN

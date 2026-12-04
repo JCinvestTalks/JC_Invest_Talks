@@ -22,23 +22,29 @@ def resolve_provider(provider_override: str | None = None) -> str:
     """Resolve the active LLM provider based on LLM_PROVIDER and available credentials.
 
     Priority when LLM_PROVIDER == 'auto':
-      1. OPENAI_API_KEY is set -> 'openai_compat'
-      2. GEMINI_API_KEY starts with 'AQ.' -> 'vertex_express' (Google Vertex AI Express Mode)
-      3. GEMINI_API_KEY starts with 'AIza' -> 'gemini' (Google AI Studio)
-      4. GITHUB_TOKEN is set -> 'github_models'
-      5. Otherwise raise a clear RuntimeError (never logs or prints secrets).
+      1. OPENROUTER_API_KEY is set OR OPENAI_API_KEY starts with 'sk-or-' -> 'openrouter'
+      2. GROQ_API_KEY is set OR OPENAI_API_KEY starts with 'gsk_' -> 'groq'
+      3. OPENAI_API_KEY is set -> 'openai_compat'
+      4. GEMINI_API_KEY starts with 'AQ.' -> 'vertex_express' (Google Vertex AI Express Mode)
+      5. GEMINI_API_KEY starts with 'AIza' -> 'gemini' (Google AI Studio)
+      6. GITHUB_TOKEN is set -> 'github_models'
+      7. Otherwise raise a clear RuntimeError (never logs or prints secrets).
     """
     configured = (provider_override or settings.LLM_PROVIDER or "auto").strip().lower()
-    if configured in ("vertex_express", "github_models", "gemini"):
+    if configured in ("openrouter", "groq", "vertex_express", "github_models", "gemini"):
         return configured
     if configured in ("openai_compat", "openai"):
         return "openai_compat"
     if configured != "auto":
         raise ValueError(
             f"Unsupported LLM_PROVIDER='{configured}'. "
-            "Expected: 'auto', 'vertex_express', 'gemini', 'openai_compat', or 'github_models'."
+            "Expected: 'auto', 'openrouter', 'groq', 'openai_compat', 'vertex_express', 'gemini', or 'github_models'."
         )
 
+    if settings.OPENROUTER_API_KEY or settings.OPENAI_API_KEY.startswith("sk-or-"):
+        return "openrouter"
+    if settings.GROQ_API_KEY or settings.OPENAI_API_KEY.startswith("gsk_"):
+        return "groq"
     if settings.OPENAI_API_KEY:
         return "openai_compat"
     if settings.GEMINI_API_KEY.startswith("AQ."):
@@ -49,8 +55,8 @@ def resolve_provider(provider_override: str | None = None) -> str:
         return "github_models"
 
     raise RuntimeError(
-        "No valid LLM credentials found. Configure GEMINI_API_KEY ('AQ.' for Vertex AI Express Mode "
-        "or 'AIza...' for AI Studio), OPENAI_API_KEY, or GITHUB_TOKEN with 'permissions: models: read'."
+        "No valid LLM credentials found. Configure OPENROUTER_API_KEY ('sk-or-v1-...'), GROQ_API_KEY ('gsk_...'), "
+        "OPENAI_API_KEY, GEMINI_API_KEY ('AQ.' or 'AIza...'), or GITHUB_TOKEN with 'permissions: models: read'."
     )
 
 
@@ -271,6 +277,157 @@ def _call_gemini(
     return text
 
 
+def _build_openrouter_model_candidates(model_override: str | None) -> list[str]:
+    raw = [model_override or settings.OPENROUTER_MODEL, *settings.OPENROUTER_FALLBACKS]
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for m in raw:
+        name = (m or "").strip()
+        if name and name not in seen:
+            seen.add(name)
+            ordered.append(name)
+    return ordered
+
+
+def _call_openrouter_http(
+    *,
+    api_key: str,
+    system_prompt: str,
+    user_prompt: str,
+    temperature: float,
+    json_mode: bool,
+    model_override: str | None = None,
+    max_tokens: int = DEFAULT_MAX_TOKENS,
+) -> str:
+    """Call OpenRouter /chat/completions via requests.post with HTTP 400 json_mode retry and model fallback chain."""
+    url = f"{settings.OPENROUTER_BASE_URL.rstrip('/')}/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": settings.SITE_URL,
+        "X-Title": "JC Invest Talks",
+    }
+    candidates = _build_openrouter_model_candidates(model_override)
+    errors: list[str] = []
+
+    for candidate in candidates:
+        base_payload: dict[str, Any] = {
+            "model": candidate,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+        }
+        payload = dict(base_payload)
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
+        try:
+            resp = requests.post(
+                url,
+                headers=headers,
+                json=payload,
+                timeout=GITHUB_MODELS_TIMEOUT_SECONDS,
+            )
+            # Some free models reject response_format with HTTP 400 -> retry once without response_format
+            if resp.status_code == 400 and json_mode:
+                logger.warning(
+                    "OpenRouter %s returned HTTP 400 with response_format; retrying without response_format.",
+                    candidate,
+                )
+                resp = requests.post(
+                    url,
+                    headers=headers,
+                    json=base_payload,
+                    timeout=GITHUB_MODELS_TIMEOUT_SECONDS,
+                )
+            if resp.status_code >= 400:
+                raise RuntimeError(
+                    f"HTTP {resp.status_code} for {candidate}: {resp.text[:300]}"
+                )
+            data = resp.json()
+            if not isinstance(data, dict):
+                raise RuntimeError(
+                    f"Unexpected JSON type {type(data).__name__} for {candidate}: {resp.text[:200]}"
+                )
+            return _extract_choice_content_from_dict(data, candidate)
+        except Exception as exc:
+            msg = f"{candidate}: {exc}"
+            errors.append(msg)
+            logger.warning("OpenRouter attempt failed (%s); trying next fallback if available.", msg)
+
+    raise RuntimeError("All OpenRouter models failed: " + " | ".join(errors))
+
+
+def _build_groq_model_candidates(model_override: str | None) -> list[str]:
+    raw = [model_override or settings.GROQ_MODEL, *settings.GROQ_FALLBACKS]
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for m in raw:
+        name = (m or "").strip()
+        if name and name not in seen:
+            seen.add(name)
+            ordered.append(name)
+    return ordered
+
+
+def _call_groq_http(
+    *,
+    api_key: str,
+    system_prompt: str,
+    user_prompt: str,
+    temperature: float,
+    json_mode: bool,
+    model_override: str | None = None,
+    max_tokens: int = DEFAULT_MAX_TOKENS,
+) -> str:
+    """Call Groq OpenAI-compatible /chat/completions via requests.post with model fallback chain."""
+    url = f"{settings.GROQ_BASE_URL.rstrip('/')}/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    candidates = _build_groq_model_candidates(model_override)
+    errors: list[str] = []
+
+    for candidate in candidates:
+        payload: dict[str, Any] = {
+            "model": candidate,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+        }
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
+        try:
+            resp = requests.post(
+                url,
+                headers=headers,
+                json=payload,
+                timeout=GITHUB_MODELS_TIMEOUT_SECONDS,
+            )
+            if resp.status_code >= 400:
+                raise RuntimeError(
+                    f"HTTP {resp.status_code} for {candidate}: {resp.text[:300]}"
+                )
+            data = resp.json()
+            if not isinstance(data, dict):
+                raise RuntimeError(
+                    f"Unexpected JSON type {type(data).__name__} for {candidate}: {resp.text[:200]}"
+                )
+            return _extract_choice_content_from_dict(data, candidate)
+        except Exception as exc:
+            msg = f"{candidate}: {exc}"
+            errors.append(msg)
+            logger.warning("Groq attempt failed (%s); trying next fallback if available.", msg)
+
+    raise RuntimeError("All Groq models failed: " + " | ".join(errors))
+
+
 def _call_vertex_express(
     *,
     api_key: str,
@@ -345,6 +502,32 @@ def generate_text(
         raise TypeError("Injected client must expose either .chat.completions or .models.generate_content.")
 
     active_provider = resolve_provider(provider)
+
+    if active_provider == "openrouter":
+        key = api_key if api_key is not None else (settings.OPENROUTER_API_KEY or settings.OPENAI_API_KEY)
+        if not key:
+            raise RuntimeError("OPENROUTER_API_KEY ('sk-or-v1-...') is required when LLM_PROVIDER='openrouter'.")
+        return _call_openrouter_http(
+            api_key=key,
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            temperature=temperature,
+            json_mode=json_mode,
+            model_override=model_override,
+        )
+
+    if active_provider == "groq":
+        key = api_key if api_key is not None else (settings.GROQ_API_KEY or settings.OPENAI_API_KEY)
+        if not key:
+            raise RuntimeError("GROQ_API_KEY ('gsk_...') is required when LLM_PROVIDER='groq'.")
+        return _call_groq_http(
+            api_key=key,
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            temperature=temperature,
+            json_mode=json_mode,
+            model_override=model_override,
+        )
 
     if active_provider == "vertex_express":
         key = api_key if api_key is not None else settings.GEMINI_API_KEY

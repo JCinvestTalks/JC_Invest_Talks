@@ -357,6 +357,8 @@ def test_unified_llm_client_github_models_and_missing_token(monkeypatch: pytest.
 
 def test_resolve_provider_priority_and_vertex_express(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(settings, "OPENROUTER_API_KEY", "")
+    monkeypatch.setattr(settings, "GROQ_API_KEY", "")
 
     # 1. AQ. Vertex AI Express Mode key takes priority over GITHUB_TOKEN
     monkeypatch.setattr(settings, "OPENAI_API_KEY", "")
@@ -368,25 +370,72 @@ def test_resolve_provider_priority_and_vertex_express(monkeypatch: pytest.Monkey
     monkeypatch.setattr(settings, "GEMINI_API_KEY", "AIzaSyExampleKey123")
     assert resolve_provider() == "gemini"
 
-    # 3. No Gemini/OpenAI key falls back to github_models when GITHUB_TOKEN is present
+    # 3. No Gemini/OpenAI/Groq key falls back to github_models when GITHUB_TOKEN is present
     monkeypatch.setattr(settings, "GEMINI_API_KEY", "")
     assert resolve_provider() == "github_models"
 
-    # 4. OPENAI_API_KEY takes top priority in auto mode
+    # 4. OPENAI_API_KEY (non-gsk_) selects openai_compat
     monkeypatch.setattr(settings, "OPENAI_API_KEY", "sk-example")
     assert resolve_provider() == "openai_compat"
 
-    # 5. Explicit LLM_PROVIDER override wins over auto
+    # 5. gsk_ in OPENAI_API_KEY or GROQ_API_KEY auto-resolves to groq
+    monkeypatch.setattr(settings, "OPENAI_API_KEY", "gsk_test123")
+    assert resolve_provider() == "groq"
+    monkeypatch.setattr(settings, "OPENAI_API_KEY", "")
+    monkeypatch.setattr(settings, "GROQ_API_KEY", "gsk_test456")
+    assert resolve_provider() == "groq"
+
+    # 6. Explicit LLM_PROVIDER override wins over auto
     monkeypatch.setattr(settings, "LLM_PROVIDER", "vertex_express")
     assert resolve_provider() == "vertex_express"
 
-    # 6. Auto with no valid credentials raises a clear error
+    # 7. Auto with no valid credentials raises a clear error
     monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(settings, "GROQ_API_KEY", "")
     monkeypatch.setattr(settings, "OPENAI_API_KEY", "")
     monkeypatch.setattr(settings, "GEMINI_API_KEY", "")
     monkeypatch.setattr(settings, "GITHUB_TOKEN", "")
-    with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
+    with pytest.raises(RuntimeError, match="GROQ_API_KEY"):
         resolve_provider()
+
+
+def test_groq_auto_resolution_and_http_call(monkeypatch: pytest.MonkeyPatch) -> None:
+    import pipeline.llm_client as llm_client_mod
+
+    monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(settings, "OPENROUTER_API_KEY", "")
+    monkeypatch.setattr(settings, "GROQ_API_KEY", "")
+    monkeypatch.setattr(settings, "OPENAI_API_KEY", "gsk_test123")
+    monkeypatch.setattr(settings, "GROQ_BASE_URL", "https://api.groq.com/openai/v1")
+    monkeypatch.setattr(settings, "GROQ_MODEL", "llama-3.3-70b-versatile")
+    monkeypatch.setattr(settings, "GROQ_FALLBACKS", ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"])
+
+    captured: dict[str, Any] = {}
+
+    class FakeHttpResponse:
+        status_code = 200
+        text = '{"choices":[{"message":{"content":"groq ok"}}]}'
+
+        def json(self) -> dict[str, Any]:
+            return {"choices": [{"message": {"content": "groq ok"}}]}
+
+    def fake_post(url: str, *, headers: dict[str, str], json: dict[str, Any], timeout: float) -> FakeHttpResponse:
+        captured["url"] = url
+        captured["headers"] = headers
+        captured["json"] = json
+        captured["timeout"] = timeout
+        return FakeHttpResponse()
+
+    monkeypatch.setattr(llm_client_mod.requests, "post", fake_post)
+
+    out = generate_text("sys", "usr", json_mode=True)
+    assert out == "groq ok"
+    assert captured["url"] == "https://api.groq.com/openai/v1/chat/completions"
+    assert captured["headers"]["Authorization"] == "Bearer gsk_test123"
+    assert captured["json"]["model"] == "llama-3.3-70b-versatile"
+    assert captured["json"]["max_tokens"] == 2500
+    assert captured["json"]["response_format"] == {"type": "json_object"}
+    assert captured["timeout"] == 60.0
 
 
 def test_vertex_express_calls_genai_client_with_vertexai_true(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -419,6 +468,8 @@ def test_vertex_express_calls_genai_client_with_vertexai_true(monkeypatch: pytes
     monkeypatch.setitem(sys.modules, "google", fake_google)
     monkeypatch.setitem(sys.modules, "google.genai", fake_genai)
     monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(settings, "OPENROUTER_API_KEY", "")
+    monkeypatch.setattr(settings, "GROQ_API_KEY", "")
     monkeypatch.setattr(settings, "OPENAI_API_KEY", "")
     monkeypatch.setattr(settings, "GEMINI_API_KEY", "AQ.test-vertex-key")
 
@@ -492,3 +543,57 @@ def test_openai_compatible_parses_raw_json_string_response() -> None:
 
     out = generate_text("sys", "usr", client=FakeRawStrClient())
     assert out == "parsed from raw str"
+
+
+def test_openrouter_auto_resolution_json_retry_and_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
+    import pipeline.llm_client as llm_client_mod
+
+    monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(settings, "OPENROUTER_API_KEY", "")
+    monkeypatch.setattr(settings, "GROQ_API_KEY", "")
+    monkeypatch.setattr(settings, "OPENAI_API_KEY", "sk-or-v1-test")
+    monkeypatch.setattr(settings, "OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+    monkeypatch.setattr(settings, "OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free")
+    monkeypatch.setattr(
+        settings,
+        "OPENROUTER_FALLBACKS",
+        ["meta-llama/llama-3.3-70b-instruct:free", "openrouter/free"],
+    )
+
+    assert resolve_provider() == "openrouter"
+
+    calls: list[dict[str, Any]] = []
+
+    class FakeHttpResponse:
+        def __init__(self, status_code: int, payload: dict[str, Any]) -> None:
+            self.status_code = status_code
+            self._payload = payload
+            self.text = str(payload)
+
+        def json(self) -> dict[str, Any]:
+            return self._payload
+
+    def fake_post(url: str, *, headers: dict[str, str], json: dict[str, Any], timeout: float) -> FakeHttpResponse:
+        assert url == "https://openrouter.ai/api/v1/chat/completions"
+        assert headers["Authorization"] == "Bearer sk-or-v1-test"
+        assert headers["X-Title"] == "JC Invest Talks"
+        assert timeout == 60.0
+        calls.append(dict(json))
+        # 1st model: HTTP 400 with response_format, then HTTP 429 on retry -> falls back to openrouter/free
+        if json["model"] == "meta-llama/llama-3.3-70b-instruct:free":
+            if "response_format" in json:
+                return FakeHttpResponse(400, {"error": "response_format unsupported"})
+            return FakeHttpResponse(429, {"error": "rate limited"})
+        return FakeHttpResponse(200, {"choices": [{"message": {"content": '{"passed": true}'}}]})
+
+    monkeypatch.setattr(llm_client_mod.requests, "post", fake_post)
+
+    out = generate_text("sys", "usr", json_mode=True)
+    assert out == '{"passed": true}'
+    assert [c["model"] for c in calls] == [
+        "meta-llama/llama-3.3-70b-instruct:free",
+        "meta-llama/llama-3.3-70b-instruct:free",
+        "openrouter/free",
+    ]
+    assert "response_format" in calls[0]
+    assert "response_format" not in calls[1]
