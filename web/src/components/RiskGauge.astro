@@ -51,7 +51,8 @@ function describeArc(startScore: number, endScore: number) {
   return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 0 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
 }
 
-const needleTip = polarToCartesian(cx, cy, r - 18, score);
+const needleTopY = cy - (r - 18);
+const targetAngle = Number((-90 + score * 1.8).toFixed(2));
 
 const zoneConfig = {
   GREEN: {
@@ -106,15 +107,17 @@ const deltaFormatted =
         <text x="208" y="42" font-size="10" fill="#8C6D4F" text-anchor="middle" font-family="JetBrains Mono, monospace">65</text>
         <text x="274" y="164" font-size="11" fill="#8C6D4F" text-anchor="middle" font-family="JetBrains Mono, monospace">100</text>
 
-        <line
-          x1={cx}
-          y1={cy}
-          x2={needleTip.x.toFixed(2)}
-          y2={needleTip.y.toFixed(2)}
-          stroke="#2C1B12"
-          stroke-width="3.5"
-          stroke-linecap="round"
-        />
+        <g class="risk-needle" style={`--target-angle: ${targetAngle}deg;`}>
+          <line
+            x1={cx}
+            y1={cy}
+            x2={cx}
+            y2={needleTopY}
+            stroke="#2C1B12"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          />
+        </g>
         <circle cx={cx} cy={cy} r="7" fill="#2C1B12" />
         <circle cx={cx} cy={cy} r="3" fill="#C59B48" />
       </svg>
@@ -192,3 +195,44 @@ const deltaFormatted =
     </div>
   </div>
 </section>
+
+<style>
+  .risk-needle {
+    transform-box: view-box;
+    transform-origin: 150px 145px;
+    transform: rotate(var(--target-angle));
+    animation:
+      needle-sweep 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+      needle-live 4.5s ease-in-out 1.2s infinite;
+    will-change: transform;
+  }
+
+  @keyframes needle-sweep {
+    0% {
+      transform: rotate(-90deg);
+    }
+    100% {
+      transform: rotate(var(--target-angle));
+    }
+  }
+
+  @keyframes needle-live {
+    0%,
+    100% {
+      transform: rotate(var(--target-angle));
+    }
+    30% {
+      transform: rotate(calc(var(--target-angle) + 1.6deg));
+    }
+    65% {
+      transform: rotate(calc(var(--target-angle) - 1.2deg));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .risk-needle {
+      animation: none;
+      transform: rotate(var(--target-angle));
+    }
+  }
+</style>
