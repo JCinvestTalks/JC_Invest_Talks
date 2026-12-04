@@ -15,7 +15,9 @@ logger = logging.getLogger(__name__)
 DEFAULT_TIMEOUT_SECONDS = 45.0
 GITHUB_MODELS_TIMEOUT_SECONDS = 60.0
 OPENROUTER_TIMEOUT_SECONDS = 90.0
+DEEPSEEK_TIMEOUT_SECONDS = 90.0
 DEFAULT_MAX_TOKENS = 2500
+DEEPSEEK_MAX_TOKENS = 4000
 OPENROUTER_MAX_TOKENS = 8000
 GITHUB_MODELS_SECONDARY_BASE_URL = "https://models.inference.ai.azure.com"
 
@@ -24,25 +26,28 @@ def resolve_provider(provider_override: str | None = None) -> str:
     """Resolve the active LLM provider based on LLM_PROVIDER and available credentials.
 
     Priority when LLM_PROVIDER == 'auto':
-      1. OPENROUTER_API_KEY is set OR OPENAI_API_KEY starts with 'sk-or-' -> 'openrouter'
-      2. GROQ_API_KEY is set OR OPENAI_API_KEY starts with 'gsk_' -> 'groq'
-      3. OPENAI_API_KEY is set -> 'openai_compat'
-      4. GEMINI_API_KEY starts with 'AQ.' -> 'vertex_express' (Google Vertex AI Express Mode)
-      5. GEMINI_API_KEY starts with 'AIza' -> 'gemini' (Google AI Studio)
-      6. GITHUB_TOKEN is set -> 'github_models'
-      7. Otherwise raise a clear RuntimeError (never logs or prints secrets).
+      1. DEEPSEEK_API_KEY is set -> 'deepseek' (fastest & strongest HK Traditional Chinese prose)
+      2. OPENROUTER_API_KEY is set OR OPENAI_API_KEY starts with 'sk-or-' -> 'openrouter'
+      3. GROQ_API_KEY is set OR OPENAI_API_KEY starts with 'gsk_' -> 'groq'
+      4. OPENAI_API_KEY is set -> 'openai_compat'
+      5. GEMINI_API_KEY starts with 'AQ.' -> 'vertex_express' (Google Vertex AI Express Mode)
+      6. GEMINI_API_KEY starts with 'AIza' -> 'gemini' (Google AI Studio)
+      7. GITHUB_TOKEN is set -> 'github_models'
+      8. Otherwise raise a clear RuntimeError (never logs or prints secrets).
     """
     configured = (provider_override or settings.LLM_PROVIDER or "auto").strip().lower()
-    if configured in ("openrouter", "groq", "vertex_express", "github_models", "gemini"):
+    if configured in ("deepseek", "openrouter", "groq", "vertex_express", "github_models", "gemini"):
         return configured
     if configured in ("openai_compat", "openai"):
         return "openai_compat"
     if configured != "auto":
         raise ValueError(
             f"Unsupported LLM_PROVIDER='{configured}'. "
-            "Expected: 'auto', 'openrouter', 'groq', 'openai_compat', 'vertex_express', 'gemini', or 'github_models'."
+            "Expected: 'auto', 'deepseek', 'openrouter', 'groq', 'openai_compat', 'vertex_express', 'gemini', or 'github_models'."
         )
 
+    if settings.DEEPSEEK_API_KEY:
+        return "deepseek"
     if settings.OPENROUTER_API_KEY or settings.OPENAI_API_KEY.startswith("sk-or-"):
         return "openrouter"
     if settings.GROQ_API_KEY or settings.OPENAI_API_KEY.startswith("gsk_"):
@@ -57,8 +62,8 @@ def resolve_provider(provider_override: str | None = None) -> str:
         return "github_models"
 
     raise RuntimeError(
-        "No valid LLM credentials found. Configure OPENROUTER_API_KEY ('sk-or-v1-...'), GROQ_API_KEY ('gsk_...'), "
-        "OPENAI_API_KEY, GEMINI_API_KEY ('AQ.' or 'AIza...'), or GITHUB_TOKEN with 'permissions: models: read'."
+        "No valid LLM credentials found. Configure DEEPSEEK_API_KEY, OPENROUTER_API_KEY ('sk-or-v1-...'), "
+        "GROQ_API_KEY ('gsk_...'), OPENAI_API_KEY, GEMINI_API_KEY ('AQ.' or 'AIza...'), or GITHUB_TOKEN."
     )
 
 
@@ -277,6 +282,48 @@ def _call_gemini(
     if not text:
         raise RuntimeError(f"Gemini returned empty text for model={model}.")
     return text
+
+
+def _call_deepseek_http(
+    *,
+    api_key: str,
+    system_prompt: str,
+    user_prompt: str,
+    temperature: float,
+    json_mode: bool,
+    model_override: str | None = None,
+    max_tokens: int = DEEPSEEK_MAX_TOKENS,
+) -> str:
+    """Call DeepSeek OpenAI-compatible /chat/completions via requests.post."""
+    url = f"{settings.DEEPSEEK_BASE_URL.rstrip('/')}/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    model = model_override or settings.DEEPSEEK_MODEL
+    payload: dict[str, Any] = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+    }
+    if json_mode:
+        payload["response_format"] = {"type": "json_object"}
+    resp = requests.post(
+        url,
+        headers=headers,
+        json=payload,
+        timeout=DEEPSEEK_TIMEOUT_SECONDS,
+    )
+    if resp.status_code >= 400:
+        raise RuntimeError(f"HTTP {resp.status_code} for {model} (DeepSeek): {resp.text[:300]}")
+    data = resp.json()
+    if not isinstance(data, dict):
+        raise RuntimeError(f"Unexpected JSON type {type(data).__name__} for {model}: {resp.text[:200]}")
+    return _extract_choice_content_from_dict(data, model)
 
 
 def _build_openrouter_model_candidates(model_override: str | None) -> list[str]:
@@ -514,6 +561,37 @@ def generate_text(
         raise TypeError("Injected client must expose either .chat.completions or .models.generate_content.")
 
     active_provider = resolve_provider(provider)
+
+    if active_provider == "deepseek":
+        key = api_key if api_key is not None else settings.DEEPSEEK_API_KEY
+        if not key:
+            raise RuntimeError("DEEPSEEK_API_KEY is required when LLM_PROVIDER='deepseek'.")
+        try:
+            return _call_deepseek_http(
+                api_key=key,
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                temperature=temperature,
+                json_mode=json_mode,
+                model_override=model_override,
+            )
+        except Exception as exc:
+            openrouter_key = settings.OPENROUTER_API_KEY or (
+                settings.OPENAI_API_KEY if settings.OPENAI_API_KEY.startswith("sk-or-") else ""
+            )
+            if openrouter_key:
+                logger.warning(
+                    "DeepSeek call failed (%s); automatically falling back to OpenRouter.", exc
+                )
+                return _call_openrouter_http(
+                    api_key=openrouter_key,
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    temperature=temperature,
+                    json_mode=json_mode,
+                    model_override=None,
+                )
+            raise
 
     if active_provider == "openrouter":
         key = api_key if api_key is not None else (settings.OPENROUTER_API_KEY or settings.OPENAI_API_KEY)

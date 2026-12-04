@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+import logging
 import re
+
 import requests
 
 from pipeline import settings
+
+logger = logging.getLogger(__name__)
+
+TELEGRAM_MAX_LEN = 4000
 
 
 def normalize_telegram_chat_id(raw_chat_id: str) -> str:
@@ -17,31 +23,48 @@ def normalize_telegram_chat_id(raw_chat_id: str) -> str:
     if m:
         handle = m.group(1).lstrip("@")
         return f"@{handle}"
+    # If it's a bare username (letters/underscores, not numeric ID and not starting with @), prepend '@'
+    if not cleaned.startswith("@") and not re.fullmatch(r"-?\d+", cleaned):
+        return f"@{cleaned}"
     return cleaned
 
 
 def send_telegram_message(text: str, *, dry_run: bool = False) -> bool:
-    """Send a message to Jacky's Telegram chat. Returns True on success."""
+    """Send a plain-text message to Jacky's Telegram chat. Returns True on success.
+
+    Plain text (no parse_mode) prevents 400 Bad Request entity parsing errors on raw Markdown.
+    Never logs the bot token.
+    """
     if dry_run:
         return True
     chat_id = normalize_telegram_chat_id(settings.TELEGRAM_CHAT_ID)
     if not settings.TELEGRAM_BOT_TOKEN or not chat_id:
+        logger.warning("Telegram notification skipped: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not configured.")
         return False
 
     url = f"https://api.telegram.org/bot{settings.TELEGRAM_BOT_TOKEN}/sendMessage"
-    # Telegram message limit is 4096 chars; split safely if needed
-    chunks = [text[i : i + 3900] for i in range(0, len(text), 3900)] or [text]
-    for chunk in chunks:
-        resp = requests.post(
-            url,
-            json={
-                "chat_id": chat_id,
-                "text": chunk,
-                "disable_web_page_preview": True,
-            },
-            timeout=15,
+    safe_text = text.strip()
+    if len(safe_text) > TELEGRAM_MAX_LEN:
+        safe_text = safe_text[: TELEGRAM_MAX_LEN - 20].rstrip() + "\n...(見 PR 全文)"
+
+    resp = requests.post(
+        url,
+        json={
+            "chat_id": chat_id,
+            "text": safe_text,
+            "disable_web_page_preview": True,
+        },
+        timeout=15,
+    )
+    if resp.status_code >= 400:
+        detail = (resp.text or "")[:300]
+        logger.warning(
+            "Telegram sendMessage failed (HTTP %s, chat_id=%s): %s",
+            resp.status_code,
+            chat_id,
+            detail,
         )
-        resp.raise_for_status()
+        raise RuntimeError(f"Telegram API HTTP {resp.status_code} (chat_id={chat_id}): {detail}")
     return True
 
 
@@ -85,7 +108,7 @@ def notify_pipeline_failure(
     msg = (
         f"⚠️ 【草稿審核未通過 — 已攔截發佈】\n"
         f"類型：{content_type}\n"
-        f"已達最大重試次數 ({settings.MAX_RETRIES})，草稿已存檔於：`{rejected_path}`\n\n"
+        f"已達最大重試次數 ({settings.MAX_RETRIES})，草稿已存檔於：{rejected_path}\n\n"
         f"主要原因：\n{error_lines}"
     )
     return send_telegram_message(msg, dry_run=dry_run)

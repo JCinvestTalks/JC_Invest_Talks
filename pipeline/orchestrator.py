@@ -166,12 +166,15 @@ class PipelineOrchestrator:
             encoding="utf-8",
         )
         all_errors = [err for r in last_results if not r.passed for err in r.errors]
-        notify_pipeline_failure(
-            content_type=content_type,
-            errors=all_errors,
-            rejected_path=str(rejected_path.relative_to(settings.REPO_ROOT)),
-            dry_run=dry_run,
-        )
+        try:
+            notify_pipeline_failure(
+                content_type=content_type,
+                errors=all_errors,
+                rejected_path=str(rejected_path.relative_to(settings.REPO_ROOT)),
+                dry_run=dry_run,
+            )
+        except Exception as exc:
+            print(f"[WARN] Telegram failure alert could not be sent: {exc}", file=sys.stderr)
         return GenerationOutcome(
             content_type=content_type,
             passed=False,
@@ -252,12 +255,15 @@ class PipelineOrchestrator:
                     encoding="utf-8",
                 )
                 all_errors = [err for r in last_results if not r.passed for err in r.errors]
-                notify_pipeline_failure(
-                    content_type=f"article ({lang})",
-                    errors=all_errors,
-                    rejected_path=str(rejected_path.relative_to(settings.REPO_ROOT)),
-                    dry_run=dry_run,
-                )
+                try:
+                    notify_pipeline_failure(
+                        content_type=f"article ({lang})",
+                        errors=all_errors,
+                        rejected_path=str(rejected_path.relative_to(settings.REPO_ROOT)),
+                        dry_run=dry_run,
+                    )
+                except Exception as exc:
+                    print(f"[WARN] Telegram translation failure alert could not be sent: {exc}", file=sys.stderr)
                 translation_outcomes.append(
                     GenerationOutcome(
                         content_type="article",
@@ -370,14 +376,17 @@ class PipelineOrchestrator:
                 dry_run=dry_run,
             )
             fb_text = next((o.draft_text for o in passed_outcomes if o.content_type == "fb_post"), None)
-            notify_draft_ready(
-                title=title,
-                risk_score=int(risk_indicator["composite_score"]),
-                risk_zone_zh=str(risk_indicator["zone_label_zh"]),
-                pr_url=pr_url,
-                fb_post_text=fb_text,
-                dry_run=dry_run,
-            )
+            try:
+                notify_draft_ready(
+                    title=title,
+                    risk_score=int(risk_indicator["composite_score"]),
+                    risk_zone_zh=str(risk_indicator["zone_label_zh"]),
+                    pr_url=pr_url,
+                    fb_post_text=fb_text,
+                    dry_run=dry_run,
+                )
+            except Exception as exc:
+                print(f"[WARN] Telegram notification failed (Draft PR already created): {exc}", file=sys.stderr)
 
         return outcomes
 

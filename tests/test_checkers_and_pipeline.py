@@ -357,6 +357,7 @@ def test_unified_llm_client_github_models_and_missing_token(monkeypatch: pytest.
 
 def test_resolve_provider_priority_and_vertex_express(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(settings, "DEEPSEEK_API_KEY", "")
     monkeypatch.setattr(settings, "OPENROUTER_API_KEY", "")
     monkeypatch.setattr(settings, "GROQ_API_KEY", "")
 
@@ -403,6 +404,7 @@ def test_groq_auto_resolution_and_http_call(monkeypatch: pytest.MonkeyPatch) -> 
     import pipeline.llm_client as llm_client_mod
 
     monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(settings, "DEEPSEEK_API_KEY", "")
     monkeypatch.setattr(settings, "OPENROUTER_API_KEY", "")
     monkeypatch.setattr(settings, "GROQ_API_KEY", "")
     monkeypatch.setattr(settings, "OPENAI_API_KEY", "gsk_test123")
@@ -468,6 +470,7 @@ def test_vertex_express_calls_genai_client_with_vertexai_true(monkeypatch: pytes
     monkeypatch.setitem(sys.modules, "google", fake_google)
     monkeypatch.setitem(sys.modules, "google.genai", fake_genai)
     monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(settings, "DEEPSEEK_API_KEY", "")
     monkeypatch.setattr(settings, "OPENROUTER_API_KEY", "")
     monkeypatch.setattr(settings, "GROQ_API_KEY", "")
     monkeypatch.setattr(settings, "OPENAI_API_KEY", "")
@@ -549,6 +552,7 @@ def test_openrouter_auto_resolution_json_retry_and_fallback(monkeypatch: pytest.
     import pipeline.llm_client as llm_client_mod
 
     monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(settings, "DEEPSEEK_API_KEY", "")
     monkeypatch.setattr(settings, "OPENROUTER_API_KEY", "")
     monkeypatch.setattr(settings, "GROQ_API_KEY", "")
     monkeypatch.setattr(settings, "OPENAI_API_KEY", "sk-or-v1-test")
@@ -595,3 +599,59 @@ def test_openrouter_auto_resolution_json_retry_and_fallback(monkeypatch: pytest.
     assert "response_format" in calls[0]
     assert "reasoning" not in calls[1]
     assert "response_format" not in calls[1]
+
+
+def test_deepseek_top_priority_and_openrouter_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
+    import pipeline.llm_client as llm_client_mod
+
+    monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(settings, "DEEPSEEK_API_KEY", "sk-deepseek-test")
+    monkeypatch.setattr(settings, "DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+    monkeypatch.setattr(settings, "DEEPSEEK_MODEL", "deepseek-chat")
+    monkeypatch.setattr(settings, "OPENROUTER_API_KEY", "sk-or-v1-backup")
+    monkeypatch.setattr(settings, "OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+    monkeypatch.setattr(settings, "OPENROUTER_MODEL", "openrouter/free")
+    monkeypatch.setattr(settings, "OPENROUTER_FALLBACKS", ["openrouter/free"])
+
+    # DeepSeek wins #1 priority even when OpenRouter is also configured
+    assert resolve_provider() == "deepseek"
+
+    seen_urls: list[str] = []
+
+    class FakeHttpResponse:
+        def __init__(self, status_code: int, payload: dict[str, Any]) -> None:
+            self.status_code = status_code
+            self._payload = payload
+            self.text = str(payload)
+
+        def json(self) -> dict[str, Any]:
+            return self._payload
+
+    def fake_post_ok(url: str, *, headers: dict[str, str], json: dict[str, Any], timeout: float) -> FakeHttpResponse:
+        seen_urls.append(url)
+        assert url == "https://api.deepseek.com/chat/completions"
+        assert headers["Authorization"] == "Bearer sk-deepseek-test"
+        assert json["model"] == "deepseek-chat"
+        assert json["max_tokens"] == 4000
+        assert json["response_format"] == {"type": "json_object"}
+        assert timeout == 90.0
+        return FakeHttpResponse(200, {"choices": [{"message": {"content": '{"passed": true}'}}]})
+
+    monkeypatch.setattr(llm_client_mod.requests, "post", fake_post_ok)
+    assert generate_text("sys", "usr", json_mode=True) == '{"passed": true}'
+
+    # If DeepSeek returns HTTP 402 (insufficient balance), automatically falls back to OpenRouter
+    fallback_urls: list[str] = []
+
+    def fake_post_fallback(url: str, *, headers: dict[str, str], json: dict[str, Any], timeout: float) -> FakeHttpResponse:
+        fallback_urls.append(url)
+        if "api.deepseek.com" in url:
+            return FakeHttpResponse(402, {"error": "Insufficient Balance"})
+        return FakeHttpResponse(200, {"choices": [{"message": {"content": "openrouter rescue"}}]})
+
+    monkeypatch.setattr(llm_client_mod.requests, "post", fake_post_fallback)
+    assert generate_text("sys", "usr") == "openrouter rescue"
+    assert fallback_urls == [
+        "https://api.deepseek.com/chat/completions",
+        "https://openrouter.ai/api/v1/chat/completions",
+    ]
