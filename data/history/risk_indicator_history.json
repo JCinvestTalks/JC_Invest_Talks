@@ -1,54 +1,54 @@
 [
   {
     "date": "2026-11-30",
-    "composite_score": 41,
+    "composite_score": 45,
     "zone": "YELLOW",
     "zone_label_zh": "中性震盪",
     "pillar_scores": {
-      "volatility": 35.5,
-      "bond_stress": 46.2,
-      "credit_risk": 50.1,
-      "safe_haven": 48.0,
-      "equity_trend": 28.4
+      "volatility": 37.2,
+      "bond_stress": 58.4,
+      "credit_risk": 52.8,
+      "safe_haven": 50.5,
+      "equity_trend": 28.0
     }
   },
   {
     "date": "2026-12-01",
-    "composite_score": 43,
-    "zone": "YELLOW",
-    "zone_label_zh": "中性震盪",
-    "pillar_scores": {
-      "volatility": 37.8,
-      "bond_stress": 48.5,
-      "credit_risk": 52.0,
-      "safe_haven": 51.2,
-      "equity_trend": 29.1
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "composite_score": 44,
-    "zone": "YELLOW",
-    "zone_label_zh": "中性震盪",
-    "pillar_scores": {
-      "volatility": 38.4,
-      "bond_stress": 49.0,
-      "credit_risk": 53.6,
-      "safe_haven": 54.0,
-      "equity_trend": 29.5
-    }
-  },
-  {
-    "date": "2026-12-03",
     "composite_score": 47,
     "zone": "YELLOW",
     "zone_label_zh": "中性震盪",
     "pillar_scores": {
-      "volatility": 40.22,
-      "bond_stress": 51.3,
-      "credit_risk": 55.8,
-      "safe_haven": 62.44,
-      "equity_trend": 29.76
+      "volatility": 38.9,
+      "bond_stress": 60.8,
+      "credit_risk": 54.6,
+      "safe_haven": 54.2,
+      "equity_trend": 28.6
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "composite_score": 48,
+    "zone": "YELLOW",
+    "zone_label_zh": "中性震盪",
+    "pillar_scores": {
+      "volatility": 41.6,
+      "bond_stress": 62.5,
+      "credit_risk": 56.1,
+      "safe_haven": 56.8,
+      "equity_trend": 29.0
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "composite_score": 49,
+    "zone": "YELLOW",
+    "zone_label_zh": "中性震盪",
+    "pillar_scores": {
+      "volatility": 39.82,
+      "bond_stress": 64.68,
+      "credit_risk": 57.5,
+      "safe_haven": 60.55,
+      "equity_trend": 29.28
     }
   }
 ]
