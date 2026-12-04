@@ -8,6 +8,7 @@ from typing import Any
 import pytest
 
 from pipeline import settings
+from pipeline.llm_client import generate_text, resolve_provider
 from pipeline.checkers.compliance_checker import ComplianceChecker, get_expected_disclaimer
 from pipeline.checkers.schemas import CheckerResult
 from pipeline.checkers.style_checker import StyleChecker
@@ -306,3 +307,79 @@ def test_trilingual_article_translation_and_compliance(
     checker = ComplianceChecker(enable_llm=False)
     bad_cn = f"推荐云锋金融产品。\n{zh_cn_disclaimer}"
     assert not checker.check(bad_cn, lang="zh-cn").passed
+
+
+def test_unified_llm_client_github_models_and_missing_token(monkeypatch: pytest.MonkeyPatch) -> None:
+    captured: dict[str, Any] = {}
+
+    class FakeMessage:
+        def __init__(self, content: str) -> None:
+            self.content = content
+
+    class FakeChoice:
+        def __init__(self, content: str) -> None:
+            self.message = FakeMessage(content)
+
+    class FakeResponse:
+        def __init__(self, content: str) -> None:
+            self.choices = [FakeChoice(content)]
+
+    class FakeCompletions:
+        def create(self, **kwargs: Any) -> FakeResponse:
+            captured.update(kwargs)
+            return FakeResponse('{"passed": true, "violations": [], "feedback_for_writer": ""}')
+
+    class FakeChat:
+        def __init__(self) -> None:
+            self.completions = FakeCompletions()
+
+    class FakeOpenAIClient:
+        def __init__(self) -> None:
+            self.chat = FakeChat()
+
+    out = generate_text(
+        "system prompt",
+        "user prompt",
+        temperature=0.0,
+        json_mode=True,
+        model_override="openai/gpt-4o-mini",
+        client=FakeOpenAIClient(),
+    )
+    assert '"passed": true' in out
+    assert captured["model"] == "openai/gpt-4o-mini"
+    assert captured["response_format"] == {"type": "json_object"}
+
+    # Missing GITHUB_TOKEN raises a clear error under github_models provider
+    monkeypatch.setattr(settings, "GITHUB_TOKEN", "")
+    with pytest.raises(RuntimeError, match="GITHUB_TOKEN"):
+        generate_text("sys", "usr", provider="github_models")
+
+
+def test_resolve_provider_priority_and_aq_key_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+
+    # 1. Non-AIza (AQ.) Gemini key falls back to github_models when GITHUB_TOKEN is present
+    monkeypatch.setattr(settings, "OPENAI_API_KEY", "")
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "AQ.example-vertex-style-token")
+    monkeypatch.setattr(settings, "GITHUB_TOKEN", "ghs_example_actions_token")
+    assert resolve_provider() == "github_models"
+
+    # 2. Standard AIza Gemini key selects gemini when OPENAI_API_KEY is absent
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "AIzaSyExampleKey123")
+    assert resolve_provider() == "gemini"
+
+    # 3. OPENAI_API_KEY takes priority in auto mode
+    monkeypatch.setattr(settings, "OPENAI_API_KEY", "sk-example")
+    assert resolve_provider() == "openai_compat"
+
+    # 4. Explicit LLM_PROVIDER override wins over auto
+    monkeypatch.setattr(settings, "LLM_PROVIDER", "github_models")
+    assert resolve_provider() == "github_models"
+
+    # 5. Auto with no valid credentials raises a clear error
+    monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(settings, "OPENAI_API_KEY", "")
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "AQ.not-aiza")
+    monkeypatch.setattr(settings, "GITHUB_TOKEN", "")
+    with pytest.raises(RuntimeError, match="GITHUB_TOKEN"):
+        resolve_provider()

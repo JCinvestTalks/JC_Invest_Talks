@@ -7,6 +7,7 @@ import re
 from typing import Any
 
 from pipeline import settings
+from pipeline.llm_client import generate_text
 from pipeline.checkers.schemas import CheckerResult
 
 CLICKBAIT_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -48,24 +49,16 @@ class StyleChecker:
         api_key: str | None = None,
         model: str | None = None,
         client: Any | None = None,
+        provider: str | None = None,
         enable_llm: bool = True,
         min_score: float = 7.0,
     ) -> None:
-        self.api_key = api_key if api_key is not None else settings.GEMINI_API_KEY
-        self.model = model or settings.STYLE_MODEL
+        self.api_key = api_key
+        self.model = model
         self._client = client
+        self.provider = provider
         self.enable_llm = enable_llm
         self.min_score = min_score
-
-    @property
-    def client(self) -> Any:
-        if self._client is None:
-            if not self.api_key:
-                raise RuntimeError("GEMINI_API_KEY is required for LLM style check.")
-            from google import genai
-
-            self._client = genai.Client(api_key=self.api_key)
-        return self._client
 
     def check_deterministic(self, text: str, content_type: str) -> tuple[list[str], list[str], dict[str, Any]]:
         errors: list[str] = []
@@ -92,21 +85,17 @@ class StyleChecker:
     def check_with_llm(self, text: str, content_type: str) -> tuple[bool, float, list[str], str]:
         system_prompt = settings.load_prompt("checker_style.md")
         user_msg = f"內容類型：{content_type}\n\n請審核以下草稿：\n\n{text}"
-        try:
-            from google.genai import types
-
-            gen_config: Any = types.GenerateContentConfig(
-                system_instruction=system_prompt,
-                temperature=0.1,
-            )
-        except ImportError:
-            gen_config = {"system_instruction": system_prompt, "temperature": 0.1}
-        response = self.client.models.generate_content(
-            model=self.model,
-            contents=user_msg,
-            config=gen_config,
+        raw_text = generate_text(
+            system_prompt,
+            user_msg,
+            temperature=0.1,
+            json_mode=True,
+            model_override=self.model,
+            provider=self.provider,
+            client=self._client,
+            api_key=self.api_key,
         )
-        parsed = _extract_json_object(response.text or "")
+        parsed = _extract_json_object(raw_text)
         score = float(parsed.get("score", 0.0))
         passed = bool(parsed.get("passed", False)) and score >= self.min_score
         issues = [str(i) for i in parsed.get("issues", [])]
@@ -120,7 +109,8 @@ class StyleChecker:
         if errors:
             feedback_parts.append("請移除所有標題黨誇張字眼與過度表情符號，並補齊必要結構（如 FB 貼文網站連結）。")
 
-        if self.enable_llm and (self._client is not None or self.api_key):
+        has_creds = self._client is not None or bool(self.api_key) or settings.has_llm_credentials(self.provider)
+        if self.enable_llm and has_creds:
             try:
                 llm_passed, score, issues, llm_feedback = self.check_with_llm(text, content_type)
                 details["llm_style_score"] = score

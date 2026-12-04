@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  models: read
 
 jobs:
   premarket-us:
@@ -37,6 +38,7 @@ jobs:
 
       - name: Run US Pre-Market Brief Pipeline
         env:
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'github_models' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

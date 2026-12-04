@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from pipeline import settings
+from pipeline.llm_client import generate_text
 from pipeline.checkers.schemas import CheckerResult
 
 # Layer A: Zero-tolerance hard blocklist patterns (SFC & Personal Brand Redlines)
@@ -84,22 +85,14 @@ class ComplianceChecker:
         api_key: str | None = None,
         model: str | None = None,
         client: Any | None = None,
+        provider: str | None = None,
         enable_llm: bool = True,
     ) -> None:
-        self.api_key = api_key if api_key is not None else settings.GEMINI_API_KEY
-        self.model = model or settings.COMPLIANCE_MODEL
+        self.api_key = api_key
+        self.model = model
         self._client = client
+        self.provider = provider
         self.enable_llm = enable_llm
-
-    @property
-    def client(self) -> Any:
-        if self._client is None:
-            if not self.api_key:
-                raise RuntimeError("GEMINI_API_KEY is required for LLM compliance audit.")
-            from google import genai
-
-            self._client = genai.Client(api_key=self.api_key)
-        return self._client
 
     def check_hard_rules(self, text: str, *, lang: str = "zh-hk") -> tuple[list[str], dict[str, Any]]:
         """Run deterministic regex blocklist and exact verbatim disclaimer verification."""
@@ -127,23 +120,19 @@ class ComplianceChecker:
         }
 
     def check_with_llm(self, text: str) -> tuple[bool, list[str], str]:
-        """Run independent Gemini LLM semantic compliance audit."""
+        """Run independent LLM semantic compliance audit via unified llm_client."""
         system_prompt = settings.load_prompt("checker_compliance.md")
-        try:
-            from google.genai import types
-
-            gen_config: Any = types.GenerateContentConfig(
-                system_instruction=system_prompt,
-                temperature=0.0,
-            )
-        except ImportError:
-            gen_config = {"system_instruction": system_prompt, "temperature": 0.0}
-        response = self.client.models.generate_content(
-            model=self.model,
-            contents=f"請審核以下草稿內容是否完全符合香港 SFC 合規要求：\n\n{text}",
-            config=gen_config,
+        raw_text = generate_text(
+            system_prompt,
+            f"請審核以下草稿內容是否完全符合香港 SFC 合規要求：\n\n{text}",
+            temperature=0.0,
+            json_mode=True,
+            model_override=self.model,
+            provider=self.provider,
+            client=self._client,
+            api_key=self.api_key,
         )
-        parsed = _extract_json_object(response.text or "")
+        parsed = _extract_json_object(raw_text)
         passed = bool(parsed.get("passed", False))
         violations = [str(v) for v in parsed.get("violations", [])]
         feedback = str(parsed.get("feedback_for_writer", "")).strip()
@@ -160,7 +149,8 @@ class ComplianceChecker:
             )
 
         use_llm = self.enable_llm if run_llm is None else run_llm
-        if use_llm and (self._client is not None or self.api_key):
+        has_creds = self._client is not None or bool(self.api_key) or settings.has_llm_credentials(self.provider)
+        if use_llm and has_creds:
             try:
                 llm_passed, llm_violations, llm_feedback = self.check_with_llm(text)
                 details["llm_audit_ran"] = True

@@ -1,4 +1,4 @@
-"""Strictly JSON-grounded Writer Agent powered by Google Gemini API."""
+"""Strictly JSON-grounded Writer Agent using the unified LLM client (default: GitHub Models)."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import json
 from typing import Any, Literal
 
 from pipeline import settings
+from pipeline.llm_client import generate_text
 
 ContentType = Literal["premarket_brief", "fb_post", "article"]
 
@@ -24,20 +25,12 @@ class WriterAgent:
         api_key: str | None = None,
         model: str | None = None,
         client: Any | None = None,
+        provider: str | None = None,
     ) -> None:
-        self.api_key = api_key if api_key is not None else settings.GEMINI_API_KEY
-        self.model = model or settings.WRITER_MODEL
+        self.api_key = api_key
+        self.model = model
         self._client = client
-
-    @property
-    def client(self) -> Any:
-        if self._client is None:
-            if not self.api_key:
-                raise RuntimeError("GEMINI_API_KEY is not configured.")
-            from google import genai
-
-            self._client = genai.Client(api_key=self.api_key)
-        return self._client
+        self.provider = provider
 
     def build_system_instruction(self, content_type: ContentType) -> str:
         persona = settings.load_prompt("persona_jacky.md")
@@ -105,7 +98,7 @@ class WriterAgent:
         revision_feedback: list[str] | None = None,
         previous_draft: str | None = None,
     ) -> str:
-        """Invoke Gemini API to generate or revise a strictly JSON-grounded draft."""
+        """Invoke configured LLM provider to generate or revise a strictly JSON-grounded draft."""
         system_instruction = self.build_system_instruction(content_type)
         user_prompt = self.build_user_prompt(
             content_type,
@@ -117,25 +110,16 @@ class WriterAgent:
             revision_feedback=revision_feedback,
             previous_draft=previous_draft,
         )
-        try:
-            from google.genai import types
-
-            gen_config: Any = types.GenerateContentConfig(
-                system_instruction=system_instruction,
-                temperature=0.35,
-            )
-        except ImportError:
-            gen_config = {"system_instruction": system_instruction, "temperature": 0.35}
-
-        response = self.client.models.generate_content(
-            model=self.model,
-            contents=user_prompt,
-            config=gen_config,
+        return generate_text(
+            system_instruction,
+            user_prompt,
+            temperature=0.35,
+            json_mode=False,
+            model_override=self.model,
+            provider=self.provider,
+            client=self._client,
+            api_key=self.api_key,
         )
-        text = (response.text or "").strip()
-        if not text:
-            raise RuntimeError(f"WriterAgent returned empty text for {content_type}.")
-        return text
 
     def translate_article(
         self,
@@ -179,22 +163,13 @@ class WriterAgent:
                 ]
             )
 
-        try:
-            from google.genai import types
-
-            gen_config: Any = types.GenerateContentConfig(
-                system_instruction=system_instruction,
-                temperature=0.2,
-            )
-        except ImportError:
-            gen_config = {"system_instruction": system_instruction, "temperature": 0.2}
-
-        response = self.client.models.generate_content(
-            model=self.model,
-            contents="\n".join(parts),
-            config=gen_config,
+        return generate_text(
+            system_instruction,
+            "\n".join(parts),
+            temperature=0.2,
+            json_mode=False,
+            model_override=self.model,
+            provider=self.provider,
+            client=self._client,
+            api_key=self.api_key,
         )
-        text = (response.text or "").strip()
-        if not text:
-            raise RuntimeError(f"WriterAgent returned empty translation for target_lang={target_lang}.")
-        return text

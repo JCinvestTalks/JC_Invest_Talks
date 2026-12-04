@@ -31,8 +31,15 @@ RISK_INDICATOR_PATH = DATA_DIR / "risk_indicator.json"
 RISK_HISTORY_PATH = HISTORY_DIR / "risk_indicator_history.json"
 DISCLAIMER_PATH = PROMPTS_DIR / "disclaimer.txt"
 
-# Gemini API configuration (defaults: Flash for writer & independent auditor)
+# Unified LLM provider configuration: "auto" (default) | "github_models" | "openai_compat" | "gemini"
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "auto").strip().lower()
+GITHUB_MODELS_BASE_URL = os.getenv("GITHUB_MODELS_BASE_URL", "https://models.github.ai/inference")
+GITHUB_MODELS_MODEL = os.getenv("GITHUB_MODELS_MODEL", "openai/gpt-4o-mini")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+LLM_BASE_URL = os.getenv("LLM_BASE_URL") or os.getenv("OPENAI_BASE_URL", "")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "") or os.getenv("LLM_API_KEY", "")
+
 WRITER_MODEL = os.getenv("GEMINI_WRITER_MODEL", "gemini-2.5-flash")
 COMPLIANCE_MODEL = os.getenv("GEMINI_COMPLIANCE_MODEL", "gemini-2.5-flash")
 STYLE_MODEL = os.getenv("GEMINI_STYLE_MODEL", "gemini-2.5-flash")
@@ -45,10 +52,24 @@ SITE_URL = (os.getenv("SITE_URL") or "https://jc-invest-talks.vercel.app").rstri
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
 
-# GitHub PR settings (for Draft Queue)
+# GitHub PR & GitHub Models settings
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
 GITHUB_REPOSITORY = os.getenv("GITHUB_REPOSITORY", "")
 GITHUB_DEFAULT_BRANCH = os.getenv("GITHUB_DEFAULT_BRANCH", "main")
+
+
+def has_llm_credentials(provider: str | None = None) -> bool:
+    """Return True if any valid LLM provider can be resolved with current credentials."""
+    active = (provider or LLM_PROVIDER).strip().lower()
+    if active == "github_models":
+        return bool(GITHUB_TOKEN)
+    if active in ("openai_compat", "openai"):
+        return bool(OPENAI_API_KEY)
+    if active == "gemini":
+        return bool(GEMINI_API_KEY)
+    if active == "auto":
+        return bool(OPENAI_API_KEY or GEMINI_API_KEY.startswith("AIza") or GITHUB_TOKEN)
+    return False
 
 
 def load_disclaimer() -> str:
