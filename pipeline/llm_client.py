@@ -1,15 +1,19 @@
-"""Shared LLM client supporting GitHub Models (primary with fallback chain), OpenAI-compatible APIs, and Gemini."""
+"""Shared LLM client supporting GitHub Models (primary via requests.post + fallback chain), OpenAI-compatible APIs, and Gemini."""
 
 from __future__ import annotations
 
+import json
 import logging
 from typing import Any
+
+import requests
 
 from pipeline import settings
 
 logger = logging.getLogger(__name__)
 
 DEFAULT_TIMEOUT_SECONDS = 45.0
+GITHUB_MODELS_TIMEOUT_SECONDS = 60.0
 DEFAULT_MAX_TOKENS = 2500
 
 
@@ -47,10 +51,30 @@ def resolve_provider(provider_override: str | None = None) -> str:
     )
 
 
+def _extract_choice_content_from_dict(data: dict[str, Any], model: str) -> str:
+    choices = data.get("choices") or []
+    if not choices:
+        raise RuntimeError(
+            f"LLM returned no choices for model={model} (keys={sorted(data.keys())})."
+        )
+    message = choices[0].get("message") or {}
+    content = (message.get("content") or "").strip()
+    if not content:
+        finish_reason = choices[0].get("finish_reason")
+        raise RuntimeError(
+            f"LLM returned empty content for model={model} (finish_reason={finish_reason!r})."
+        )
+    return content
+
+
 def _safe_response_summary(response: Any) -> str:
     """Return a concise, secret-free diagnostic summary of an OpenAI-compatible response."""
     if response is None:
         return "response=None"
+    if isinstance(response, str):
+        return f"type=str, snippet={response[:200]!r}"
+    if isinstance(response, dict):
+        return f"type=dict, keys={sorted(response.keys())}"
     parts: list[str] = [f"type={type(response).__name__}"]
     for attr in ("id", "model", "object", "error"):
         val = getattr(response, attr, None)
@@ -90,6 +114,24 @@ def _call_openai_compatible(
     if json_mode:
         kwargs["response_format"] = {"type": "json_object"}
     response = client.chat.completions.create(**kwargs)
+
+    # Defensively parse raw JSON strings (e.g. when OpenAI SDK receives non-exact Content-Type)
+    if isinstance(response, str):
+        try:
+            parsed = json.loads(response)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(
+                f"LLM returned non-JSON string for model={model}: {response[:200]!r}"
+            ) from exc
+        if isinstance(parsed, dict):
+            return _extract_choice_content_from_dict(parsed, model)
+        raise RuntimeError(
+            f"LLM returned unexpected JSON payload for model={model}: {response[:200]!r}"
+        )
+
+    if isinstance(response, dict):
+        return _extract_choice_content_from_dict(response, model)
+
     choices = getattr(response, "choices", None) or []
     if not choices:
         raise RuntimeError(
@@ -116,34 +158,64 @@ def _build_github_model_candidates(model_override: str | None) -> list[str]:
     return ordered
 
 
-def _call_github_models_with_fallbacks(
-    client: Any,
+def _call_github_models_http(
     *,
+    token: str,
     system_prompt: str,
     user_prompt: str,
     temperature: float,
     json_mode: bool,
     model_override: str | None = None,
+    max_tokens: int = DEFAULT_MAX_TOKENS,
 ) -> str:
+    """Call GitHub Models /chat/completions directly via requests.post with model fallback chain."""
+    url = f"{settings.GITHUB_MODELS_BASE_URL.rstrip('/')}/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
     candidates = _build_github_model_candidates(model_override)
     errors: list[str] = []
+
     for candidate in candidates:
+        payload: dict[str, Any] = {
+            "model": candidate,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+        }
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
         try:
-            return _call_openai_compatible(
-                client,
-                model=candidate,
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                temperature=temperature,
-                json_mode=json_mode,
+            resp = requests.post(
+                url,
+                headers=headers,
+                json=payload,
+                timeout=GITHUB_MODELS_TIMEOUT_SECONDS,
             )
+            if resp.status_code >= 400:
+                raise RuntimeError(
+                    f"HTTP {resp.status_code} for {candidate}: {resp.text[:300]}"
+                )
+            data = resp.json()
+            if not isinstance(data, dict):
+                raise RuntimeError(
+                    f"Unexpected JSON type {type(data).__name__} for {candidate}: {resp.text[:200]}"
+                )
+            return _extract_choice_content_from_dict(data, candidate)
         except Exception as exc:
             msg = f"{candidate}: {exc}"
             errors.append(msg)
-            logger.warning("GitHub Models attempt failed (%s); trying next fallback if available.", msg)
-    raise RuntimeError(
-        "All GitHub Models candidates failed: " + " | ".join(errors)
-    )
+            logger.warning(
+                "GitHub Models attempt failed (%s); trying next fallback if available.", msg
+            )
+
+    raise RuntimeError("All GitHub Models candidates failed: " + " | ".join(errors))
 
 
 def _call_gemini(
@@ -196,15 +268,6 @@ def generate_text(
     """
     if client is not None:
         if hasattr(client, "chat") and hasattr(client.chat, "completions"):
-            if (provider or "").strip().lower() == "github_models":
-                return _call_github_models_with_fallbacks(
-                    client,
-                    system_prompt=system_prompt,
-                    user_prompt=user_prompt,
-                    temperature=temperature,
-                    json_mode=json_mode,
-                    model_override=model_override,
-                )
             return _call_openai_compatible(
                 client,
                 model=model_override or settings.GITHUB_MODELS_MODEL,
@@ -233,15 +296,8 @@ def generate_text(
                 "GITHUB_TOKEN is required for GitHub Models. "
                 "Ensure 'permissions: models: read' and 'GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}' are set."
             )
-        from openai import OpenAI
-
-        oa_client = OpenAI(
-            base_url=settings.GITHUB_MODELS_BASE_URL,
-            api_key=token,
-            timeout=DEFAULT_TIMEOUT_SECONDS,
-        )
-        return _call_github_models_with_fallbacks(
-            oa_client,
+        return _call_github_models_http(
+            token=token,
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             temperature=temperature,

@@ -386,6 +386,9 @@ def test_resolve_provider_priority_and_aq_key_fallback(monkeypatch: pytest.Monke
 
 
 def test_github_models_fallback_chain_on_empty_choices(monkeypatch: pytest.MonkeyPatch) -> None:
+    import pipeline.llm_client as llm_client_mod
+
+    monkeypatch.setattr(settings, "GITHUB_TOKEN", "ghs_test_token")
     monkeypatch.setattr(settings, "GITHUB_MODELS_MODEL", "openai/gpt-4.1-mini")
     monkeypatch.setattr(
         settings,
@@ -395,42 +398,54 @@ def test_github_models_fallback_chain_on_empty_choices(monkeypatch: pytest.Monke
 
     tried_models: list[str] = []
     seen_max_tokens: list[int] = []
+    seen_timeouts: list[float] = []
 
-    class FakeMessage:
-        def __init__(self, content: str) -> None:
-            self.content = content
+    class FakeHttpResponse:
+        def __init__(self, status_code: int, payload: dict[str, Any]) -> None:
+            self.status_code = status_code
+            self._payload = payload
+            self.text = str(payload)
 
-    class FakeChoice:
-        def __init__(self, content: str) -> None:
-            self.message = FakeMessage(content)
+        def json(self) -> dict[str, Any]:
+            return self._payload
 
-    class FakeResponse:
-        def __init__(self, choices: list[Any]) -> None:
-            self.choices = choices
+    def fake_post(url: str, *, headers: dict[str, str], json: dict[str, Any], timeout: float) -> FakeHttpResponse:
+        assert url.endswith("/chat/completions")
+        assert headers["Authorization"] == "Bearer ghs_test_token"
+        assert headers["X-GitHub-Api-Version"] == "2022-11-28"
+        model = json["model"]
+        tried_models.append(model)
+        seen_max_tokens.append(json["max_tokens"])
+        seen_timeouts.append(timeout)
+        if model == "openai/gpt-4.1-mini":
+            return FakeHttpResponse(200, {"choices": []})  # empty choices triggers fallback
+        return FakeHttpResponse(200, {"choices": [{"message": {"content": "fallback ok"}}]})
 
-    class FakeCompletions:
-        def create(self, **kwargs: Any) -> FakeResponse:
-            model = kwargs["model"]
-            tried_models.append(model)
-            seen_max_tokens.append(kwargs["max_tokens"])
-            if model == "openai/gpt-4.1-mini":
-                return FakeResponse([])  # empty choices triggers fallback
-            return FakeResponse([FakeChoice("fallback ok")])
-
-    class FakeChat:
-        def __init__(self) -> None:
-            self.completions = FakeCompletions()
-
-    class FakeOpenAIClient:
-        def __init__(self) -> None:
-            self.chat = FakeChat()
+    monkeypatch.setattr(llm_client_mod.requests, "post", fake_post)
 
     result = generate_text(
         "sys",
         "usr",
         provider="github_models",
-        client=FakeOpenAIClient(),
     )
     assert result == "fallback ok"
     assert tried_models == ["openai/gpt-4.1-mini", "openai/gpt-4o"]
     assert seen_max_tokens == [2500, 2500]
+    assert seen_timeouts == [60.0, 60.0]
+
+
+def test_openai_compatible_parses_raw_json_string_response() -> None:
+    class FakeCompletions:
+        def create(self, **kwargs: Any) -> str:
+            return '{"choices":[{"message":{"content":"parsed from raw str"}}]}'
+
+    class FakeChat:
+        def __init__(self) -> None:
+            self.completions = FakeCompletions()
+
+    class FakeRawStrClient:
+        def __init__(self) -> None:
+            self.chat = FakeChat()
+
+    out = generate_text("sys", "usr", client=FakeRawStrClient())
+    assert out == "parsed from raw str"
