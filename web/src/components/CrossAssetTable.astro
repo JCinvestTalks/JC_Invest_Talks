@@ -28,7 +28,7 @@ function formatClose(item: (typeof assets)[number]): string {
 function getChgClass(val: number): string {
   if (val > 0) return 'text-emerald-700 bg-emerald-50/70';
   if (val < 0) return 'text-rose-700 bg-rose-50/70';
-  return 'text-slate-600 bg-slate-50';
+  return 'text-sand-700 bg-sand-50';
 }
 
 const assetRows = assets.map((item) => {
@@ -53,17 +53,17 @@ const assetRows = assets.map((item) => {
 });
 ---
 
-<section id="cross-asset" class="bg-white border border-slate-200/90 rounded-lg shadow-sm overflow-hidden">
-  <div class="px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<section id="cross-asset" class="bg-surface border border-sand-200 rounded-lg shadow-sm overflow-hidden">
+  <div class="px-5 sm:px-6 py-4 border-b border-sand-200 bg-sand-50/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
     <div>
       <h2 class="font-serif font-bold text-lg text-ink">
-        {t.title} <span class="text-slate-400 font-sans font-normal text-xs ml-1.5">{t.subtitle}</span>
+        {t.title} <span class="text-gold-600 font-sans font-normal text-xs ml-1.5">{t.subtitle}</span>
       </h2>
-      <p class="text-xs text-slate-500 mt-0.5">
+      <p class="text-xs text-sand-600 mt-0.5">
         {t.description}
       </p>
     </div>
-    <div class="text-xs text-slate-500 font-mono tabular-nums">
+    <div class="text-xs text-sand-600 font-mono tabular-nums">
       {t.snapshotLabel}：{snapshot.generated_at_hkt} (HKT)
     </div>
   </div>
@@ -71,7 +71,7 @@ const assetRows = assets.map((item) => {
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse">
       <thead>
-        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+        <tr class="bg-sand-100/80 border-b border-sand-200 text-[11px] font-semibold uppercase tracking-wider text-sand-700">
           <th class="py-3 px-4 sm:px-6">{t.colAsset}</th>
           <th class="py-3 px-3 text-right">{t.colClose}</th>
           <th class="py-3 px-3 text-right">{t.col1d}</th>
@@ -79,17 +79,17 @@ const assetRows = assets.map((item) => {
           <th class="py-3 px-4 text-right hidden md:table-cell">{t.colDate}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-slate-100 text-sm">
+      <tbody class="divide-y divide-sand-100 text-sm">
         {assetRows.map((item) => (
-          <tr class="hover:bg-slate-50/80 transition-colors">
+          <tr class="hover:bg-sand-50/90 transition-colors">
             <td class="py-3 px-4 sm:px-6">
               <div class="font-medium text-ink flex items-center gap-2">
                 <span>{item.displayName}</span>
                 {item.is_holiday_carry && (
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-normal">{t.holidayCarry}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-sand-100 text-sand-700 font-normal">{t.holidayCarry}</span>
                 )}
               </div>
-              <div class="text-xs text-slate-400 font-mono">
+              <div class="text-xs text-sand-600 font-mono">
                 {item.subName}
               </div>
             </td>
@@ -103,7 +103,7 @@ const assetRows = assets.map((item) => {
                 {item.dailyText}
               </span>
               {item.bpsText && (
-                <div class="text-[10px] text-slate-400 mt-0.5">
+                <div class="text-[10px] text-sand-600 mt-0.5">
                   {item.bpsText}
                 </div>
               )}
@@ -115,7 +115,7 @@ const assetRows = assets.map((item) => {
               </span>
             </td>
 
-            <td class="py-3 px-4 text-right text-xs font-mono tabular-nums text-slate-400 hidden md:table-cell">
+            <td class="py-3 px-4 text-right text-xs font-mono tabular-nums text-sand-600 hidden md:table-cell">
               {item.as_of_date}
             </td>
           </tr>

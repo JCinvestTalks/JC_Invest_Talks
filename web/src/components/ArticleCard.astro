@@ -40,16 +40,16 @@ const zoneDot =
       : 'bg-amber-500';
 ---
 
-<article class="bg-white border border-slate-200/90 rounded-lg p-5 sm:p-6 hover:border-navy-700/50 hover:shadow-sm transition-all flex flex-col justify-between">
+<article class="bg-surface border border-sand-200 rounded-lg p-5 sm:p-6 hover:border-gold-500/80 hover:shadow-sm transition-all flex flex-col justify-between">
   <div>
-    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-3">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-sand-600 mb-3">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="font-semibold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">{category}</span>
+        <span class="font-semibold text-espresso-800 bg-sand-100 px-2 py-0.5 rounded">{category}</span>
         <span class="font-mono tabular-nums">{date}</span>
         <span>· {readingTimeMin} {t.readingTime}</span>
       </div>
       {showRiskScore && (
-        <span class="inline-flex items-center gap-1.5 font-mono tabular-nums text-[11px] text-slate-600 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded">
+        <span class="inline-flex items-center gap-1.5 font-mono tabular-nums text-[11px] text-sand-700 bg-sand-50 border border-sand-200 px-2 py-0.5 rounded">
           <span class:list={['w-1.5 h-1.5 rounded-full', zoneDot]}></span>
           {t.riskAtPublish} {riskScoreAtPublish}
         </span>
@@ -57,25 +57,25 @@ const zoneDot =
     </div>
 
     <h3 class="font-serif font-bold text-lg sm:text-xl text-ink leading-snug mb-2.5">
-      <a href={articleHref} class="hover:text-navy-700 transition-colors">
+      <a href={articleHref} class="hover:text-gold-600 transition-colors">
         {title}
       </a>
     </h3>
 
-    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+    <p class="text-sm text-sand-700 leading-relaxed mb-4">
       {summary}
     </p>
   </div>
 
-  <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+  <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-sand-100">
     <div class="flex flex-wrap gap-1.5">
       {displayTags.map((tag) => (
-        <span class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200/80 px-2 py-0.5 rounded">
+        <span class="text-[11px] text-sand-700 bg-sand-50 border border-sand-200 px-2 py-0.5 rounded">
           #{tag}
         </span>
       ))}
     </div>
-    <a href={articleHref} class="text-xs font-semibold text-navy-800 hover:text-accent-gold transition-colors">
+    <a href={articleHref} class="text-xs font-semibold text-gold-600 hover:text-espresso-900 transition-colors">
       {t.readArticle} &rarr;
     </a>
   </div>

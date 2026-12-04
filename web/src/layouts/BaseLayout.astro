@@ -81,20 +81,20 @@ const currentYear = new Date().getFullYear();
       rel="stylesheet"
     />
   </head>
-  <body class="bg-paper text-ink font-sans antialiased min-h-screen flex flex-col selection:bg-navy-900 selection:text-white">
-    <!-- Top Institutional Header -->
-    <header class="bg-navy-950 text-white border-b border-navy-800 sticky top-0 z-40">
+  <body class="bg-paper text-ink font-sans antialiased min-h-screen flex flex-col selection:bg-espresso-900 selection:text-gold-300">
+    <!-- Top Luxury Private-Wealth Header -->
+    <header class="bg-espresso-900 text-sand-50 border-b border-gold-500/40 sticky top-0 z-40 shadow-sm">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 gap-3">
           <a href={homeHref} class="flex items-center gap-3 group shrink-0">
-            <div class="w-9 h-9 rounded-sm bg-navy-800 border border-accent-gold/60 flex items-center justify-center font-serif font-bold text-accent-gold text-sm tracking-tight group-hover:border-accent-gold transition-colors">
+            <div class="w-9 h-9 rounded-sm bg-espresso-800 border border-gold-500/70 flex items-center justify-center font-serif font-bold text-gold-300 text-sm tracking-tight group-hover:border-gold-400 transition-colors">
               JC
             </div>
             <div>
-              <div class="font-serif font-bold text-base sm:text-lg tracking-wide text-white leading-tight">
+              <div class="font-serif font-bold text-base sm:text-lg tracking-wide text-sand-50 leading-tight">
                 {t.brandName}
               </div>
-              <div class="text-[11px] text-slate-400 tracking-wider hidden sm:block">
+              <div class="text-[11px] text-gold-300/85 tracking-wider hidden sm:block">
                 {t.brandTagline}
               </div>
             </div>
@@ -108,8 +108,8 @@ const currentYear = new Date().getFullYear();
                   class:list={[
                     'px-3 py-2 text-sm font-medium rounded transition-colors',
                     link.isActive
-                      ? 'text-white bg-navy-800 border-b-2 border-accent-gold'
-                      : 'text-slate-300 hover:text-white hover:bg-navy-900',
+                      ? 'text-gold-300 bg-espresso-800 border-b-2 border-gold-500'
+                      : 'text-sand-200 hover:text-gold-300 hover:bg-espresso-800/70',
                   ]}
                 >
                   {link.label}
@@ -119,15 +119,15 @@ const currentYear = new Date().getFullYear();
 
             <!-- Mobile compact links -->
             <nav aria-label="Mobile navigation" class="flex md:hidden items-center gap-2.5 text-xs font-medium">
-              <a href={articlesHref} class="text-slate-200 hover:text-white">{t.nav.mobileArticles}</a>
-              <a href={aboutHref} class="text-slate-200 hover:text-white">{t.nav.mobileAbout}</a>
+              <a href={articlesHref} class="text-sand-200 hover:text-gold-300">{t.nav.mobileArticles}</a>
+              <a href={aboutHref} class="text-sand-200 hover:text-gold-300">{t.nav.mobileAbout}</a>
             </nav>
 
-            <!-- Sleek Language Switcher -->
+            <!-- Sleek Gold Language Switcher -->
             <div
               role="navigation"
               aria-label="Language switcher"
-              class="inline-flex items-center rounded border border-navy-700 bg-navy-900 p-0.5 text-[11px] font-medium"
+              class="inline-flex items-center rounded border border-gold-500/40 bg-espresso-950 p-0.5 text-[11px] font-medium"
             >
               {langSwitchItems.map((item) => (
                 <a
@@ -135,8 +135,8 @@ const currentYear = new Date().getFullYear();
                   class:list={[
                     'px-2 py-1 rounded-sm transition-colors',
                     item.active
-                      ? 'bg-accent-gold text-navy-950 font-semibold'
-                      : 'text-slate-300 hover:text-white',
+                      ? 'bg-gold-500 text-espresso-950 font-semibold'
+                      : 'text-sand-200 hover:text-gold-300',
                   ]}
                 >
                   {item.label}
@@ -154,25 +154,25 @@ const currentYear = new Date().getFullYear();
     </main>
 
     <!-- Global SFC Disclaimer Footer -->
-    <footer class="bg-navy-950 text-slate-300 border-t border-navy-800 mt-16">
+    <footer class="bg-espresso-900 text-sand-200 border-t border-gold-500/35 mt-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-navy-800 pb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-espresso-700 pb-6">
           <div>
-            <div class="font-serif font-bold text-white text-lg">{t.brandName}</div>
-            <p class="text-xs text-slate-400 mt-1">
+            <div class="font-serif font-bold text-gold-300 text-lg tracking-wide">{t.brandName}</div>
+            <p class="text-xs text-sand-300 mt-1">
               {t.footer.subtitle}
             </p>
           </div>
-          <div class="flex items-center gap-5 text-xs text-slate-400">
-            <a href={homeHref} class="hover:text-white transition-colors">{t.footer.linkHome}</a>
-            <a href={articlesHref} class="hover:text-white transition-colors">{t.footer.linkArticles}</a>
-            <a href={aboutHref} class="hover:text-white transition-colors">{t.footer.linkAbout}</a>
+          <div class="flex items-center gap-5 text-xs text-sand-300">
+            <a href={homeHref} class="hover:text-gold-300 transition-colors">{t.footer.linkHome}</a>
+            <a href={articlesHref} class="hover:text-gold-300 transition-colors">{t.footer.linkArticles}</a>
+            <a href={aboutHref} class="hover:text-gold-300 transition-colors">{t.footer.linkAbout}</a>
           </div>
         </div>
 
         <DisclaimerBox variant="dark" lang={lang} />
 
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-slate-500 pt-2">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-sand-300/80 pt-2">
           <span>&copy; {currentYear} {t.footer.copyright}</span>
           <span>{t.footer.dataSource}</span>
         </div>

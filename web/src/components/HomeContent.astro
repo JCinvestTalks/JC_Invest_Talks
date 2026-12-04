@@ -33,21 +33,21 @@ const articles = (await getCollection(articleCollection))
 ---
 
 <BaseLayout title={t.nav.home} currentPath={currentPath} lang={lang}>
-  <!-- Editorial Hero Masthead -->
-  <section class="bg-navy-900 text-white border-b border-navy-800">
+  <!-- Luxury Private-Wealth Hero Masthead -->
+  <section class="bg-espresso-900 text-sand-50 border-b border-gold-500/35">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
       <div class="max-w-3xl space-y-3">
-        <div class="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-accent-gold tracking-wider uppercase">
+        <div class="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-gold-300 tracking-wider uppercase">
           <span>{t.hero.kicker[0]}</span>
-          <span class="text-navy-700">|</span>
+          <span class="text-gold-500/50">|</span>
           <span>{t.hero.kicker[1]}</span>
-          <span class="text-navy-700">|</span>
+          <span class="text-gold-500/50">|</span>
           <span>{t.hero.kicker[2]}</span>
         </div>
-        <h1 class="font-serif font-bold text-2xl sm:text-4xl text-white leading-tight">
+        <h1 class="font-serif font-bold text-2xl sm:text-4xl text-sand-50 leading-tight">
           {t.hero.headline}
         </h1>
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+        <p class="text-sm sm:text-base text-sand-200 leading-relaxed">
           {t.hero.subheadline}
         </p>
       </div>
@@ -79,16 +79,16 @@ const articles = (await getCollection(articleCollection))
 
     <!-- Module 4: Weekly Deep-Dive Articles -->
     <section class="space-y-4">
-      <div class="flex items-end justify-between border-b border-slate-200 pb-3">
+      <div class="flex items-end justify-between border-b border-sand-200 pb-3">
         <div>
           <h2 class="font-serif font-bold text-xl text-ink">
-            {t.articles.homeTitle} <span class="text-slate-400 font-sans font-normal text-xs ml-1.5">{t.articles.homeSubtitle}</span>
+            {t.articles.homeTitle} <span class="text-gold-600 font-sans font-normal text-xs ml-1.5">{t.articles.homeSubtitle}</span>
           </h2>
-          <p class="text-xs text-slate-500 mt-0.5">
+          <p class="text-xs text-sand-600 mt-0.5">
             {t.articles.homeDescription}
           </p>
         </div>
-        <a href={articlesHref} class="text-xs sm:text-sm font-semibold text-navy-800 hover:text-accent-gold transition-colors">
+        <a href={articlesHref} class="text-xs sm:text-sm font-semibold text-gold-600 hover:text-espresso-900 transition-colors">
           {t.articles.viewAll} &rarr;
         </a>
       </div>

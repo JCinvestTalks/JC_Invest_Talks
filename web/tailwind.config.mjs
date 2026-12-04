@@ -6,18 +6,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: {
-          950: '#0A1424',
-          900: '#0F1E36',
-          800: '#162A4A',
-          700: '#1F3B66',
+        espresso: {
+          950: '#1E130C',
+          900: '#2C1B12',
+          800: '#3D261A',
+          700: '#523525',
         },
-        paper: '#F7F8FA',
-        ink: '#0F172A',
-        accent: {
-          gold: '#B58A3A',
-          goldLight: '#F4ECDC',
+        sand: {
+          50: '#F5EFE6',
+          100: '#EDE3D5',
+          200: '#DECBB5',
+          300: '#C9AE90',
+          600: '#8C6D4F',
+          700: '#6B513B',
         },
+        gold: {
+          300: '#E5C78B',
+          400: '#D4AF5F',
+          500: '#C59B48',
+          600: '#A67C2E',
+        },
+        paper: '#FAF6F0',
+        surface: '#FFFDF9',
+        ink: '#24160E',
         risk: {
           green: '#15803D',
           yellow: '#B45309',
@@ -51,6 +62,42 @@ export default {
           'Menlo',
           'monospace',
         ],
+      },
+      typography: {
+        DEFAULT: {
+          css: {
+            color: '#3D261A',
+            maxWidth: 'none',
+            h1: { color: '#24160E' },
+            h2: { color: '#24160E' },
+            h3: { color: '#24160E' },
+            h4: { color: '#2C1B12' },
+            strong: { color: '#24160E' },
+            a: {
+              color: '#A67C2E',
+              '&:hover': { color: '#2C1B12' },
+            },
+            blockquote: {
+              color: '#523525',
+              borderLeftColor: '#C59B48',
+              backgroundColor: '#F5EFE6',
+            },
+            hr: { borderColor: '#DECBB5' },
+            code: {
+              color: '#2C1B12',
+              backgroundColor: '#EDE3D5',
+              padding: '0.15rem 0.35rem',
+              borderRadius: '0.25rem',
+            },
+            'thead th': {
+              color: '#24160E',
+              borderBottomColor: '#C9AE90',
+            },
+            'tbody td': {
+              borderBottomColor: '#EDE3D5',
+            },
+          },
+        },
       },
     },
   },

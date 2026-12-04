@@ -78,16 +78,16 @@ const deltaFormatted =
     : null;
 ---
 
-<section id="risk-gauge" class="bg-white border border-slate-200/90 rounded-lg shadow-sm overflow-hidden">
+<section id="risk-gauge" class="bg-surface border border-sand-200 rounded-lg shadow-sm overflow-hidden">
   <!-- Header bar -->
-  <div class="px-5 sm:px-6 py-4 bg-navy-900 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+  <div class="px-5 sm:px-6 py-4 bg-espresso-900 text-sand-50 border-b border-gold-500/35 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
     <div class="flex items-center gap-2.5">
-      <span class="w-2 h-2 rounded-full bg-accent-gold"></span>
-      <h2 class="font-serif font-bold text-lg tracking-wide">
-        {t.title} <span class="text-slate-400 font-sans font-normal text-xs ml-1.5">{t.subtitle}</span>
+      <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+      <h2 class="font-serif font-bold text-lg tracking-wide text-sand-50">
+        {t.title} <span class="text-gold-300/85 font-sans font-normal text-xs ml-1.5">{t.subtitle}</span>
       </h2>
     </div>
-    <div class="text-xs text-slate-300 font-mono tabular-nums">
+    <div class="text-xs text-sand-200 font-mono tabular-nums">
       {t.updatedLabel}：{risk.generated_at_hkt} (HKT)
     </div>
   </div>
@@ -96,36 +96,36 @@ const deltaFormatted =
     <!-- Left: Semi-circle SVG Gauge -->
     <div class="lg:col-span-5 flex flex-col items-center">
       <svg viewBox="0 0 300 175" class="w-full max-w-[300px]" role="img" aria-label={`${t.title} ${score}/100 (${zoneLabel})`}>
-        <path d={describeArc(0, 100)} fill="none" stroke="#E2E8F0" stroke-width="20" stroke-linecap="butt" />
+        <path d={describeArc(0, 100)} fill="none" stroke="#EDE3D5" stroke-width="20" stroke-linecap="butt" />
         <path d={describeArc(0, 35)} fill="none" stroke="#16A34A" stroke-width="20" stroke-linecap="butt" />
         <path d={describeArc(35.5, 65)} fill="none" stroke="#D97706" stroke-width="20" stroke-linecap="butt" />
         <path d={describeArc(65.5, 100)} fill="none" stroke="#DC2626" stroke-width="20" stroke-linecap="butt" />
 
-        <text x="26" y="164" font-size="11" fill="#64748B" text-anchor="middle" font-family="JetBrains Mono, monospace">0</text>
-        <text x="92" y="42" font-size="10" fill="#64748B" text-anchor="middle" font-family="JetBrains Mono, monospace">35</text>
-        <text x="208" y="42" font-size="10" fill="#64748B" text-anchor="middle" font-family="JetBrains Mono, monospace">65</text>
-        <text x="274" y="164" font-size="11" fill="#64748B" text-anchor="middle" font-family="JetBrains Mono, monospace">100</text>
+        <text x="26" y="164" font-size="11" fill="#8C6D4F" text-anchor="middle" font-family="JetBrains Mono, monospace">0</text>
+        <text x="92" y="42" font-size="10" fill="#8C6D4F" text-anchor="middle" font-family="JetBrains Mono, monospace">35</text>
+        <text x="208" y="42" font-size="10" fill="#8C6D4F" text-anchor="middle" font-family="JetBrains Mono, monospace">65</text>
+        <text x="274" y="164" font-size="11" fill="#8C6D4F" text-anchor="middle" font-family="JetBrains Mono, monospace">100</text>
 
         <line
           x1={cx}
           y1={cy}
           x2={needleTip.x.toFixed(2)}
           y2={needleTip.y.toFixed(2)}
-          stroke="#0F172A"
+          stroke="#2C1B12"
           stroke-width="3.5"
           stroke-linecap="round"
         />
-        <circle cx={cx} cy={cy} r="7" fill="#0F172A" />
-        <circle cx={cx} cy={cy} r="3" fill="#FFFFFF" />
+        <circle cx={cx} cy={cy} r="7" fill="#2C1B12" />
+        <circle cx={cx} cy={cy} r="3" fill="#C59B48" />
       </svg>
 
       <!-- Numeric readout + Zone badge -->
       <div class="text-center -mt-3 space-y-2">
         <div class="flex items-baseline justify-center gap-2">
           <span class="text-5xl font-bold font-mono tabular-nums tracking-tight text-ink">{score}</span>
-          <span class="text-sm text-slate-400 font-mono">/ 100</span>
+          <span class="text-sm text-sand-600 font-mono">/ 100</span>
           {deltaFormatted && (
-            <span class="ml-1 text-xs font-mono tabular-nums px-2 py-0.5 rounded bg-slate-100 text-slate-600">
+            <span class="ml-1 text-xs font-mono tabular-nums px-2 py-0.5 rounded bg-sand-100 text-espresso-800 border border-sand-200">
               1D {deltaFormatted}
             </span>
           )}
@@ -138,7 +138,7 @@ const deltaFormatted =
           </span>
         </div>
 
-        <div class="flex items-center justify-center gap-3 text-[11px] text-slate-500 pt-1">
+        <div class="flex items-center justify-center gap-3 text-[11px] text-sand-600 pt-1">
           <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>{t.legend.green}</span>
           <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>{t.legend.yellow}</span>
           <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-600"></span>{t.legend.red}</span>
@@ -149,7 +149,7 @@ const deltaFormatted =
     <!-- Right: Defense Tip + 5-Pillar Breakdown -->
     <div class="lg:col-span-7 space-y-5">
       <div class:list={['rounded-md border p-4', zoneConfig.tipBg]}>
-        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+        <div class="text-xs font-semibold uppercase tracking-wider text-sand-700 mb-1">
           {t.defenseTipLabel}
         </div>
         <p class="text-sm sm:text-base font-medium text-ink leading-relaxed">
@@ -159,10 +159,10 @@ const deltaFormatted =
 
       <div>
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-sand-600">
             {t.pillarsHeading}
           </h3>
-          <a href={methodologyHref} class="text-xs text-navy-700 hover:underline font-medium">
+          <a href={methodologyHref} class="text-xs text-gold-600 hover:text-espresso-900 hover:underline font-semibold transition-colors">
             {t.methodologyLink} &rarr;
           </a>
         </div>
@@ -171,17 +171,17 @@ const deltaFormatted =
           {pillarRows.map((pillar) => (
             <div>
               <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-medium text-slate-700">
+                <span class="font-medium text-espresso-800">
                   {pillar.label}
-                  <span class="text-slate-400 font-normal ml-1.5">{t.weightLabel} {pillar.weightPct}%</span>
+                  <span class="text-sand-600 font-normal ml-1.5">{t.weightLabel} {pillar.weightPct}%</span>
                 </span>
                 <span class="font-mono tabular-nums font-semibold text-ink">{pillar.pScore} / 100</span>
               </div>
-              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="w-full h-2 bg-sand-100 rounded-full overflow-hidden">
                 <div class:list={['h-full rounded-full', pillar.barColor]} style={`width: ${pillar.pScore}%`} />
               </div>
               {pillar.showSummary && (
-                <div class="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
+                <div class="text-[11px] text-sand-600 mt-1 font-mono tabular-nums">
                   {pillar.summary_zh}
                 </div>
               )}

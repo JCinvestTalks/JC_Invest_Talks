@@ -37,32 +37,32 @@ const zoneBadgeClass = {
 }[riskZone];
 ---
 
-<section class="bg-white border border-slate-200/90 border-l-4 border-l-accent-gold rounded-lg shadow-sm p-5 sm:p-6">
+<section class="bg-surface border border-sand-200 border-l-4 border-l-gold-500 rounded-lg shadow-sm p-5 sm:p-6">
   <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
     <div class="flex flex-wrap items-center gap-2">
-      <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-navy-900 text-white text-xs font-semibold tracking-wide">
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-espresso-900 text-gold-300 text-xs font-semibold tracking-wide">
         {sessionLabel}
       </span>
       <span class:list={['inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded border text-xs font-semibold font-mono tabular-nums', zoneBadgeClass]}>
         {t.riskScorePrefix}：{riskScore}/100（{zoneLabel}）
       </span>
       {showOriginalBadge && (
-        <span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-500 text-[11px]">
+        <span class="inline-flex items-center px-2 py-0.5 rounded bg-sand-100 text-sand-700 text-[11px]">
           {t.originalLangBadge}
         </span>
       )}
     </div>
-    <span class="text-xs text-slate-400 font-mono tabular-nums">{publishedAtHkt} HKT</span>
+    <span class="text-xs text-sand-600 font-mono tabular-nums">{publishedAtHkt} HKT</span>
   </div>
 
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
     <div class="space-y-1.5 max-w-3xl">
       <h2 class="font-serif font-bold text-lg sm:text-xl text-ink leading-snug">
-        <a href={`/briefs/${slug}`} class="hover:text-navy-700 transition-colors">
+        <a href={`/briefs/${slug}`} class="hover:text-gold-600 transition-colors">
           {title}
         </a>
       </h2>
-      <p class="text-sm text-slate-600 leading-relaxed">
+      <p class="text-sm text-sand-700 leading-relaxed">
         {summary}
       </p>
     </div>
@@ -70,7 +70,7 @@ const zoneBadgeClass = {
     <div class="shrink-0">
       <a
         href={`/briefs/${slug}`}
-        class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-medium transition-colors"
+        class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-espresso-900 hover:bg-espresso-800 text-gold-300 border border-gold-500/40 text-xs sm:text-sm font-medium transition-colors"
       >
         {t.readMore} &rarr;
       </a>
