@@ -1,4 +1,4 @@
-"""Shared LLM client supporting GitHub Models (primary via requests.post + fallback chain), OpenAI-compatible APIs, and Gemini."""
+"""Shared LLM client supporting Vertex AI Express Mode (AQ. key), Gemini (AIza), OpenAI-compatible, and GitHub Models."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_TIMEOUT_SECONDS = 45.0
 GITHUB_MODELS_TIMEOUT_SECONDS = 60.0
 DEFAULT_MAX_TOKENS = 2500
+GITHUB_MODELS_SECONDARY_BASE_URL = "https://models.inference.ai.azure.com"
 
 
 def resolve_provider(provider_override: str | None = None) -> str:
@@ -22,32 +23,34 @@ def resolve_provider(provider_override: str | None = None) -> str:
 
     Priority when LLM_PROVIDER == 'auto':
       1. OPENAI_API_KEY is set -> 'openai_compat'
-      2. GEMINI_API_KEY starts with 'AIza' -> 'gemini'
-      3. GITHUB_TOKEN is set -> 'github_models'
-      4. Otherwise raise a clear RuntimeError (never logs or prints secrets).
+      2. GEMINI_API_KEY starts with 'AQ.' -> 'vertex_express' (Google Vertex AI Express Mode)
+      3. GEMINI_API_KEY starts with 'AIza' -> 'gemini' (Google AI Studio)
+      4. GITHUB_TOKEN is set -> 'github_models'
+      5. Otherwise raise a clear RuntimeError (never logs or prints secrets).
     """
     configured = (provider_override or settings.LLM_PROVIDER or "auto").strip().lower()
-    if configured == "github_models":
-        return "github_models"
+    if configured in ("vertex_express", "github_models", "gemini"):
+        return configured
     if configured in ("openai_compat", "openai"):
         return "openai_compat"
-    if configured == "gemini":
-        return "gemini"
     if configured != "auto":
         raise ValueError(
-            f"Unsupported LLM_PROVIDER='{configured}'. Expected: 'auto', 'github_models', 'openai_compat', or 'gemini'."
+            f"Unsupported LLM_PROVIDER='{configured}'. "
+            "Expected: 'auto', 'vertex_express', 'gemini', 'openai_compat', or 'github_models'."
         )
 
     if settings.OPENAI_API_KEY:
         return "openai_compat"
+    if settings.GEMINI_API_KEY.startswith("AQ."):
+        return "vertex_express"
     if settings.GEMINI_API_KEY.startswith("AIza"):
         return "gemini"
     if settings.GITHUB_TOKEN:
         return "github_models"
 
     raise RuntimeError(
-        "No valid LLM credentials found. Configure GITHUB_TOKEN with 'permissions: models: read' "
-        "(free GitHub Models default), OPENAI_API_KEY, or a standard GEMINI_API_KEY starting with 'AIza'."
+        "No valid LLM credentials found. Configure GEMINI_API_KEY ('AQ.' for Vertex AI Express Mode "
+        "or 'AIza...' for AI Studio), OPENAI_API_KEY, or GITHUB_TOKEN with 'permissions: models: read'."
     )
 
 
@@ -168,8 +171,12 @@ def _call_github_models_http(
     model_override: str | None = None,
     max_tokens: int = DEFAULT_MAX_TOKENS,
 ) -> str:
-    """Call GitHub Models /chat/completions directly via requests.post with model fallback chain."""
-    url = f"{settings.GITHUB_MODELS_BASE_URL.rstrip('/')}/chat/completions"
+    """Call GitHub Models /chat/completions directly via requests.post with model & endpoint fallbacks."""
+    primary_base = settings.GITHUB_MODELS_BASE_URL.rstrip("/")
+    base_urls = [primary_base]
+    if GITHUB_MODELS_SECONDARY_BASE_URL not in base_urls:
+        base_urls.append(GITHUB_MODELS_SECONDARY_BASE_URL)
+
     headers = {
         "Authorization": f"Bearer {token}",
         "Accept": "application/vnd.github+json",
@@ -179,41 +186,54 @@ def _call_github_models_http(
     candidates = _build_github_model_candidates(model_override)
     errors: list[str] = []
 
-    for candidate in candidates:
-        payload: dict[str, Any] = {
-            "model": candidate,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-        }
-        if json_mode:
-            payload["response_format"] = {"type": "json_object"}
-        try:
-            resp = requests.post(
-                url,
-                headers=headers,
-                json=payload,
-                timeout=GITHUB_MODELS_TIMEOUT_SECONDS,
-            )
-            if resp.status_code >= 400:
-                raise RuntimeError(
-                    f"HTTP {resp.status_code} for {candidate}: {resp.text[:300]}"
+    for base_url in base_urls:
+        url = f"{base_url}/chat/completions"
+        is_azure = "inference.ai.azure.com" in base_url
+        for candidate in candidates:
+            model_name = candidate.split("/", 1)[-1] if is_azure and "/" in candidate else candidate
+            payload: dict[str, Any] = {
+                "model": model_name,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                "temperature": temperature,
+                "max_tokens": max_tokens,
+            }
+            if json_mode:
+                payload["response_format"] = {"type": "json_object"}
+            try:
+                resp = requests.post(
+                    url,
+                    headers=headers,
+                    json=payload,
+                    timeout=GITHUB_MODELS_TIMEOUT_SECONDS,
                 )
-            data = resp.json()
-            if not isinstance(data, dict):
-                raise RuntimeError(
-                    f"Unexpected JSON type {type(data).__name__} for {candidate}: {resp.text[:200]}"
+                if resp.status_code >= 400:
+                    raise RuntimeError(
+                        f"HTTP {resp.status_code} for {model_name} at {base_url}: {resp.text[:300]}"
+                    )
+                if not (resp.text or "").strip():
+                    raise RuntimeError(
+                        f"HTTP {resp.status_code} empty body (0 bytes) for {model_name} at {base_url}"
+                    )
+                try:
+                    data = resp.json()
+                except Exception as exc:
+                    raise RuntimeError(
+                        f"HTTP {resp.status_code} non-JSON body for {model_name} at {base_url}: {resp.text[:200]!r}"
+                    ) from exc
+                if not isinstance(data, dict):
+                    raise RuntimeError(
+                        f"Unexpected JSON type {type(data).__name__} for {model_name}: {resp.text[:200]}"
+                    )
+                return _extract_choice_content_from_dict(data, model_name)
+            except Exception as exc:
+                msg = f"{model_name}@{base_url}: {exc}"
+                errors.append(msg)
+                logger.warning(
+                    "GitHub Models attempt failed (%s); trying next fallback if available.", msg
                 )
-            return _extract_choice_content_from_dict(data, candidate)
-        except Exception as exc:
-            msg = f"{candidate}: {exc}"
-            errors.append(msg)
-            logger.warning(
-                "GitHub Models attempt failed (%s); trying next fallback if available.", msg
-            )
 
     raise RuntimeError("All GitHub Models candidates failed: " + " | ".join(errors))
 
@@ -251,6 +271,43 @@ def _call_gemini(
     return text
 
 
+def _call_vertex_express(
+    *,
+    api_key: str,
+    system_prompt: str,
+    user_prompt: str,
+    temperature: float,
+    json_mode: bool,
+    model_override: str | None = None,
+) -> str:
+    """Call Google Vertex AI Express Mode (AQ. API key) with gemini-2.5-flash -> gemini-2.0-flash fallback."""
+    from google import genai
+
+    client = genai.Client(vertexai=True, api_key=api_key)
+    primary = model_override or settings.WRITER_MODEL or "gemini-2.5-flash"
+    candidates: list[str] = [primary]
+    if "gemini-2.0-flash" not in candidates:
+        candidates.append("gemini-2.0-flash")
+
+    errors: list[str] = []
+    for candidate in candidates:
+        try:
+            return _call_gemini(
+                client,
+                model=candidate,
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                temperature=temperature,
+                json_mode=json_mode,
+            )
+        except Exception as exc:
+            msg = f"{candidate}: {exc}"
+            errors.append(msg)
+            logger.warning("Vertex AI Express attempt failed (%s); trying fallback if available.", msg)
+
+    raise RuntimeError("All Vertex AI Express models failed: " + " | ".join(errors))
+
+
 def generate_text(
     system_prompt: str,
     user_prompt: str,
@@ -262,7 +319,7 @@ def generate_text(
     client: Any | None = None,
     api_key: str | None = None,
 ) -> str:
-    """Generate text via resolved LLM provider (GitHub Models, OpenAI-compatible, or Gemini).
+    """Generate text via resolved LLM provider (Vertex Express, Gemini, OpenAI-compatible, or GitHub Models).
 
     Never prints or logs API keys/tokens. Supports injecting a mock ``client`` for unit tests.
     """
@@ -289,20 +346,33 @@ def generate_text(
 
     active_provider = resolve_provider(provider)
 
-    if active_provider == "github_models":
-        token = api_key if api_key is not None else settings.GITHUB_TOKEN
-        if not token:
-            raise RuntimeError(
-                "GITHUB_TOKEN is required for GitHub Models. "
-                "Ensure 'permissions: models: read' and 'GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}' are set."
-            )
-        return _call_github_models_http(
-            token=token,
+    if active_provider == "vertex_express":
+        key = api_key if api_key is not None else settings.GEMINI_API_KEY
+        if not key:
+            raise RuntimeError("GEMINI_API_KEY ('AQ....') is required when LLM_PROVIDER='vertex_express'.")
+        return _call_vertex_express(
+            api_key=key,
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             temperature=temperature,
             json_mode=json_mode,
             model_override=model_override,
+        )
+
+    if active_provider == "gemini":
+        key = api_key if api_key is not None else settings.GEMINI_API_KEY
+        if not key:
+            raise RuntimeError("GEMINI_API_KEY (starting with 'AIza') is required when LLM_PROVIDER='gemini'.")
+        from google import genai
+
+        gm_client = genai.Client(api_key=key)
+        return _call_gemini(
+            gm_client,
+            model=model_override or settings.WRITER_MODEL,
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            temperature=temperature,
+            json_mode=json_mode,
         )
 
     if active_provider == "openai_compat":
@@ -325,20 +395,20 @@ def generate_text(
             json_mode=json_mode,
         )
 
-    if active_provider == "gemini":
-        key = api_key if api_key is not None else settings.GEMINI_API_KEY
-        if not key:
-            raise RuntimeError("GEMINI_API_KEY (starting with 'AIza') is required when LLM_PROVIDER='gemini'.")
-        from google import genai
-
-        gm_client = genai.Client(api_key=key)
-        return _call_gemini(
-            gm_client,
-            model=model_override or settings.WRITER_MODEL,
+    if active_provider == "github_models":
+        token = api_key if api_key is not None else settings.GITHUB_TOKEN
+        if not token:
+            raise RuntimeError(
+                "GITHUB_TOKEN is required for GitHub Models. "
+                "Ensure 'permissions: models: read' and 'GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}' are set."
+            )
+        return _call_github_models_http(
+            token=token,
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             temperature=temperature,
             json_mode=json_mode,
+            model_override=model_override,
         )
 
     raise ValueError(f"Unexpected resolved LLM provider: {active_provider}")

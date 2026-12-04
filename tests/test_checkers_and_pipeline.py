@@ -355,34 +355,77 @@ def test_unified_llm_client_github_models_and_missing_token(monkeypatch: pytest.
         generate_text("sys", "usr", provider="github_models")
 
 
-def test_resolve_provider_priority_and_aq_key_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_resolve_provider_priority_and_vertex_express(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
 
-    # 1. Non-AIza (AQ.) Gemini key falls back to github_models when GITHUB_TOKEN is present
+    # 1. AQ. Vertex AI Express Mode key takes priority over GITHUB_TOKEN
     monkeypatch.setattr(settings, "OPENAI_API_KEY", "")
-    monkeypatch.setattr(settings, "GEMINI_API_KEY", "AQ.example-vertex-style-token")
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "AQ.example-vertex-express-key")
     monkeypatch.setattr(settings, "GITHUB_TOKEN", "ghs_example_actions_token")
-    assert resolve_provider() == "github_models"
+    assert resolve_provider() == "vertex_express"
 
     # 2. Standard AIza Gemini key selects gemini when OPENAI_API_KEY is absent
     monkeypatch.setattr(settings, "GEMINI_API_KEY", "AIzaSyExampleKey123")
     assert resolve_provider() == "gemini"
 
-    # 3. OPENAI_API_KEY takes priority in auto mode
+    # 3. No Gemini/OpenAI key falls back to github_models when GITHUB_TOKEN is present
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "")
+    assert resolve_provider() == "github_models"
+
+    # 4. OPENAI_API_KEY takes top priority in auto mode
     monkeypatch.setattr(settings, "OPENAI_API_KEY", "sk-example")
     assert resolve_provider() == "openai_compat"
 
-    # 4. Explicit LLM_PROVIDER override wins over auto
-    monkeypatch.setattr(settings, "LLM_PROVIDER", "github_models")
-    assert resolve_provider() == "github_models"
+    # 5. Explicit LLM_PROVIDER override wins over auto
+    monkeypatch.setattr(settings, "LLM_PROVIDER", "vertex_express")
+    assert resolve_provider() == "vertex_express"
 
-    # 5. Auto with no valid credentials raises a clear error
+    # 6. Auto with no valid credentials raises a clear error
     monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
     monkeypatch.setattr(settings, "OPENAI_API_KEY", "")
-    monkeypatch.setattr(settings, "GEMINI_API_KEY", "AQ.not-aiza")
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "")
     monkeypatch.setattr(settings, "GITHUB_TOKEN", "")
-    with pytest.raises(RuntimeError, match="GITHUB_TOKEN"):
+    with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
         resolve_provider()
+
+
+def test_vertex_express_calls_genai_client_with_vertexai_true(monkeypatch: pytest.MonkeyPatch) -> None:
+    import sys
+    import types as py_types
+
+    captured_init: dict[str, Any] = {}
+    captured_models: list[str] = []
+
+    class FakeResponse:
+        def __init__(self, text: str) -> None:
+            self.text = text
+
+    class FakeModels:
+        def generate_content(self, *, model: str, contents: str, config: Any) -> FakeResponse:
+            captured_models.append(model)
+            return FakeResponse("vertex express ok")
+
+    class FakeClient:
+        def __init__(self, *, vertexai: bool = False, api_key: str = "") -> None:
+            captured_init["vertexai"] = vertexai
+            captured_init["api_key"] = api_key
+            self.models = FakeModels()
+
+    fake_genai = py_types.ModuleType("google.genai")
+    fake_genai.Client = FakeClient  # type: ignore[attr-defined]
+    fake_google = py_types.ModuleType("google")
+    fake_google.genai = fake_genai  # type: ignore[attr-defined]
+
+    monkeypatch.setitem(sys.modules, "google", fake_google)
+    monkeypatch.setitem(sys.modules, "google.genai", fake_genai)
+    monkeypatch.setattr(settings, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(settings, "OPENAI_API_KEY", "")
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "AQ.test-vertex-key")
+
+    out = generate_text("sys prompt", "user prompt")
+    assert out == "vertex express ok"
+    assert captured_init == {"vertexai": True, "api_key": "AQ.test-vertex-key"}
+    assert captured_models == [settings.WRITER_MODEL]
 
 
 def test_github_models_fallback_chain_on_empty_choices(monkeypatch: pytest.MonkeyPatch) -> None:

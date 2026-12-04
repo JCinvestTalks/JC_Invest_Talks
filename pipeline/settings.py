@@ -73,10 +73,15 @@ def has_llm_credentials(provider: str | None = None) -> bool:
         return bool(GITHUB_TOKEN)
     if active in ("openai_compat", "openai"):
         return bool(OPENAI_API_KEY)
-    if active == "gemini":
+    if active in ("vertex_express", "gemini"):
         return bool(GEMINI_API_KEY)
     if active == "auto":
-        return bool(OPENAI_API_KEY or GEMINI_API_KEY.startswith("AIza") or GITHUB_TOKEN)
+        return bool(
+            OPENAI_API_KEY
+            or GEMINI_API_KEY.startswith("AQ.")
+            or GEMINI_API_KEY.startswith("AIza")
+            or GITHUB_TOKEN
+        )
     return False
 
 
