@@ -1,0 +1,146 @@
+---
+import { COPY, type Lang } from '../lib/i18n';
+import { GUIDE_PDF_PATH, SUBSCRIBE_WEBHOOK_URL } from '../lib/siteFeatures';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh-hk' } = Astro.props;
+const t = COPY[lang].features.leadMagnet;
+---
+
+<section
+  class="bg-espresso-900 text-sand-50 border border-gold-500/50 rounded-lg shadow-sm overflow-hidden"
+  data-lead-magnet
+  data-lang={lang}
+  data-webhook-url={SUBSCRIBE_WEBHOOK_URL}
+  data-pdf-path={GUIDE_PDF_PATH}
+  data-invalid-msg={t.invalidEmail}
+>
+  <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <div class="lg:col-span-7 space-y-2.5">
+      <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-gold-300">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+        <span>{t.eyebrow}</span>
+      </div>
+      <h2 class="font-serif font-bold text-xl sm:text-2xl text-sand-50 leading-snug">
+        {t.title}
+      </h2>
+      <p class="text-xs sm:text-sm text-sand-200 leading-relaxed">
+        {t.subtitle}
+      </p>
+    </div>
+
+    <div class="lg:col-span-5">
+      <form class="space-y-3" data-lead-form novalidate>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder={t.placeholder}
+            aria-label={t.placeholder}
+            data-lead-email
+            class="flex-1 min-w-0 px-3.5 py-2.5 rounded bg-espresso-950 border border-gold-500/40 text-sm text-sand-50 placeholder:text-sand-300/60 focus:outline-none focus:border-gold-400"
+          />
+          <button
+            type="submit"
+            class="shrink-0 px-5 py-2.5 rounded bg-gold-500 hover:bg-gold-400 text-espresso-950 font-semibold text-sm transition-colors cursor-pointer"
+          >
+            {t.buttonText}
+          </button>
+        </div>
+
+        <p class="text-[11px] text-sand-300/85 leading-relaxed">
+          {t.privacyNote}
+        </p>
+
+        <p
+          class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-400/40 rounded px-3 py-2"
+          role="alert"
+          data-lead-error
+        ></p>
+
+        <div
+          class="hidden rounded-md bg-emerald-950/70 border border-emerald-400/40 p-3.5 space-y-2"
+          role="status"
+          data-lead-success
+        >
+          <div class="text-sm font-semibold text-emerald-200">{t.successTitle}</div>
+          <p class="text-xs text-sand-200 leading-relaxed">{t.successBody}</p>
+          <a
+            href={GUIDE_PDF_PATH}
+            download="JC-Invest-Talks-Guide.pdf"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-300 hover:text-gold-400 underline"
+          >
+            {t.manualDownload} &darr;
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function initLeadMagnets() {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const boxes = document.querySelectorAll('[data-lead-magnet]');
+
+    boxes.forEach((box) => {
+      if (box.getAttribute('data-bound') === 'true') return;
+      box.setAttribute('data-bound', 'true');
+
+      const form = box.querySelector('[data-lead-form]');
+      const input = box.querySelector('[data-lead-email]') as HTMLInputElement | null;
+      const errEl = box.querySelector('[data-lead-error]');
+      const okEl = box.querySelector('[data-lead-success]');
+      const webhookUrl = (box.getAttribute('data-webhook-url') || '').trim();
+      const pdfPath = box.getAttribute('data-pdf-path') || '/guide.pdf';
+      const invalidMsg = box.getAttribute('data-invalid-msg') || 'Invalid email address.';
+      const lang = box.getAttribute('data-lang') || 'zh-hk';
+
+      if (!form || !input || !errEl || !okEl) return;
+
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const email = input.value.trim();
+
+        if (!emailRegex.test(email)) {
+          errEl.textContent = invalidMsg;
+          errEl.classList.remove('hidden');
+          okEl.classList.add('hidden');
+          input.focus();
+          return;
+        }
+
+        errEl.classList.add('hidden');
+        okEl.classList.remove('hidden');
+
+        if (webhookUrl) {
+          fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email,
+              lang,
+              source: window.location.pathname,
+              timestamp: new Date().toISOString(),
+            }),
+          }).catch(() => {
+            // Non-blocking: still allow immediate PDF download
+          });
+        }
+
+        const link = document.createElement('a');
+        link.href = pdfPath;
+        link.download = 'JC-Invest-Talks-Guide.pdf';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+    });
+  })();
+</script>

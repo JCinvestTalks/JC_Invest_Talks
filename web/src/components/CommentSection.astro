@@ -1,0 +1,58 @@
+---
+import { COPY, type Lang } from '../lib/i18n';
+import { GISCUS_CONFIG } from '../lib/siteFeatures';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh-hk' } = Astro.props;
+const t = COPY[lang].features.comments;
+const isGiscusConfigured = Boolean(GISCUS_CONFIG.repoId && GISCUS_CONFIG.categoryId);
+---
+
+<section class="bg-surface border border-sand-200 rounded-lg p-5 sm:p-6 shadow-sm space-y-4 w-full overflow-x-hidden">
+  <div class="border-b border-sand-200 pb-3.5 space-y-1">
+    <div class="text-[11px] font-semibold uppercase tracking-wider text-gold-600">
+      {t.eyebrow}
+    </div>
+    <h2 class="font-serif font-bold text-lg sm:text-xl text-ink">
+      {t.title}
+    </h2>
+    <p class="text-xs text-sand-600 leading-relaxed">
+      {t.subtitle}
+    </p>
+  </div>
+
+  <div id="comments-mount" class="w-full overflow-x-hidden">
+    {isGiscusConfigured ? (
+      <script
+        src="https://giscus.app/client.js"
+        data-repo={GISCUS_CONFIG.repo}
+        data-repo-id={GISCUS_CONFIG.repoId}
+        data-category={GISCUS_CONFIG.category}
+        data-category-id={GISCUS_CONFIG.categoryId}
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang={t.giscusLang}
+        data-loading="lazy"
+        crossorigin="anonymous"
+        is:inline
+        async
+      ></script>
+    ) : (
+      <div class="rounded-md bg-sand-50 border border-dashed border-sand-300 px-4 py-5 text-center space-y-1.5">
+        <div class="text-xs font-semibold text-espresso-800">
+          Giscus (GitHub Discussions)
+        </div>
+        <p class="text-xs text-sand-600 leading-relaxed max-w-xl mx-auto">
+          {t.setupNote}
+        </p>
+      </div>
+    )}
+  </div>
+</section>

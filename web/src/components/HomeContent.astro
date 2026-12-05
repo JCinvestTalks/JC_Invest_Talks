@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import RiskGauge from './RiskGauge.astro';
 import PreMarketBanner, { type BriefSummaryItem } from './PreMarketBanner.astro';
 import CrossAssetTable from './CrossAssetTable.astro';
+import LeadMagnetBox from './LeadMagnetBox.astro';
 import ArticleCard from './ArticleCard.astro';
 import { loadMarketSnapshot, loadRiskIndicator } from '../lib/marketData';
 import { COPY, localizedPath, type Lang } from '../lib/i18n';
@@ -96,6 +97,9 @@ const articles = (await getCollection(articleCollection))
 
     <!-- Module 3: Cross-Asset Market Data Summary Table -->
     <CrossAssetTable snapshot={snapshot} lang={lang} />
+
+    <!-- Lead Magnet & Email Subscribe Box -->
+    <LeadMagnetBox lang={lang} />
 
     <!-- Module 4: Weekly Deep-Dive Articles -->
     <section class="space-y-4">

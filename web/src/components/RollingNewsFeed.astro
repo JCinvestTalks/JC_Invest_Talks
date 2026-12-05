@@ -1,0 +1,144 @@
+---
+import { COPY, type Lang } from '../lib/i18n';
+import { RSS2JSON_ENDPOINT, RSS_FEED_URL } from '../lib/siteFeatures';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh-hk' } = Astro.props;
+const t = COPY[lang].features.newsFeed;
+const fallbackItems = t.fallbackItems;
+---
+
+<div
+  class="bg-espresso-950 border-b border-gold-500/25 text-sand-100 text-xs overflow-hidden"
+  data-rss-ticker
+  data-rss-url={RSS_FEED_URL}
+  data-rss2json-endpoint={RSS2JSON_ENDPOINT}
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center gap-3">
+    <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-gold-500 text-espresso-950 font-semibold text-[11px] tracking-wide">
+      <span class="w-1.5 h-1.5 rounded-full bg-espresso-950 animate-pulse"></span>
+      {t.badge}
+    </span>
+
+    <div class="jc-marquee-wrap relative flex-1 overflow-hidden">
+      <div class="jc-marquee-track flex items-center whitespace-nowrap" data-rss-track>
+        <div class="jc-marquee-segment flex items-center gap-6 pr-6">
+          {fallbackItems.map((item) => (
+            <a
+              href={item.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-sand-200 hover:text-gold-300 transition-colors"
+            >
+              <span class="text-gold-400">◆</span>
+              <span>{item.title}</span>
+            </a>
+          ))}
+        </div>
+        <div class="jc-marquee-segment flex items-center gap-6 pr-6" aria-hidden="true">
+          {fallbackItems.map((item) => (
+            <a
+              href={item.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabindex="-1"
+              class="inline-flex items-center gap-2 text-sand-200 hover:text-gold-300 transition-colors"
+            >
+              <span class="text-gold-400">◆</span>
+              <span>{item.title}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function initRollingNewsFeed() {
+    const root = document.querySelector('[data-rss-ticker]');
+    if (!root) return;
+    const rssUrl = root.getAttribute('data-rss-url');
+    const endpoint = root.getAttribute('data-rss2json-endpoint');
+    const track = root.querySelector('[data-rss-track]');
+    if (!rssUrl || !endpoint || !track) return;
+
+    function buildSegment(items: Array<{ title?: string; link?: string }>, hidden: boolean) {
+      const seg = document.createElement('div');
+      seg.className = 'jc-marquee-segment flex items-center gap-6 pr-6';
+      if (hidden) seg.setAttribute('aria-hidden', 'true');
+
+      for (const item of items) {
+        const titleText = (item.title || '').trim();
+        const href = (item.link || '').trim();
+        if (!titleText || !href) continue;
+
+        const a = document.createElement('a');
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        if (hidden) a.tabIndex = -1;
+        a.className = 'inline-flex items-center gap-2 text-sand-200 hover:text-gold-300 transition-colors';
+
+        const dot = document.createElement('span');
+        dot.className = 'text-gold-400';
+        dot.textContent = '◆';
+
+        const label = document.createElement('span');
+        label.textContent = titleText;
+
+        a.appendChild(dot);
+        a.appendChild(label);
+        seg.appendChild(a);
+      }
+      return seg;
+    }
+
+    const apiUrl = `${endpoint}?rss_url=${encodeURIComponent(rssUrl)}`;
+    fetch(apiUrl, { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('RSS fetch failed'))))
+      .then((data) => {
+        if (!data || !Array.isArray(data.items)) return;
+        const latestTen = data.items.slice(0, 10);
+        if (latestTen.length === 0) return;
+
+        const seg1 = buildSegment(latestTen, false);
+        const seg2 = buildSegment(latestTen, true);
+        track.replaceChildren(seg1, seg2);
+      })
+      .catch(() => {
+        // Keep graceful static fallback headlines if rss2json is unreachable
+      });
+  })();
+</script>
+
+<style>
+  .jc-marquee-track {
+    width: max-content;
+    animation: jc-marquee 52s linear infinite;
+    will-change: transform;
+  }
+
+  .jc-marquee-wrap:hover .jc-marquee-track,
+  .jc-marquee-wrap:focus-within .jc-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes jc-marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jc-marquee-track {
+      animation: none;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import DisclaimerBox from '../components/DisclaimerBox.astro';
+import RollingNewsFeed from '../components/RollingNewsFeed.astro';
 import { COPY, LANG_META, getSwitchTargets, localizedPath, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -148,6 +149,9 @@ const currentYear = new Date().getFullYear();
         </div>
       </div>
     </header>
+
+    <!-- Rolling Financial News Ticker -->
+    <RollingNewsFeed lang={lang} />
 
     <!-- Main Content -->
     <main class="flex-1">

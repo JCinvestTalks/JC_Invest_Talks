@@ -128,6 +128,32 @@ export interface SiteCopy {
     dataSource: string;
   };
   disclaimer: string;
+  features: {
+    newsFeed: {
+      badge: string;
+      loading: string;
+      fallbackItems: Array<{ title: string; link: string }>;
+    };
+    leadMagnet: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      placeholder: string;
+      buttonText: string;
+      privacyNote: string;
+      invalidEmail: string;
+      successTitle: string;
+      successBody: string;
+      manualDownload: string;
+    };
+    comments: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      setupNote: string;
+      giscusLang: 'zh-TW' | 'zh-CN' | 'en';
+    };
+  };
   about: {
     pageTitle: string;
     pageDescription: string;
@@ -272,6 +298,37 @@ export const COPY: Record<Lang, SiteCopy> = {
       dataSource: '數據來源：公開市場數據 (Yahoo Finance / FRED)，僅供教育及研究參考。',
     },
     disclaimer: MANDATORY_DISCLAIMER,
+    features: {
+      newsFeed: {
+        badge: '即時財經快訊',
+        loading: '正在同步全球財經快訊...',
+        fallbackItems: [
+          { title: '全球焦點：留意美國 10 年期國債息率及收益率曲線 (Yield Spread) 變化', link: 'https://www.cnbc.com/finance/' },
+          { title: '跨資產追蹤：美元指數 (DXY)、離岸人民幣與黃金避險資金流向', link: 'https://www.cnbc.com/markets/' },
+          { title: '買方風控提示：定期檢視組合波動率及外匯遠期對沖紀律', link: 'https://www.cnbc.com/economy/' },
+        ],
+      },
+      leadMagnet: {
+        eyebrow: 'Free Educational Guide・免費教學懶人包',
+        title: '免費領取《買方宏觀防禦與外匯對沖實戰懶人包 PDF》',
+        subtitle:
+          '濃縮 20 年實業進出口現金流與買方多資產配置心法：拆解 5 大市場風險指標、FX Forward 對沖紀律與高息週期三層防禦框架（純財經教育分享，絕無產品推銷）。',
+        placeholder: '請輸入您的電郵地址 (Email)',
+        buttonText: '立即領取',
+        privacyNote: '僅用於發送宏觀筆記與教育資源，絕不濫發垃圾郵件，隨時可取消訂閱。',
+        invalidEmail: '請輸入有效的電郵地址（例如 name@example.com）。',
+        successTitle: '已為您準備好《實戰懶人包 PDF》！',
+        successBody: '系統已自動開始下載，如瀏覽器未自動彈出下載視窗，請點擊下方按鈕手動下載：',
+        manualDownload: '手動下載 PDF 懶人包',
+      },
+      comments: {
+        eyebrow: 'Reader Discussion・讀者交流區',
+        title: '留言與交流討論',
+        subtitle: '歡迎分享您對宏觀趨勢、實業現金流或風險管理框架的看法（交流內容僅作一般知識討論，請勿發表個股買賣建議）。',
+        setupNote: '討論區已預留 Giscus (GitHub Discussions) 掛載介面，設定 PUBLIC_GISCUS_REPO_ID 及 PUBLIC_GISCUS_CATEGORY_ID 後即可即時啟用。',
+        giscusLang: 'zh-TW',
+      },
+    },
     about: {
       pageTitle: '關於 JC Invest Talks 與風險指標方法論',
       pageDescription:
@@ -495,6 +552,37 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     disclaimer:
       '免责声明：本内容纯属个人市场观察及一般财经知识分享，并不构成任何投资、法律或税务意见，亦不构成任何证券或金融产品之买卖要约或招揽。投资涉及风险，过往表现不代表未来回报，作出任何投资决定前请咨询独立专业顾问。',
+    features: {
+      newsFeed: {
+        badge: '实时财经快讯',
+        loading: '正在同步全球财经快讯...',
+        fallbackItems: [
+          { title: '全球焦点：留意美国 10 年期国债收益率及收益率曲线 (Yield Spread) 变化', link: 'https://www.cnbc.com/finance/' },
+          { title: '跨资产追踪：美元指数 (DXY)、离岸人民币与黄金避险资金流向', link: 'https://www.cnbc.com/markets/' },
+          { title: '买方风控提示：定期检视组合波动率及外汇远期对冲纪律', link: 'https://www.cnbc.com/economy/' },
+        ],
+      },
+      leadMagnet: {
+        eyebrow: 'Free Educational Guide・免费教学手册',
+        title: '免费领取《买方宏观防御与外汇对冲实战懒人包 PDF》',
+        subtitle:
+          '浓缩 20 年实业进出口现金流与买方多资产配置心法：拆解 5 大市场风险指标、FX Forward 对冲纪律与高息周期三层防御框架（纯财经教育分享，绝无产品推销）。',
+        placeholder: '请输入您的电子邮箱 (Email)',
+        buttonText: '立即领取',
+        privacyNote: '仅用于发送宏观笔记与教育资源，绝不滥发垃圾邮件，随时可取消订阅。',
+        invalidEmail: '请输入有效的电子邮箱地址（例如 name@example.com）。',
+        successTitle: '已为您准备好《实战懒人包 PDF》！',
+        successBody: '系统已自动开始下载，如浏览器未自动弹出下载窗口，请点击下方按钮手动下载：',
+        manualDownload: '手动下载 PDF 懒人包',
+      },
+      comments: {
+        eyebrow: 'Reader Discussion・读者交流区',
+        title: '留言与交流讨论',
+        subtitle: '欢迎分享您对宏观趋势、实业现金流或风险管理框架的看法（交流内容仅作一般知识讨论，请勿发表个股买卖建议）。',
+        setupNote: '讨论区已预留 Giscus (GitHub Discussions) 挂载接口，配置 PUBLIC_GISCUS_REPO_ID 及 PUBLIC_GISCUS_CATEGORY_ID 后即可实时启用。',
+        giscusLang: 'zh-CN',
+      },
+    },
     about: {
       pageTitle: '关于 JC Invest Talks 与风险指标方法论',
       pageDescription:
@@ -719,6 +807,37 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     disclaimer:
       'Disclaimer: This content is strictly personal market observation and general financial knowledge sharing. It does not constitute investment, legal, or tax advice, nor an offer or solicitation to buy or sell any securities or financial products. Investing involves risk, and past performance is not indicative of future results. Please consult an independent professional advisor before making any investment decision.',
+    features: {
+      newsFeed: {
+        badge: 'MARKET NEWS',
+        loading: 'Syncing live global financial headlines...',
+        fallbackItems: [
+          { title: 'Global Rates Watch: Track US 10Y Treasury Yield & 10Y-2Y Yield Spread Shifts', link: 'https://www.cnbc.com/finance/' },
+          { title: 'Cross-Asset Flows: Monitor DXY, USD/CNH & Gold Safe-Haven Momentum', link: 'https://www.cnbc.com/markets/' },
+          { title: 'Buy-Side Risk Note: Review Volatility Buffers & FX Forward Hedging Discipline', link: 'https://www.cnbc.com/economy/' },
+        ],
+      },
+      leadMagnet: {
+        eyebrow: 'Free Educational Guide',
+        title: 'Get the Free Buy-Side Macro Defense & FX Hedging Playbook (PDF)',
+        subtitle:
+          'Distilling 20+ years of real-economy treasury cash flow and buy-side multi-asset defense: 5-pillar risk scoring, FX Forward discipline, and high-rate barbell frameworks (pure education, zero product pitches).',
+        placeholder: 'Enter your email address',
+        buttonText: 'Download Free PDF',
+        privacyNote: 'Educational macro notes only. Zero spam, unsubscribe anytime.',
+        invalidEmail: 'Please enter a valid email address (e.g. name@example.com).',
+        successTitle: 'Your Playbook PDF Is Ready!',
+        successBody: 'Your download should begin automatically. If not, use the direct button below:',
+        manualDownload: 'Download PDF Manually',
+      },
+      comments: {
+        eyebrow: 'Reader Discussion',
+        title: 'Comments & Discussion',
+        subtitle: 'Share your thoughts on macro flows, business cash flow, or risk frameworks (general educational discussion only—no individual stock tips).',
+        setupNote: 'Ready for Giscus (GitHub Discussions). Set PUBLIC_GISCUS_REPO_ID and PUBLIC_GISCUS_CATEGORY_ID in Vercel environment variables to activate live comments.',
+        giscusLang: 'en',
+      },
+    },
     about: {
       pageTitle: 'About JC Invest Talks & Risk Methodology',
       pageDescription:

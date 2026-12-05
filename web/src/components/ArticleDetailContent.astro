@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DisclaimerBox from './DisclaimerBox.astro';
+import LeadMagnetBox from './LeadMagnetBox.astro';
+import CommentSection from './CommentSection.astro';
 import { COPY, localizedPath, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -101,7 +103,9 @@ const gaugeLabel =
 
     <div class="mt-10 pt-6 border-t border-sand-200 space-y-6">
       <DisclaimerBox variant="light" lang={lang} />
-      <div class="flex items-center justify-between text-sm">
+      <LeadMagnetBox lang={lang} />
+      <CommentSection lang={lang} />
+      <div class="flex items-center justify-between text-sm pt-2">
         <a href={articlesHref} class="font-medium text-gold-600 hover:text-espresso-900 transition-colors">
           &larr; {backLabel}
         </a>
