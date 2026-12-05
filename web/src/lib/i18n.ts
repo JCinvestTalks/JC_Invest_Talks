@@ -8,7 +8,7 @@ export const LANG_META: Record<Lang, { label: string; htmlLang: string; ogLocale
   en: { label: 'EN', htmlLang: 'en', ogLocale: 'en_US', prefix: '/en' },
 };
 
-export function localizedPath(lang: Lang, basePath: '/' | '/articles' | '/about'): string {
+export function localizedPath(lang: Lang, basePath: '/' | '/articles' | '/briefs' | '/about'): string {
   const prefix = LANG_META[lang].prefix;
   if (basePath === '/') {
     return prefix ? `${prefix}/` : '/';
@@ -30,9 +30,11 @@ export function getSwitchTargets(currentPath: string): Record<Lang, string> {
   const normalized =
     clean.startsWith('/about')
       ? '/about'
-      : clean.startsWith('/articles')
-        ? '/articles'
-        : '/';
+      : clean.startsWith('/briefs')
+        ? '/briefs'
+        : clean.startsWith('/articles')
+          ? '/articles'
+          : '/';
   return {
     'zh-hk': localizedPath('zh-hk', normalized),
     'zh-cn': localizedPath('zh-cn', normalized),
@@ -47,6 +49,7 @@ export interface SiteCopy {
   nav: {
     home: string;
     riskGauge: string;
+    briefs: string;
     crossAsset: string;
     articles: string;
     about: string;
@@ -72,10 +75,22 @@ export interface SiteCopy {
     pillarNames: Record<string, string>;
   };
   brief: {
+    sectionTitle: string;
+    sectionSubtitle: string;
+    sectionDescription: string;
+    viewAll: string;
+    hkTitle: string;
+    usTitle: string;
     sessionHk: string;
     sessionUs: string;
     riskScorePrefix: string;
     readMore: string;
+    recentArchive: string;
+    emptySession: string;
+    archiveEyebrow: string;
+    archiveTitle: string;
+    archiveDescription: string;
+    countUnit: string;
     originalLangBadge: string;
   };
   crossAsset: {
@@ -148,6 +163,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     nav: {
       home: '首頁',
       riskGauge: '風險溫度計',
+      briefs: '盤前清單',
       crossAsset: '跨資產數據',
       articles: '深度筆記',
       about: '關於我們',
@@ -192,10 +208,22 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
     },
     brief: {
-      sessionHk: '港股盤前速覽 (HKT 08:30)',
-      sessionUs: '美股盤前速覽 (HKT 20:30)',
+      sectionTitle: '盤前必看清單',
+      sectionSubtitle: 'Pre-Market Watchlist',
+      sectionDescription: '每日港股 08:30 及美股 20:30 HKT 盤前速覽與過往紀錄存檔',
+      viewAll: '查看全部歷史清單',
+      hkTitle: '港股盤前必看',
+      usTitle: '美股盤前必看',
+      sessionHk: '港股盤前必看 (HKT 08:30)',
+      sessionUs: '美股盤前必看 (HKT 20:30)',
       riskScorePrefix: '風險溫度計',
       readMore: '閱讀完整盤前清單',
+      recentArchive: '過往紀錄',
+      emptySession: '暫無最新清單，待下一個交易時段自動更新。',
+      archiveEyebrow: 'Pre-Market Watchlist Archive',
+      archiveTitle: '盤前必看清單歷史存檔',
+      archiveDescription: '完整保留歷次港股 (HKT 08:30) 與美股 (HKT 20:30) 盤前速覽及當日風險溫度計讀數。',
+      countUnit: '篇',
       originalLangBadge: '',
     },
     crossAsset: {
@@ -357,6 +385,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     nav: {
       home: '首页',
       riskGauge: '风险温度计',
+      briefs: '盘前清单',
       crossAsset: '跨资产数据',
       articles: '深度笔记',
       about: '关于我们',
@@ -401,10 +430,22 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
     },
     brief: {
-      sessionHk: '港股盘前速览 (HKT 08:30)',
-      sessionUs: '美股盘前速览 (HKT 20:30)',
+      sectionTitle: '盘前必看清单',
+      sectionSubtitle: 'Pre-Market Watchlist',
+      sectionDescription: '每日港股 08:30 及美股 20:30 HKT 盘前速览与过往记录存档',
+      viewAll: '查看全部历史清单',
+      hkTitle: '港股盘前必看',
+      usTitle: '美股盘前必看',
+      sessionHk: '港股盘前必看 (HKT 08:30)',
+      sessionUs: '美股盘前必看 (HKT 20:30)',
       riskScorePrefix: '风险温度计',
       readMore: '阅读完整盘前清单',
+      recentArchive: '过往记录',
+      emptySession: '暂无最新清单，待下一个交易时段自动更新。',
+      archiveEyebrow: 'Pre-Market Watchlist Archive',
+      archiveTitle: '盘前必看清单历史存档',
+      archiveDescription: '完整保留历次港股 (HKT 08:30) 与美股 (HKT 20:30) 盘前速览及当日风险温度计读数。',
+      countUnit: '篇',
       originalLangBadge: '繁体中文原文',
     },
     crossAsset: {
@@ -567,6 +608,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     nav: {
       home: 'Home',
       riskGauge: 'Risk Gauge',
+      briefs: 'Watchlists',
       crossAsset: 'Cross-Asset',
       articles: 'Deep Dives',
       about: 'About',
@@ -611,10 +653,22 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
     },
     brief: {
-      sessionHk: 'HK Pre-Market Brief (HKT 08:30)',
-      sessionUs: 'US Pre-Market Brief (HKT 20:30)',
+      sectionTitle: 'Pre-Market Daily Watchlist',
+      sectionSubtitle: 'HK & US Sessions',
+      sectionDescription: 'Daily HK (08:30 HKT) & US (20:30 HKT) briefings with historical archive',
+      viewAll: 'View All Watchlists',
+      hkTitle: 'HK Pre-Market Watchlist',
+      usTitle: 'US Pre-Market Watchlist',
+      sessionHk: 'HK Pre-Market Watchlist (HKT 08:30)',
+      sessionUs: 'US Pre-Market Watchlist (HKT 20:30)',
       riskScorePrefix: 'Risk Indicator',
       readMore: 'Read Full Watchlist',
+      recentArchive: 'Recent Archive',
+      emptySession: 'No briefing yet—auto-updates at the next session.',
+      archiveEyebrow: 'Pre-Market Watchlist Archive',
+      archiveTitle: 'Pre-Market Watchlist Archive',
+      archiveDescription: 'Complete historical record of HK (08:30 HKT) and US (20:30 HKT) pre-market watchlists with daily Risk Indicator readings.',
+      countUnit: 'briefs',
       originalLangBadge: 'Published in Traditional Chinese',
     },
     crossAsset: {

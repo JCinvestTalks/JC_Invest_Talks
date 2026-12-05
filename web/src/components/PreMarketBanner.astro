@@ -1,79 +1,128 @@
 ---
 import { COPY, type Lang } from '../lib/i18n';
 
-interface Props {
-  slug: string;
+export interface BriefSummaryItem {
+  id: string;
   title: string;
+  date: string;
   session: 'pre_hk' | 'pre_us';
   publishedAtHkt: string;
   riskScore: number;
   riskZone: 'GREEN' | 'YELLOW' | 'RED';
   riskZoneLabelZh: string;
   summary: string;
+}
+
+interface Props {
+  session: 'pre_hk' | 'pre_us';
+  briefs: BriefSummaryItem[];
   lang?: Lang;
 }
 
-const {
-  slug,
-  title,
-  session,
-  publishedAtHkt,
-  riskScore,
-  riskZone,
-  riskZoneLabelZh,
-  summary,
-  lang = 'zh-hk',
-} = Astro.props;
-
+const { session, briefs, lang = 'zh-hk' } = Astro.props;
 const t = COPY[lang].brief;
-const zoneLabel = lang === 'zh-hk' ? riskZoneLabelZh : COPY[lang].risk.zones[riskZone];
+const zones = COPY[lang].risk.zones;
+
 const sessionLabel = session === 'pre_hk' ? t.sessionHk : t.sessionUs;
 const showOriginalBadge = Boolean(t.originalLangBadge);
 
-const zoneBadgeClass = {
+const zoneBadgeMap: Record<'GREEN' | 'YELLOW' | 'RED', string> = {
   GREEN: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   YELLOW: 'bg-amber-50 text-amber-800 border-amber-200',
   RED: 'bg-rose-50 text-rose-800 border-rose-200',
-}[riskZone];
+};
+
+const latestRaw = briefs[0] || null;
+const latest = latestRaw
+  ? {
+      ...latestRaw,
+      zoneLabel: lang === 'zh-hk' ? latestRaw.riskZoneLabelZh : zones[latestRaw.riskZone],
+      badgeClass: zoneBadgeMap[latestRaw.riskZone],
+    }
+  : null;
+
+const olderItems = briefs.slice(1, 6).map((b) => ({
+  ...b,
+  badgeClass: zoneBadgeMap[b.riskZone],
+}));
+const hasOlder = olderItems.length > 0;
 ---
 
-<section class="bg-surface border border-sand-200 border-l-4 border-l-gold-500 rounded-lg shadow-sm p-5 sm:p-6">
-  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-    <div class="flex flex-wrap items-center gap-2">
-      <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-espresso-900 text-gold-300 text-xs font-semibold tracking-wide">
-        {sessionLabel}
+<div class="bg-surface border border-sand-200 border-t-4 border-t-gold-500 rounded-lg shadow-sm flex flex-col justify-between overflow-hidden">
+  <!-- Session Top Header -->
+  <div class="px-5 py-3.5 bg-sand-50/90 border-b border-sand-200 flex flex-wrap items-center justify-between gap-2">
+    <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-espresso-900 text-gold-300 text-xs font-semibold tracking-wide">
+      {sessionLabel}
+    </span>
+    {showOriginalBadge && (
+      <span class="inline-flex items-center px-2 py-0.5 rounded bg-sand-100 text-sand-700 text-[11px]">
+        {t.originalLangBadge}
       </span>
-      <span class:list={['inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded border text-xs font-semibold font-mono tabular-nums', zoneBadgeClass]}>
-        {t.riskScorePrefix}：{riskScore}/100（{zoneLabel}）
-      </span>
-      {showOriginalBadge && (
-        <span class="inline-flex items-center px-2 py-0.5 rounded bg-sand-100 text-sand-700 text-[11px]">
-          {t.originalLangBadge}
-        </span>
-      )}
-    </div>
-    <span class="text-xs text-sand-600 font-mono tabular-nums">{publishedAtHkt} HKT</span>
+    )}
   </div>
 
-  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-    <div class="space-y-1.5 max-w-3xl">
-      <h2 class="font-serif font-bold text-lg sm:text-xl text-ink leading-snug">
-        <a href={`/briefs/${slug}`} class="hover:text-gold-600 transition-colors">
-          {title}
-        </a>
-      </h2>
-      <p class="text-sm text-sand-700 leading-relaxed">
-        {summary}
-      </p>
-    </div>
+  <!-- Latest Brief Card -->
+  <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+    {latest ? (
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class:list={['inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded border text-xs font-semibold font-mono tabular-nums', latest.badgeClass]}>
+            {t.riskScorePrefix}：{latest.riskScore}/100（{latest.zoneLabel}）
+          </span>
+          <span class="text-xs text-sand-600 font-mono tabular-nums">{latest.publishedAtHkt} HKT</span>
+        </div>
 
-    <div class="shrink-0">
-      <a
-        href={`/briefs/${slug}`}
-        class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-espresso-900 hover:bg-espresso-800 text-gold-300 border border-gold-500/40 text-xs sm:text-sm font-medium transition-colors"
-      >
-        {t.readMore} &rarr;
-      </a>
-    </div>
+        <h3 class="font-serif font-bold text-base sm:text-lg text-ink leading-snug">
+          <a href={`/briefs/${latest.id}`} class="hover:text-gold-600 transition-colors">
+            {latest.title}
+          </a>
+        </h3>
+
+        <p class="text-sm text-sand-700 leading-relaxed">
+          {latest.summary}
+        </p>
+
+        <div class="pt-1">
+          <a
+            href={`/briefs/${latest.id}`}
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-espresso-900 hover:bg-espresso-800 text-gold-300 border border-gold-500/40 text-xs font-medium transition-colors"
+          >
+            {t.readMore} &rarr;
+          </a>
+        </div>
+      </div>
+    ) : (
+      <div class="py-6 text-center text-sm text-sand-600 bg-sand-50/60 rounded border border-dashed border-sand-200">
+        {t.emptySession}
+      </div>
+    )}
+
+    <!-- Compact Recent Archive (up to 5 older briefs) -->
+    {hasOlder && (
+      <div class="pt-4 border-t border-sand-200 space-y-2">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-sand-600">
+          {t.recentArchive}
+        </div>
+        <ul class="divide-y divide-sand-100">
+          {olderItems.map((item) => (
+            <li class="py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+              <div class="min-w-0 flex items-center gap-2">
+                <span class="text-xs font-mono tabular-nums text-sand-600 shrink-0">{item.date}</span>
+                <a
+                  href={`/briefs/${item.id}`}
+                  class="text-xs sm:text-sm text-espresso-800 hover:text-gold-600 truncate transition-colors"
+                  title={item.title}
+                >
+                  {item.title}
+                </a>
+              </div>
+              <span class:list={['shrink-0 px-1.5 py-0.5 rounded border text-[11px] font-mono tabular-nums font-semibold', item.badgeClass]}>
+                {item.riskScore}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
   </div>
-</section>
+</div>

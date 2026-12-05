@@ -29,13 +29,14 @@ const fullTitle = isHomeTitle ? `${siteName}｜${t.brandTagline}` : `${title}｜
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://jc-invest-talks.vercel.app').toString();
 
 const homeHref = localizedPath(lang, '/');
+const briefsHref = localizedPath(lang, '/briefs');
 const articlesHref = localizedPath(lang, '/articles');
 const aboutHref = localizedPath(lang, '/about');
 
 const navItems = [
   { href: homeHref, label: t.nav.home, isActive: currentPath === homeHref },
   { href: `${homeHref}#risk-gauge`, label: t.nav.riskGauge, isActive: false },
-  { href: `${homeHref}#cross-asset`, label: t.nav.crossAsset, isActive: false },
+  { href: briefsHref, label: t.nav.briefs, isActive: currentPath.startsWith(briefsHref) },
   { href: articlesHref, label: t.nav.articles, isActive: currentPath.startsWith(articlesHref) },
   { href: aboutHref, label: t.nav.about, isActive: currentPath === aboutHref },
 ];

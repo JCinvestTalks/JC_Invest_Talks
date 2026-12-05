@@ -1,0 +1,149 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COPY, localizedPath, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh-hk' } = Astro.props;
+const t = COPY[lang].brief;
+const zones = COPY[lang].risk.zones;
+const currentPath = localizedPath(lang, '/briefs');
+const showOriginalBadge = Boolean(t.originalLangBadge);
+
+const zoneBadgeMap: Record<'GREEN' | 'YELLOW' | 'RED', string> = {
+  GREEN: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  YELLOW: 'bg-amber-50 text-amber-800 border-amber-200',
+  RED: 'bg-rose-50 text-rose-800 border-rose-200',
+};
+
+const allBriefs = (await getCollection('briefs'))
+  .sort((a, b) => b.data.publishedAtHkt.localeCompare(a.data.publishedAtHkt))
+  .map((entry) => ({
+    id: entry.id,
+    title: entry.data.title,
+    date: entry.data.date,
+    session: entry.data.session,
+    publishedAtHkt: entry.data.publishedAtHkt,
+    riskScore: entry.data.riskScore,
+    riskZone: entry.data.riskZone,
+    zoneLabel: lang === 'zh-hk' ? entry.data.riskZoneLabelZh : zones[entry.data.riskZone],
+    badgeClass: zoneBadgeMap[entry.data.riskZone],
+    summary: entry.data.summary,
+  }));
+
+const hkBriefs = allBriefs.filter((b) => b.session === 'pre_hk');
+const usBriefs = allBriefs.filter((b) => b.session === 'pre_us');
+const hasHk = hkBriefs.length > 0;
+const hasUs = usBriefs.length > 0;
+---
+
+<BaseLayout
+  title={t.archiveTitle}
+  description={t.archiveDescription}
+  currentPath={currentPath}
+  lang={lang}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <header class="border-b border-sand-200 pb-6">
+      <div class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-2">
+        {t.archiveEyebrow}
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="font-serif font-bold text-2xl sm:text-3xl text-ink">{t.archiveTitle}</h1>
+        {showOriginalBadge && (
+          <span class="px-2.5 py-0.5 rounded bg-sand-100 text-sand-700 text-xs">
+            {t.originalLangBadge}
+          </span>
+        )}
+      </div>
+      <p class="text-sm text-sand-700 mt-2 max-w-2xl leading-relaxed">
+        {t.archiveDescription}
+      </p>
+    </header>
+
+    <!-- Section 1: HK Pre-Market Watchlists -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between border-b border-sand-200 pb-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-0.5 rounded bg-espresso-900 text-gold-300 text-xs font-semibold">HKT 08:30</span>
+          <h2 class="font-serif font-bold text-xl text-ink">{t.hkTitle}</h2>
+        </div>
+        <span class="text-xs font-mono tabular-nums text-sand-600">
+          {hkBriefs.length} {t.countUnit}
+        </span>
+      </div>
+
+      {hasHk ? (
+        <div class="space-y-4">
+          {hkBriefs.map((item) => (
+            <article class="bg-surface border border-sand-200 border-l-4 border-l-gold-500 rounded-lg p-5 hover:border-gold-500 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class:list={['inline-flex items-center px-2.5 py-0.5 rounded border text-xs font-semibold font-mono tabular-nums', item.badgeClass]}>
+                  {t.riskScorePrefix}：{item.riskScore}/100（{item.zoneLabel}）
+                </span>
+                <span class="text-xs text-sand-600 font-mono tabular-nums">{item.publishedAtHkt} HKT</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-ink leading-snug mb-1.5">
+                <a href={`/briefs/${item.id}`} class="hover:text-gold-600 transition-colors">
+                  {item.title}
+                </a>
+              </h3>
+              <p class="text-sm text-sand-700 leading-relaxed mb-3">{item.summary}</p>
+              <a href={`/briefs/${item.id}`} class="text-xs font-semibold text-gold-600 hover:text-espresso-900 transition-colors">
+                {t.readMore} &rarr;
+              </a>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="py-8 text-center text-sm text-sand-600 bg-surface rounded-lg border border-dashed border-sand-200">
+          {t.emptySession}
+        </div>
+      )}
+    </section>
+
+    <!-- Section 2: US Pre-Market Watchlists -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between border-b border-sand-200 pb-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-0.5 rounded bg-espresso-900 text-gold-300 text-xs font-semibold">HKT 20:30</span>
+          <h2 class="font-serif font-bold text-xl text-ink">{t.usTitle}</h2>
+        </div>
+        <span class="text-xs font-mono tabular-nums text-sand-600">
+          {usBriefs.length} {t.countUnit}
+        </span>
+      </div>
+
+      {hasUs ? (
+        <div class="space-y-4">
+          {usBriefs.map((item) => (
+            <article class="bg-surface border border-sand-200 border-l-4 border-l-gold-500 rounded-lg p-5 hover:border-gold-500 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class:list={['inline-flex items-center px-2.5 py-0.5 rounded border text-xs font-semibold font-mono tabular-nums', item.badgeClass]}>
+                  {t.riskScorePrefix}：{item.riskScore}/100（{item.zoneLabel}）
+                </span>
+                <span class="text-xs text-sand-600 font-mono tabular-nums">{item.publishedAtHkt} HKT</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-ink leading-snug mb-1.5">
+                <a href={`/briefs/${item.id}`} class="hover:text-gold-600 transition-colors">
+                  {item.title}
+                </a>
+              </h3>
+              <p class="text-sm text-sand-700 leading-relaxed mb-3">{item.summary}</p>
+              <a href={`/briefs/${item.id}`} class="text-xs font-semibold text-gold-600 hover:text-espresso-900 transition-colors">
+                {t.readMore} &rarr;
+              </a>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="py-8 text-center text-sm text-sand-600 bg-surface rounded-lg border border-dashed border-sand-200">
+          {t.emptySession}
+        </div>
+      )}
+    </section>
+  </div>
+</BaseLayout>

@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RiskGauge from './RiskGauge.astro';
-import PreMarketBanner from './PreMarketBanner.astro';
+import PreMarketBanner, { type BriefSummaryItem } from './PreMarketBanner.astro';
 import CrossAssetTable from './CrossAssetTable.astro';
 import ArticleCard from './ArticleCard.astro';
 import { loadMarketSnapshot, loadRiskIndicator } from '../lib/marketData';
@@ -15,15 +15,28 @@ interface Props {
 const { lang = 'zh-hk' } = Astro.props;
 const t = COPY[lang];
 const currentPath = localizedPath(lang, '/');
+const briefsHref = localizedPath(lang, '/briefs');
 const articlesHref = localizedPath(lang, '/articles');
 
 const snapshot = loadMarketSnapshot();
 const risk = loadRiskIndicator();
 
-const briefs = (await getCollection('briefs')).sort((a, b) =>
-  b.data.publishedAtHkt.localeCompare(a.data.publishedAtHkt)
-);
-const latestBrief = briefs[0];
+const allBriefs: BriefSummaryItem[] = (await getCollection('briefs'))
+  .sort((a, b) => b.data.publishedAtHkt.localeCompare(a.data.publishedAtHkt))
+  .map((entry) => ({
+    id: entry.id,
+    title: entry.data.title,
+    date: entry.data.date,
+    session: entry.data.session,
+    publishedAtHkt: entry.data.publishedAtHkt,
+    riskScore: entry.data.riskScore,
+    riskZone: entry.data.riskZone,
+    riskZoneLabelZh: entry.data.riskZoneLabelZh,
+    summary: entry.data.summary,
+  }));
+
+const hkBriefs = allBriefs.filter((b) => b.session === 'pre_hk');
+const usBriefs = allBriefs.filter((b) => b.session === 'pre_us');
 
 const articleCollection =
   lang === 'zh-cn' ? 'articlesZhCn' : lang === 'en' ? 'articlesEn' : 'articles';
@@ -59,20 +72,27 @@ const articles = (await getCollection(articleCollection))
     <!-- Module 1: Daily Market Risk Indicator -->
     <RiskGauge risk={risk} lang={lang} />
 
-    <!-- Module 2: Pre-Market Daily Watchlist Banner -->
-    {latestBrief && (
-      <PreMarketBanner
-        slug={latestBrief.id}
-        title={latestBrief.data.title}
-        session={latestBrief.data.session}
-        publishedAtHkt={latestBrief.data.publishedAtHkt}
-        riskScore={latestBrief.data.riskScore}
-        riskZone={latestBrief.data.riskZone}
-        riskZoneLabelZh={latestBrief.data.riskZoneLabelZh}
-        summary={latestBrief.data.summary}
-        lang={lang}
-      />
-    )}
+    <!-- Module 2: Pre-Market Daily Watchlist (HK & US Split + Recent Archive) -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-sand-200 pb-3">
+        <div>
+          <h2 class="font-serif font-bold text-xl text-ink">
+            {t.brief.sectionTitle} <span class="text-gold-600 font-sans font-normal text-xs ml-1.5">{t.brief.sectionSubtitle}</span>
+          </h2>
+          <p class="text-xs text-sand-600 mt-0.5">
+            {t.brief.sectionDescription}
+          </p>
+        </div>
+        <a href={briefsHref} class="text-xs sm:text-sm font-semibold text-gold-600 hover:text-espresso-900 transition-colors">
+          {t.brief.viewAll} &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <PreMarketBanner session="pre_hk" briefs={hkBriefs} lang={lang} />
+        <PreMarketBanner session="pre_us" briefs={usBriefs} lang={lang} />
+      </div>
+    </section>
 
     <!-- Module 3: Cross-Asset Market Data Summary Table -->
     <CrossAssetTable snapshot={snapshot} lang={lang} />
