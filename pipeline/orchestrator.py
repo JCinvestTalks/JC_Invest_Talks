@@ -135,6 +135,16 @@ class PipelineOrchestrator:
             gate3 = self.style_checker.check(draft_text, content_type=content_type)
             last_results = [gate1, gate2, gate3]
 
+            gate_summary = ", ".join(f"{r.checker_name}={r.status}" for r in last_results)
+            print(
+                f"[ATTEMPT {attempt}/{self.max_retries}] {content_type} (zh-hk): {gate_summary}",
+                flush=True,
+            )
+            for r in last_results:
+                if not r.passed:
+                    for err in r.errors:
+                        print(f"  - [{r.checker_name}] {err}", flush=True)
+
             if all(r.passed for r in last_results):
                 out_path = _pending_subdir(content_type) / _build_filename(content_type, today_hkt, session)
                 out_path.write_text(draft_text + "\n", encoding="utf-8")
@@ -216,6 +226,16 @@ class PipelineOrchestrator:
                 gate1 = self.data_stage_b_fn(translated_text)
                 gate2 = self.compliance_checker.check(translated_text, lang=lang, run_llm=False)
                 last_results = [gate1, gate2]
+
+                gate_summary = ", ".join(f"{r.checker_name}={r.status}" for r in last_results)
+                print(
+                    f"[ATTEMPT {attempt}/{self.max_retries}] article ({lang}): {gate_summary}",
+                    flush=True,
+                )
+                for r in last_results:
+                    if not r.passed:
+                        for err in r.errors:
+                            print(f"  - [{r.checker_name}] {err}", flush=True)
 
                 if all(r.passed for r in last_results):
                     out_dir = settings.DRAFTS_PENDING_DIR / "articles" / lang
