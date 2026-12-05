@@ -248,3 +248,27 @@ def test_stage_b_allows_risk_history_pillar_scores_and_rejects_invented() -> Non
     res_fail = validate_stage_b(invented_draft, snap, risk)
     assert not res_fail.passed
     assert any("73.99" in e for e in res_fail.errors)
+
+
+def test_stage_b_negative_cues_chinese_and_english_and_sign_enforcement() -> None:
+    snap, risk = _load_seeds()
+    custom_snap = copy.deepcopy(snap)
+    for item in custom_snap.cross_asset:
+        if item.id == "btc":
+            item.weekly_chg_pct = -3.49
+
+    # Natural Chinese & English negative phrasing without explicit '-' should PASS
+    good_zh = "比特幣過去5日跌幅達 3.49%，市場風險溫度計報 49分。"
+    good_en = "Bitcoin fell by 3.49% over the week, while risk stands at 49/100."
+    assert validate_stage_b(good_zh, custom_snap, risk).passed
+    assert validate_stage_b(good_en, custom_snap, risk).passed
+
+    # Explicit opposite sign, positive cue on negative metric, or invented percentage must still FAIL
+    bad_plus = "比特幣週變動為 +3.49%。"
+    bad_pos_cue = "比特幣本週升 3.49%。"
+    bad_invented = "比特幣5日跌幅達 8.88%。"
+    assert not validate_stage_b(bad_plus, custom_snap, risk).passed
+    assert not validate_stage_b(bad_pos_cue, custom_snap, risk).passed
+    res_inv = validate_stage_b(bad_invented, custom_snap, risk)
+    assert not res_inv.passed
+    assert any("8.88%" in e and "excerpt:" in e for e in res_inv.errors)

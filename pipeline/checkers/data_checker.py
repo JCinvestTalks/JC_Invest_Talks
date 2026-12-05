@@ -197,9 +197,47 @@ _PRICE_OR_DECIMAL_RE = re.compile(
     r"(?<![A-Za-z0-9_./+-])(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+)(?![%A-Za-z0-9_])"
 )
 
-_NEG_CUES = ("跌", "下跌", "回落", "挫", "下滑", "收窄", "低於", "偏弱", "走低", "倒掛")
-_POS_CUES = ("升", "上升", "漲", "上漲", "反彈", "走高", "高於", "擴闊", "走強")
+_NEG_CUES_CJK = (
+    "跌", "下跌", "跌幅", "累跌", "收跌", "回落", "挫", "下挫", "下滑",
+    "收窄", "低於", "偏弱", "走低", "倒掛", "降", "貶", "負", "減", "調整",
+)
+_NEG_CUES_EN = (
+    "down", "fell", "drop", "dropped", "decline", "declined",
+    "slip", "slipped", "lower", "below", "negative", "loss", "lost",
+)
+_POS_CUES_CJK = ("升", "上升", "漲", "上漲", "反彈", "走高", "高於", "擴闊", "走強")
+_POS_CUES_EN = ("up", "rose", "gain", "gained", "rally", "higher", "above", "positive")
 _PREV_CUES = ("昨日", "前值", "上日", "前一日", "較前", "過去", "早前", "週初", "上週", "從", "自", "由", "曾")
+
+
+def _infer_directional_sign(near_text: str) -> Optional[int]:
+    """Return -1 or +1 based on the closest CJK/English directional cue in the same clause."""
+    clause = re.split(r"[，,。；;！!？?\n|]", near_text)[-1]
+    clause_lower = clause.lower()
+    best_neg = -1
+    best_pos = -1
+
+    for cue in _NEG_CUES_CJK:
+        idx = clause.rfind(cue)
+        if idx > best_neg:
+            best_neg = idx
+    for cue in _NEG_CUES_EN:
+        for m in re.finditer(rf"\b{re.escape(cue)}\b", clause_lower):
+            if m.start() > best_neg:
+                best_neg = m.start()
+
+    for cue in _POS_CUES_CJK:
+        idx = clause.rfind(cue)
+        if idx > best_pos:
+            best_pos = idx
+    for cue in _POS_CUES_EN:
+        for m in re.finditer(rf"\b{re.escape(cue)}\b", clause_lower):
+            if m.start() > best_pos:
+                best_pos = m.start()
+
+    if best_neg == -1 and best_pos == -1:
+        return None
+    return -1 if best_neg >= best_pos else 1
 
 _PILLAR_ASSET_BINDINGS: Dict[str, Tuple[str, ...]] = {
     "volatility": ("vix",),
@@ -453,6 +491,7 @@ def validate_stage_b(
     checked_tokens = 0
 
     for line_no, raw_line in enumerate(lines, start=1):
+        excerpt = raw_line.strip()[:80]
         line = _URL_RE.sub(" ", raw_line)
         line = _MD_LINK_TARGET_RE.sub("]()", line)
         line = _DATE_OR_TIME_RE.sub(" ", line)
@@ -471,7 +510,8 @@ def validate_stage_b(
                 allowed_scores.update(gt.get("history_scores", set()))
             if score_val not in allowed_scores:
                 errors.append(
-                    f"Line {line_no}: Risk score '{m.group(0)}' does not match JSON composite_score={risk.composite_score}"
+                    f"Line {line_no}: Risk score '{m.group(0)}' does not match JSON "
+                    f"composite_score={risk.composite_score} | excerpt: '{excerpt}'"
                 )
 
         # 2. Percentages check (sign-aware + entity-bound)
@@ -480,7 +520,7 @@ def validate_stage_b(
             sign = m.group("sign")
             mag = _norm_num(float(m.group("num")))
             prefix = line[max(0, m.start() - 30):m.start()]
-            near = line[max(0, m.start() - 6):m.start()]
+            near = line[max(0, m.start() - 18):m.start()]
 
             if sign == "+":
                 val = mag
@@ -489,20 +529,28 @@ def validate_stage_b(
                 val = -mag
                 valid = val in gt["pct_signed"]
             else:
-                # Infer sign from Chinese directional cue if present
-                if any(cue in near for cue in _NEG_CUES):
+                # Infer sign from CJK/English directional cue within 18 chars in the same clause
+                dir_sign = _infer_directional_sign(near)
+                if dir_sign == -1:
                     val = -mag
                     valid = val in gt["pct_signed"]
-                elif any(cue in near for cue in _POS_CUES):
+                elif dir_sign == 1:
                     val = mag
                     valid = val in gt["pct_signed"]
                 else:
-                    val = mag
-                    valid = (mag in gt["pct_unsigned"]) or (mag in gt["pct_signed"])
+                    if (mag in gt["pct_unsigned"]) or (mag in gt["pct_signed"]):
+                        val = mag
+                        valid = True
+                    elif -mag in gt["pct_signed"]:
+                        val = -mag
+                        valid = True
+                    else:
+                        val = mag
+                        valid = False
 
             if not valid:
                 errors.append(
-                    f"Line {line_no}: Percentage '{m.group(0)}' not found in JSON ground truth"
+                    f"Line {line_no}: Percentage '{m.group(0)}' not found in JSON ground truth | excerpt: '{excerpt}'"
                 )
                 continue
 
@@ -511,10 +559,9 @@ def validate_stage_b(
             if entity and entity in gt["asset_pools"]:
                 pool_pct = gt["asset_pools"][entity]["pct"]
                 if pool_pct and (val not in pool_pct) and (sign != "" or mag not in pool_pct):
-                    # Allow pillar metrics or calendar figures only if global match wasn't entity-specific
                     errors.append(
                         f"Line {line_no}: Percentage '{m.group(0)}' does not match asset '{entity}' "
-                        f"expected values {sorted(pool_pct)}"
+                        f"expected values {sorted(pool_pct)} | excerpt: '{excerpt}'"
                     )
 
         # 3. Basis points check
@@ -522,19 +569,19 @@ def validate_stage_b(
             checked_tokens += 1
             sign = m.group("sign")
             mag = _norm_num(float(m.group("num")))
-            near = line[max(0, m.start() - 6):m.start()]
+            near = line[max(0, m.start() - 18):m.start()]
             if sign == "-":
                 val = -mag
             elif sign == "+":
                 val = mag
-            elif any(cue in near for cue in _NEG_CUES):
+            elif _infer_directional_sign(near) == -1:
                 val = -mag
             else:
                 val = mag
             if val not in gt["bps_signed"] and mag not in {abs(x) for x in gt["bps_signed"]}:
                 errors.append(
                     f"Line {line_no}: Basis points '{m.group(0)}' not found in JSON ground truth "
-                    f"(expected {sorted(gt['bps_signed'])})"
+                    f"(expected {sorted(gt['bps_signed'])}) | excerpt: '{excerpt}'"
                 )
 
         # 4. Prices / Indices / Decimal Levels (mask out already-checked % and bps spans)
@@ -546,7 +593,7 @@ def validate_stage_b(
             val = _norm_num(float(raw_num.replace(",", "")))
             if val not in gt["prices"]:
                 errors.append(
-                    f"Line {line_no}: Numeric value '{raw_num}' not found in JSON ground truth"
+                    f"Line {line_no}: Numeric value '{raw_num}' not found in JSON ground truth | excerpt: '{excerpt}'"
                 )
                 continue
             prefix = masked_line[max(0, m.start() - 30):m.start()]
@@ -556,7 +603,7 @@ def validate_stage_b(
                 if pool_prices and val not in pool_prices:
                     errors.append(
                         f"Line {line_no}: Price/level '{raw_num}' does not match asset '{entity}' "
-                        f"expected values {sorted(pool_prices)}"
+                        f"expected values {sorted(pool_prices)} | excerpt: '{excerpt}'"
                     )
 
     status = "PASS" if not errors else "FAIL"
