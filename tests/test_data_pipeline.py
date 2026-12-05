@@ -230,3 +230,21 @@ riskZoneAtPublish: "RED"
     assert not res.passed
     assert any("riskScoreAtPublish=60" in e for e in res.errors)
     assert any("riskZoneAtPublish=RED" in e for e in res.errors)
+
+
+def test_stage_b_allows_risk_history_pillar_scores_and_rejects_invented() -> None:
+    snap, risk = _load_seeds()
+    # Cites real historical pillar_scores from data/history/risk_indicator_history.json (2026-11-30 / 2026-12-02)
+    history_draft = (
+        "過去一週市場風險溫度計由 45分 升至 49分，"
+        "其中債市壓力由 58.4 升至 62.5 再上行至 64.68，避險資金流由 50.5 升至 60.55，"
+        "信用風險為 57.5，股市趨勢分項報 29.28。"
+    )
+    res_pass = validate_stage_b(history_draft, snap, risk)
+    assert res_pass.passed, res_pass.errors
+
+    # Invented pillar score not present in risk_indicator.json or risk_indicator_history.json must still FAIL
+    invented_draft = "其中債市壓力由 58.4 升至 73.99，市場風險溫度計報 49分。"
+    res_fail = validate_stage_b(invented_draft, snap, risk)
+    assert not res_fail.passed
+    assert any("73.99" in e for e in res_fail.errors)

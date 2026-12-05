@@ -199,7 +199,32 @@ _PRICE_OR_DECIMAL_RE = re.compile(
 
 _NEG_CUES = ("跌", "下跌", "回落", "挫", "下滑", "收窄", "低於", "偏弱", "走低", "倒掛")
 _POS_CUES = ("升", "上升", "漲", "上漲", "反彈", "走高", "高於", "擴闊", "走強")
-_PREV_CUES = ("昨日", "前值", "上日", "前一日", "較前")
+_PREV_CUES = ("昨日", "前值", "上日", "前一日", "較前", "過去", "早前", "週初", "上週", "從", "自", "由", "曾")
+
+_PILLAR_ASSET_BINDINGS: Dict[str, Tuple[str, ...]] = {
+    "volatility": ("vix",),
+    "bond_stress": ("us10y",),
+    "safe_haven": ("dxy", "gold"),
+    "equity_trend": ("sp500",),
+}
+
+
+def _load_risk_history(
+    history_path: Optional[Path] = None,
+    max_entries: int = 14,
+) -> List[Dict[str, Any]]:
+    """Load the latest N entries from data/history/risk_indicator_history.json if present."""
+    if history_path is None:
+        history_path = Path(__file__).resolve().parents[2] / "data" / "history" / "risk_indicator_history.json"
+    if not history_path.exists():
+        return []
+    try:
+        raw = json.loads(history_path.read_text(encoding="utf-8"))
+        if isinstance(raw, list):
+            return [entry for entry in raw[-max_entries:] if isinstance(entry, dict)]
+    except Exception:
+        return []
+    return []
 
 # Non-market numbers allowed in narrative text (e.g. "20年", "50天線", "200天線", "S&P 500")
 _ALLOWLIST_CONTEXT_RE = re.compile(
@@ -223,12 +248,15 @@ def _build_ground_truth(
     snapshot: MarketSnapshot,
     risk: RiskIndicator,
     config_path: Optional[Path] = None,
+    risk_history: Optional[List[Dict[str, Any]]] = None,
+    history_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Build exact-match numeric pools and alias-to-asset bindings from JSON ground truth."""
     allowed_pcts_signed: Set[float] = set()
-    allowed_pcts_unsigned: Set[float] = set()  # For yields/rates like 4.38% or calendar %
+    allowed_pcts_unsigned: Set[float] = set()  # For yields/rates like 5.09% or calendar %
     allowed_bps_signed: Set[float] = set()
     allowed_prices: Set[float] = set()
+    allowed_history_scores: Set[int] = set()
     asset_pools: Dict[str, Dict[str, Set[float]]] = {}
 
     guardrails = _load_ticker_guardrails(config_path)
@@ -295,6 +323,9 @@ def _build_ground_truth(
         allowed_prices.add(_norm_num(p.sub_score))
         allowed_prices.add(_norm_num(p.weighted_contribution))
         allowed_pcts_unsigned.add(_norm_num(p.weight * 100.0))
+        for bound_asset in _PILLAR_ASSET_BINDINGS.get(p.id, ()):
+            _add_asset_val(bound_asset, "price", p.sub_score)
+            _add_asset_val(bound_asset, "price", p.weighted_contribution)
         for k, v in p.metrics.items():
             if not isinstance(v, (int, float)):
                 continue
@@ -321,6 +352,24 @@ def _build_ground_truth(
             elif "gold" in k:
                 _add_asset_val("gold", "pct", fv)
 
+    # Risk indicator rolling history (last 14 entries from data/history/risk_indicator_history.json)
+    history_entries = _load_risk_history(history_path=history_path, max_entries=14) if risk_history is None else risk_history[-14:]
+    for entry in history_entries:
+        if not isinstance(entry, dict):
+            continue
+        comp = entry.get("composite_score")
+        if isinstance(comp, (int, float)):
+            allowed_prices.add(_norm_num(float(comp)))
+            allowed_history_scores.add(int(round(float(comp))))
+        pillar_scores = entry.get("pillar_scores")
+        if isinstance(pillar_scores, dict):
+            for pid, pval in pillar_scores.items():
+                if isinstance(pval, (int, float)):
+                    fv = _norm_num(float(pval))
+                    allowed_prices.add(fv)
+                    for bound_asset in _PILLAR_ASSET_BINDINGS.get(str(pid), ()):
+                        _add_asset_val(bound_asset, "price", fv)
+
     # Sort aliases longest-first for reliable matching
     alias_to_asset.sort(key=lambda pair: len(pair[0]), reverse=True)
 
@@ -329,6 +378,7 @@ def _build_ground_truth(
         "pct_unsigned": allowed_pcts_unsigned,
         "bps_signed": allowed_bps_signed,
         "prices": allowed_prices,
+        "history_scores": allowed_history_scores,
         "asset_pools": asset_pools,
         "aliases": alias_to_asset,
     }
@@ -354,11 +404,19 @@ def validate_stage_b(
     risk: RiskIndicator,
     *,
     config_path: Optional[Path] = None,
+    risk_history: Optional[List[Dict[str, Any]]] = None,
+    history_path: Optional[Path] = None,
 ) -> CheckerResult:
     """Regex-verify every market number, %, bps, and Risk Indicator score/zone in draft_text."""
     errors: List[str] = []
     warnings: List[str] = []
-    gt = _build_ground_truth(snapshot, risk, config_path=config_path)
+    gt = _build_ground_truth(
+        snapshot,
+        risk,
+        config_path=config_path,
+        risk_history=risk_history,
+        history_path=history_path,
+    )
 
     body = draft_text
     fm_match = _FRONTMATTER_RE.match(draft_text)
@@ -405,10 +463,12 @@ def validate_stage_b(
         for m in _RISK_SCORE_RE.finditer(line):
             checked_tokens += 1
             score_val = int(m.group("score"))
-            ctx_before = line[max(0, m.start() - 12):m.start()]
+            ctx_before = line[max(0, m.start() - 12):m.start("score")]
             allowed_scores = {risk.composite_score}
-            if risk.prev_score is not None and any(c in ctx_before for c in _PREV_CUES):
-                allowed_scores.add(risk.prev_score)
+            if any(c in ctx_before for c in _PREV_CUES):
+                if risk.prev_score is not None:
+                    allowed_scores.add(risk.prev_score)
+                allowed_scores.update(gt.get("history_scores", set()))
             if score_val not in allowed_scores:
                 errors.append(
                     f"Line {line_no}: Risk score '{m.group(0)}' does not match JSON composite_score={risk.composite_score}"
@@ -531,6 +591,7 @@ def main() -> int:
     parser.add_argument("--draft", type=Path, default=None, help="Path to Markdown/FB draft for Stage B check")
     parser.add_argument("--snapshot", type=Path, default=Path("data/market_snapshot.json"))
     parser.add_argument("--risk", type=Path, default=Path("data/risk_indicator.json"))
+    parser.add_argument("--history", type=Path, default=None, help="Optional path to risk_indicator_history.json")
     parser.add_argument("--out", type=Path, default=None, help="Optional path to write CheckerResult JSON")
     args = parser.parse_args()
 
@@ -544,7 +605,8 @@ def main() -> int:
             print("Error: --draft is required for Stage B check", file=sys.stderr)
             return 2
         draft_text = args.draft.read_text(encoding="utf-8")
-        result = validate_stage_b(draft_text, snapshot, risk)
+        hist_path = args.history or (args.risk.parent / "history" / "risk_indicator_history.json")
+        result = validate_stage_b(draft_text, snapshot, risk, history_path=hist_path)
 
     payload = json.dumps(result.model_dump(), ensure_ascii=False, indent=2)
     if args.out:
