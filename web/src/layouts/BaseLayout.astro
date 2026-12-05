@@ -82,6 +82,32 @@ const currentYear = new Date().getFullYear();
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- First-visit Browser Language Auto-Detection -->
+    <script is:inline>
+      (function autoDetectLanguage() {
+        try {
+          if (localStorage.getItem('jc_lang_pref')) return;
+        } catch (_) {
+          return;
+        }
+        var p = window.location.pathname || '/';
+        var localizable = /^\/(?:about\/?|articles(?:\/[^/]+)?\/?|briefs\/?)?$/.test(p);
+        if (!localizable) return;
+
+        var raw = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+        var target = 'en';
+        if (raw.indexOf('zh-cn') === 0 || raw.indexOf('zh-sg') === 0 || raw.indexOf('hans') !== -1) {
+          target = 'zh-cn';
+        } else if (raw.indexOf('zh') === 0) {
+          target = 'zh-hk';
+        }
+
+        if (target === 'zh-hk') return;
+        var dest = '/' + target + (p === '/' ? '/' : p) + window.location.search + window.location.hash;
+        window.location.replace(dest);
+      })();
+    </script>
   </head>
   <body class="bg-paper text-ink font-sans antialiased min-h-screen flex flex-col selection:bg-espresso-900 selection:text-gold-300">
     <!-- Top Luxury Private-Wealth Header -->
@@ -134,6 +160,7 @@ const currentYear = new Date().getFullYear();
               {langSwitchItems.map((item) => (
                 <a
                   href={item.href}
+                  data-lang-switch={item.code}
                   class:list={[
                     'px-2 py-1 rounded-sm transition-colors',
                     item.active
@@ -183,5 +210,20 @@ const currentYear = new Date().getFullYear();
         </div>
       </div>
     </footer>
+
+    <script is:inline>
+      (function bindLangSwitchPersistence() {
+        var links = document.querySelectorAll('[data-lang-switch]');
+        for (var i = 0; i < links.length; i++) {
+          links[i].addEventListener('click', function () {
+            var code = this.getAttribute('data-lang-switch');
+            if (!code) return;
+            try {
+              localStorage.setItem('jc_lang_pref', code);
+            } catch (_) {}
+          });
+        }
+      })();
+    </script>
   </body>
 </html>

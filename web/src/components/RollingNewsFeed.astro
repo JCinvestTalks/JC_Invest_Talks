@@ -12,40 +12,40 @@ const fallbackItems = t.fallbackItems;
 ---
 
 <div
-  class="bg-espresso-950 border-b border-gold-500/25 text-sand-100 text-xs overflow-hidden"
+  class="bg-espresso-950 border-b border-gold-500/25 text-sand-100 overflow-hidden"
   data-rss-ticker
   data-rss-url={RSS_FEED_URL}
   data-rss2json-endpoint={RSS2JSON_ENDPOINT}
 >
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center gap-3">
-    <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-gold-500 text-espresso-950 font-semibold text-[11px] tracking-wide">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center gap-3.5">
+    <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-gold-500 text-espresso-950 font-semibold text-xs sm:text-sm tracking-wide">
       <span class="w-1.5 h-1.5 rounded-full bg-espresso-950 animate-pulse"></span>
       {t.badge}
     </span>
 
     <div class="jc-marquee-wrap relative flex-1 overflow-hidden">
       <div class="jc-marquee-track flex items-center whitespace-nowrap" data-rss-track>
-        <div class="jc-marquee-segment flex items-center gap-6 pr-6">
+        <div class="jc-marquee-segment flex items-center gap-8 pr-8">
           {fallbackItems.map((item) => (
             <a
               href={item.link}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-sand-200 hover:text-gold-300 transition-colors"
+              class="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-sand-100 hover:text-gold-300 transition-colors"
             >
               <span class="text-gold-400">◆</span>
               <span>{item.title}</span>
             </a>
           ))}
         </div>
-        <div class="jc-marquee-segment flex items-center gap-6 pr-6" aria-hidden="true">
+        <div class="jc-marquee-segment flex items-center gap-8 pr-8" aria-hidden="true">
           {fallbackItems.map((item) => (
             <a
               href={item.link}
               target="_blank"
               rel="noopener noreferrer"
               tabindex="-1"
-              class="inline-flex items-center gap-2 text-sand-200 hover:text-gold-300 transition-colors"
+              class="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-sand-100 hover:text-gold-300 transition-colors"
             >
               <span class="text-gold-400">◆</span>
               <span>{item.title}</span>
@@ -68,7 +68,7 @@ const fallbackItems = t.fallbackItems;
 
     function buildSegment(items: Array<{ title?: string; link?: string }>, hidden: boolean) {
       const seg = document.createElement('div');
-      seg.className = 'jc-marquee-segment flex items-center gap-6 pr-6';
+      seg.className = 'jc-marquee-segment flex items-center gap-8 pr-8';
       if (hidden) seg.setAttribute('aria-hidden', 'true');
 
       for (const item of items) {
@@ -81,7 +81,7 @@ const fallbackItems = t.fallbackItems;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         if (hidden) a.tabIndex = -1;
-        a.className = 'inline-flex items-center gap-2 text-sand-200 hover:text-gold-300 transition-colors';
+        a.className = 'inline-flex items-center gap-2 text-sm sm:text-base font-medium text-sand-100 hover:text-gold-300 transition-colors';
 
         const dot = document.createElement('span');
         dot.className = 'text-gold-400';
