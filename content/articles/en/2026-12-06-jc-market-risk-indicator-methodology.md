@@ -15,7 +15,7 @@ To turn abstract market sentiment into a repeatable, auditable daily discipline,
 
 ## Why Can't Headline Equity Indices Like the HSI or S&P 500 Capture Systemic Risk Alone?
 
-**Key Takeaway**: Equity indices only reflect surface price outcomes and often lag underlying liquidity tightening and credit stress. Credit spreads and volatility frequently flash warning signs while headline indices remain near highs, leaving index-only observers unprepared for systemic drawdowns.
+Equity indices only reflect surface price outcomes and often lag underlying liquidity tightening and credit stress. Credit spreads and volatility frequently flash warning signs while headline indices remain near highs, leaving index-only observers unprepared for systemic drawdowns.
 
 Anyone who has managed cross-border trade or factory operations knows that business health cannot be judged by monthly revenue alone—accounts receivable days and bank credit lines matter far more. Financial markets operate the same way: headline equity indices resemble top-line revenue often supported by mega-cap concentration, while funding costs and credit spreads determine whether systemic stress is building underneath.
 
@@ -23,7 +23,7 @@ From an institutional buy-side lens, three early fissures matter most: marginal 
 
 ## How Does the JC Daily Market Risk Indicator (0–100) Combine Yahoo Finance and FRED Data?
 
-**Key Takeaway**: The JC Daily Market Risk Indicator automatically pulls cross-asset volatility and trend data from Yahoo Finance alongside sovereign yield and curve metrics from the Federal Reserve Bank of St. Louis (FRED), normalizing five weighted pillars into an objective 0–100 stress score.
+The JC Daily Market Risk Indicator automatically pulls cross-asset volatility and trend data from Yahoo Finance alongside sovereign yield and curve metrics from the Federal Reserve Bank of St. Louis (FRED), normalizing five weighted pillars into an objective 0–100 stress score.
 
 Rather than relying on an opaque black-box model, the indicator uses a transparent two-engine buy-side framework:
 
@@ -34,7 +34,7 @@ All five pillars are normalized and weighted into a 0–100 score refreshed auto
 
 ## How Should the 0–100 Score Be Interpreted Across Different Stress Regimes?
 
-**Key Takeaway**: The 0–100 score is not a short-term market-timing forecast—it is a structural stress dashboard for balance sheets and liquidity buffers. Each band highlights the cross-asset conditions that buy-side risk frameworks typically review before sizing leverage or hedges.
+The 0–100 score is not a short-term market-timing forecast—it is a structural stress dashboard for balance sheets and liquidity buffers. Each band highlights the cross-asset conditions that buy-side risk frameworks typically review before sizing leverage or hedges.
 
 | Risk Score Band | Regime Definition | Typical Underlying Signals | Buy-Side Risk Review Focus (Educational Framework) |
 | :--- | :--- | :--- | :--- |
@@ -46,7 +46,7 @@ All five pillars are normalized and weighted into a 0–100 score refreshed auto
 
 ## How Do Business Owners and HNW Principals Integrate This Indicator into Daily Discipline?
 
-**Key Takeaway**: For time-constrained founders and HNW principals, the primary value of a quantitative risk score is reducing emotional noise. Spending three minutes checking the 0–100 reading against personal and corporate liquidity buffers provides objective context without watching screens all day.
+For time-constrained founders and HNW principals, the primary value of a quantitative risk score is reducing emotional noise. Spending three minutes checking the 0–100 reading against personal and corporate liquidity buffers provides objective context without watching screens all day.
 
 In real-world business, the gravest mistake is over-expanding during easy credit and discovering a cash shortfall only when financing tightens. Across more than 20 years of buy-side investing and business operations, long-term compounding is rarely won by chasing the last leg of a rally—it is preserved by protecting capital structure during high-stress liquidity squeezes.
 

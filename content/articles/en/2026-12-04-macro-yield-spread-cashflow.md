@@ -15,7 +15,7 @@ At first glance, US equity indices appear resilient near their highs: the S&P 50
 
 ## Why Are the US Dollar and Gold Rising Together as the US 10Y Yield Reaches 5.09%?
 
-**Key Takeaway**: Under normal macro pricing, a 5.09% US 10Y yield paired with a stronger dollar pressures gold; simultaneous gains alongside softer credit spreads indicate institutions are quietly adding defensive hedges.
+Under normal macro pricing, a 5.09% US 10Y yield paired with a stronger dollar pressures gold; simultaneous gains alongside softer credit spreads indicate institutions are quietly adding defensive hedges.
 
 The Daily Market Risk Indicator rose to **49 / 100**, sitting squarely in the **Neutral / Divergent** band (36–65). Across asset classes, a classic divergence stands out: the US 10-Year Treasury yield climbed +3.0 bps (+0.59%) to 5.09% (+2.21% weekly), with the 10Y-2Y Yield Spread at +0.22%. Meanwhile, the US Dollar Index (DXY) strengthened to 105.14 (+0.21% daily, +0.54% weekly), yet spot Gold rallied alongside it to 3,750.00 (+0.58% daily, +1.41% weekly). Although VIX eased -4.57% on the day to 18.38, it remained +4.14% higher on the week.
 
@@ -33,7 +33,7 @@ Combined with a -0.55% five-day decline in the HYG/LQD credit ratio, the cross-a
 
 ## How Do 5.09% Yields and a Strong Dollar Directly Affect Hong Kong Export Cash Flows?
 
-**Key Takeaway**: With risk-free USD benchmarks at 5.09% and DXY firm at 105.14, cross-border businesses face a double squeeze from higher trade financing costs and unhedged FX receivables.
+With risk-free USD benchmarks at 5.09% and DXY firm at 105.14, cross-border businesses face a double squeeze from higher trade financing costs and unhedged FX receivables.
 
 Drawing on over 20 years of factory export and import-wholesale operations, the transmission from rates and FX to corporate cash flow is immediate. With DXY holding 105.14 and USD/CNH at 6.6585 (+0.14% daily, +0.31% weekly), cross-border operators confront two concrete pressures:
 
@@ -44,7 +44,7 @@ This same liquidity sensitivity explains why Hong Kong equities lagged US weekly
 
 ## How Does a Buy-Side Risk Framework Approach a 49/100 Neutral-Divergent Regime?
 
-**Key Takeaway**: At a 49/100 divergent reading, buy-side discipline prioritizes cash-flow preservation, leverage control, and diversification across rates, credit spreads, and FX rather than chasing headline momentum.
+At a 49/100 divergent reading, buy-side discipline prioritizes cash-flow preservation, leverage control, and diversification across rates, credit spreads, and FX rather than chasing headline momentum.
 
 In real-economy operations, the rule is simple: protect cash flow before expanding capacity. In buy-side portfolio management, divergent regimes call for reviewing three structural pillars instead of relaxing risk controls on equity resilience or reacting emotionally to single-day swings:
 

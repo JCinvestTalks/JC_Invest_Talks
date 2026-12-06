@@ -13,7 +13,7 @@ Business owners and high-net-worth families across Asia have long held a deep af
 
 ## Why Do Spreads Between Cap Rate, Mortgage Costs, and Sovereign Yields Drive Property Capital Flows?
 
-**Key Takeaway**: When net property Cap Rates fall below mortgage financing costs or sovereign risk-free yields, Negative Carry sets in—prompting institutional capital to park in liquid bonds until valuation discounts widen.
+When net property Cap Rates fall below mortgage financing costs or sovereign risk-free yields, Negative Carry sets in—prompting institutional capital to park in liquid bonds until valuation discounts widen.
 
 To evaluate physical real estate across cycles, buy-side allocators measure **Cap Rate** (net operating rental yield after expenses) against two interest-rate benchmarks:
 
@@ -22,7 +22,7 @@ To evaluate physical real estate across cycles, buy-side allocators measure **Ca
 
 ## How Do Physical Property, Listed REITs, and Sovereign Bonds Differ Inside a Buy-Side Portfolio?
 
-**Key Takeaway**: Sovereign bonds anchor risk-free pricing, listed REITs reprice interest-rate shifts fastest, and physical properties offer direct ownership control and active value-add flexibility at the cost of lower liquidity.
+Sovereign bonds anchor risk-free pricing, listed REITs reprice interest-rate shifts fastest, and physical properties offer direct ownership control and active value-add flexibility at the cost of lower liquidity.
 
 | Dimension | Physical Property (Resi / Commercial / Retail) | Listed REITs | High-Grade Sovereign Bonds (e.g., USTs) |
 | :--- | :--- | :--- | :--- |
@@ -33,7 +33,7 @@ To evaluate physical real estate across cycles, buy-side allocators measure **Ca
 
 ## How Do Buy-Side Allocators Use Yield Spread to Monitor Cross-Cycle Asset Rotation?
 
-**Key Takeaway**: Tracking the three-way spread across risk-free yields, bank funding costs, and property Cap Rates keeps allocation reviews grounded in objective risk compensation rather than sentiment extremes.
+Tracking the three-way spread across risk-free yields, bank funding costs, and property Cap Rates keeps allocation reviews grounded in objective risk compensation rather than sentiment extremes.
 
 Understanding Yield Spread prevents two classic mistakes: blindly assuming property always rises when financing costs are elevated, or overlooking long-term valuation discounts when sentiment turns deeply pessimistic. The buy-side framework is not about calling an exact bottom—it is about continuously checking whether the yield spread adequately compensates for illiquidity and funding risk.
 

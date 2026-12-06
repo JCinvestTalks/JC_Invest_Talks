@@ -15,7 +15,7 @@ The Daily Market Risk Indicator closed at **59 / 100**, unchanged from the prior
 
 ## Why Did the Risk Indicator Hold at 59 While Its Five Pillars Diverged Sharply?
 
-**Key Takeaway**: A flat headline score masks an internal tug-of-war—Safe-Haven Flows (82.26) and Bond Stress (71.4) point to tighter risk pricing, whereas Credit Risk eased to 40.21 with no systemic credit break.
+A flat headline score masks an internal tug-of-war—Safe-Haven Flows (82.26) and Bond Stress (71.4) point to tighter risk pricing, whereas Credit Risk eased to 40.21 with no systemic credit break.
 
 The Safe-Haven Flows pillar surged to 82.26 as spot Gold rallied 4.96% over five sessions to USD 3,820.10 alongside a 0.90% rise in the US Dollar Index (DXY) to 104.94—a simultaneous rally rarely seen in pure Risk-on phases. Meanwhile, Bond Stress registered 71.4 as the US 10-Year Treasury yield reached 5.02% (+1.74% weekly) with the 10Y-2Y Yield Spread flat at +0.00%.
 
@@ -31,7 +31,7 @@ By contrast, Credit Risk fell to 40.21 as the HYG/LQD ratio edged up +0.39% over
 
 ## How Do a 5.02% US 10Y Yield and Strong Dollar Transmit to Corporate Hedging and Funding Costs?
 
-**Key Takeaway**: A 5.02% US 10Y benchmark directly reprices USD trade financing and credit lines, while a steady offshore renminbi shifts FX Forward points and rollover costs for cross-border exporters.
+A 5.02% US 10Y benchmark directly reprices USD trade financing and credit lines, while a steady offshore renminbi shifts FX Forward points and rollover costs for cross-border exporters.
 
 For factory operators and import-export treasuries, the most consequential number is not an equity index level—it is the 5.02% US 10-Year Treasury yield. Letters of credit, standby facilities, and working-capital lines reprice off this curve; a 1.74% weekly move in yields steadily compresses operating margins that often run in the single digits.
 
@@ -39,7 +39,7 @@ At the same time, while DXY gained 0.90% on the week, USD/CNH settled at 6.66 (d
 
 ## When Cross-Asset Signals Conflict, Which Indicators Does a Buy-Side Risk Framework Prioritize?
 
-**Key Takeaway**: In divergent regimes, buy-side discipline separates signals backed by cross-asset price consensus from isolated moves, focusing review on liquidity buffers, Duration, and uncorrelated hedges.
+In divergent regimes, buy-side discipline separates signals backed by cross-asset price consensus from isolated moves, focusing review on liquidity buffers, Duration, and uncorrelated hedges.
 
 Rather than guessing direction at 59/100, buy-side risk managers weigh signal reliability: Equity Trend's jump from 29.28 to 70.03 reflects technical moving-average repricing, and Credit Risk at 40.21 shows credit markets have not confirmed stress—whereas Safe-Haven Flows (82.26) and Bond Stress (71.4) align with observable cross-asset pricing.
 

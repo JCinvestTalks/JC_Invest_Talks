@@ -15,7 +15,7 @@ The Daily Market Risk Indicator closed at **59 / 100**, unchanged from the prior
 
 ## Why Are Gold Surging and Bitcoin Plunging Together While the Risk Score Holds at 59?
 
-**Key Takeaway**: Simultaneous extremes in safe-haven Gold (+3.95% weekly) and high-beta Bitcoin (-26.69% weekly) signal selective risk repricing and deleveraging rather than uniform Risk-off capitulation.
+Simultaneous extremes in safe-haven Gold (+3.95% weekly) and high-beta Bitcoin (-26.69% weekly) signal selective risk repricing and deleveraging rather than uniform Risk-off capitulation.
 
 Inside the five pillars, Bond Stress climbed from 64.68 to 71.4 and Safe-Haven Flows touched 82.26 before easing to 77.25; meanwhile, Credit Risk dropped sharply from 57.5 to 40.21 as Equity Trend jumped from 29.28 to 70.03. Defensive and cyclical indicators flashing simultaneously is the hallmark of a divergent regime.
 
@@ -31,7 +31,7 @@ Across markets, the S&P 500 settled at 7,297.07 (-3.49% below its 50-day moving 
 
 ## What Do Near-5% Long Yields and FX Swings Mean for Corporate Treasury Cash Flow?
 
-**Key Takeaway**: A 5.02% US 10Y yield lifts FX Forward points and carry costs, making timing mismatches between receivables and payables a bigger threat to exporters than headline gross margin.
+A 5.02% US 10Y yield lifts FX Forward points and carry costs, making timing mismatches between receivables and payables a bigger threat to exporters than headline gross margin.
 
 With the US 10-Year yield at 5.02% (+1.74% weekly), the 10Y-2Y spread at +0.00%, DXY firm at 104.90, and USD/CNH at 6.6548, cross-border manufacturers face tangible funding and order-cycle friction.
 
@@ -39,7 +39,7 @@ Corporate cash flows rarely break because a factory earns too little on paper; t
 
 ## What Questions Does a Buy-Side Risk Framework Ask First in a 59/100 Clashing Regime?
 
-**Key Takeaway**: When safe-haven flows run hot while credit spreads stay calm, buy-side frameworks prioritize liquidity buffers, Duration positioning, and uncorrelated diversification over directional bets.
+When safe-haven flows run hot while credit spreads stay calm, buy-side frameworks prioritize liquidity buffers, Duration positioning, and uncorrelated diversification over directional bets.
 
 Divergence between growth pricing and credit pricing makes single-narrative forecasting unreliable. In choppy volatility regimes, reviewing leverage, FX and interest-rate hedging discipline, and tracking three objective catalysts carry far more value than guessing short-term index levels:
 
