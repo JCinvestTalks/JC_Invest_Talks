@@ -13,6 +13,7 @@ const CROSS_ASSET_SPECS = [
   { id: 'hsi', symbol: '^HSI', range: '3mo', precision: 2, isYield: false },
   { id: 'hstech', symbol: '^HSTECH', fallback: '3033.HK', range: '3mo', precision: 2, isYield: false },
   { id: 'shanghai', symbol: '000001.SS', range: '3mo', precision: 2, isYield: false },
+  { id: 'shenzhen', symbol: '399001.SZ', range: '3mo', precision: 2, isYield: false },
   { id: 'us10y', symbol: '^TNX', range: '3mo', precision: 2, isYield: true },
   { id: 'dxy', symbol: 'DX-Y.NYB', range: '3mo', precision: 2, isYield: false },
   { id: 'usdcnh', symbol: 'CNH=X', range: '3mo', precision: 4, isYield: false },

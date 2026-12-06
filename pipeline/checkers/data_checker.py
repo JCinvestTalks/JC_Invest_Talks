@@ -134,7 +134,7 @@ def validate_stage_a(
         set(guardrails.keys())
         if guardrails
         else {
-            "sp500", "dow", "nasdaq", "hsi", "hstech", "shanghai",
+            "sp500", "dow", "nasdaq", "hsi", "hstech", "shanghai", "shenzhen",
             "us10y", "dxy", "usdcnh", "gold", "wti_oil", "btc", "vix",
         }
     )

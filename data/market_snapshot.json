@@ -151,6 +151,30 @@
       }
     },
     {
+      "id": "shenzhen",
+      "name_zh": "深證成分指數",
+      "name_en": "Shenzhen Component",
+      "ticker": "399001.SZ",
+      "source": "yfinance",
+      "asset_class": "equity_cn",
+      "as_of_date": "2026-12-04",
+      "latest_close": 10724.18,
+      "prev_close": 10762.85,
+      "week_ago_close": 10595.4,
+      "daily_chg_pct": -0.36,
+      "weekly_chg_pct": 1.22,
+      "daily_chg_bps": null,
+      "unit": "pts",
+      "precision": 2,
+      "is_holiday_carry": false,
+      "formatted": {
+        "close": "10,724.18",
+        "daily": "-0.36%",
+        "weekly": "+1.22%",
+        "daily_bps": null
+      }
+    },
+    {
       "id": "us10y",
       "name_zh": "美國10年期國債息率",
       "name_en": "US 10Y Treasury Yield",

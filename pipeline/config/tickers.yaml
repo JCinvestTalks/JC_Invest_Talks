@@ -67,6 +67,16 @@ cross_asset:
     max_abs_daily_chg_pct: 12.0
     aliases: ["上證", "上證指數", "上證綜合指數", "滬指", "A股", "Shanghai Composite"]
 
+  - id: shenzhen
+    name_zh: 深證成分指數
+    name_en: Shenzhen Component
+    ticker: "399001.SZ"
+    asset_class: equity_cn
+    unit: pts
+    precision: 2
+    max_abs_daily_chg_pct: 12.0
+    aliases: ["深證", "深證成指", "深證成分指數", "深指", "Shenzhen Component"]
+
   - id: us10y
     name_zh: 美國10年期國債息率
     name_en: US 10Y Treasury Yield

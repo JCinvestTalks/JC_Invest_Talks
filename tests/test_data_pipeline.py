@@ -128,8 +128,8 @@ def test_five_pillar_monotonicity() -> None:
 
 def test_stage_a_passes_on_seed_files() -> None:
     snap, risk = _load_seeds()
-    assert len(snap.cross_asset) == 13
-    assert {a.id for a in snap.cross_asset} >= {"dow", "shanghai", "wti_oil"}
+    assert len(snap.cross_asset) == 14
+    assert {a.id for a in snap.cross_asset} >= {"dow", "shanghai", "shenzhen", "wti_oil"}
     res = validate_stage_a(snap, risk, reference_date=date(2026, 12, 4))
     assert res.passed, res.errors
     assert res.status == "PASS"
