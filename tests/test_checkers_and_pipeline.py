@@ -118,7 +118,7 @@ def test_compliance_fails_when_disclaimer_missing_or_modified() -> None:
     assert not res_missing.passed
     assert any("[DISCLAIMER_MISSING]" in e for e in res_missing.errors)
 
-    altered_disclaimer = CLEAN_BRIEF.replace("獨立專業顧問", "專業人士")
+    altered_disclaimer = CLEAN_BRIEF.replace("獨立持牌專業顧問", "專業人士")
     res_altered = checker.check(altered_disclaimer)
     assert not res_altered.passed
     assert any("[DISCLAIMER_MISSING]" in e for e in res_altered.errors)

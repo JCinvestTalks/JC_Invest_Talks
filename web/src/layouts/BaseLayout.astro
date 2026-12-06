@@ -207,23 +207,21 @@ const currentYear = new Date().getFullYear();
           </div>
         </div>
 
-        <p class="text-xs text-sand-200/90 leading-relaxed m-0">
-          {t.personalBoundary}
-        </p>
-
         <DisclaimerBox variant="dark" lang={lang} />
 
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-sand-300/85 pt-2 border-t border-espresso-800">
           <span>
-            {t.footer.contactLine}
+            &copy; {currentYear} {t.footer.copyright}{lang === 'en' ? ' | ' : '｜'}{t.footer.contactLine}<a
+              href="mailto:jcinvesttalks@gmail.com"
+              class="text-gold-300 hover:text-gold-400 underline transition-colors"
+            >jcinvesttalks@gmail.com</a>
           </span>
-          <span>
+          <span class="flex items-center gap-3 shrink-0">
             <a href={privacyHref} class="underline hover:text-gold-300 transition-colors">{t.footer.linkPrivacy}</a>
           </span>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-sand-300/80">
-          <span>&copy; {currentYear} {t.footer.copyright}</span>
+        <div class="text-[11px] text-sand-300/75">
           <span>{t.footer.dataSource}</span>
         </div>
       </div>

@@ -62,16 +62,16 @@ _NEGATION_WINDOW_RE = re.compile(
 
 LOCALIZED_DISCLAIMERS: dict[str, str] = {
     "zh-cn": (
-        "免责声明：本网站／专页／频道上之资讯仅供一般参考及市场教育用途。其并不构成任何法律、税务或投资意见，"
+        "免责声明：本网站上之资讯仅供一般参考及市场教育用途。其并不构成任何法律、税务或投资意见，"
         "亦不构成对任何人士发出进行当中所述之任何证券购入、购买或认购之邀请、要约、建议或招揽。"
-        "过往表现并非未来业绩之指标，投资涉及风险，作出任何财务或架构决定前，请咨询独立专业顾问。"
+        "过往表现并非未来业绩之指标，作出任何投资或财务决定前，请咨询独立持牌专业顾问。"
     ),
     "en": (
-        "Disclaimer: The information on this website, page, or channel is provided for general reference and market "
-        "education purposes only. It does not constitute legal, tax, or investment advice, nor does it constitute an "
-        "invitation, offer, recommendation, or solicitation to any person to acquire, purchase, or subscribe for any "
-        "securities mentioned herein. Past performance is not indicative of future results. Investing involves risk; "
-        "please consult an independent professional advisor before making any financial or structuring decisions."
+        "Disclaimer: The information on this website is provided for general reference and market education purposes only. "
+        "It does not constitute legal, tax, or investment advice, nor does it constitute an invitation, offer, "
+        "recommendation, or solicitation to any person to acquire, purchase, or subscribe for any securities mentioned "
+        "herein. Past performance is not indicative of future results. Please consult an independent licensed professional "
+        "advisor before making any investment or financial decisions."
     ),
 }
 

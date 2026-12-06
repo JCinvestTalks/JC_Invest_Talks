@@ -197,7 +197,6 @@ export interface SiteCopy {
     founderHeading: string;
     founderSubheading: string;
     credentials: Array<{ label: string; value: string }>;
-    editorialStatement: string;
     methodEyebrow: string;
     methodTitle: string;
     methodIntro: string;
@@ -359,12 +358,12 @@ export const COPY: Record<Lang, SiteCopy> = {
       linkArticles: '深度筆記',
       linkAbout: '關於創辦人與指標方法論',
       linkPrivacy: '《個人資料收集聲明》',
-      contactLine: '網站查詢及個人資料查閱／刪除申請：jcinvesttalks@gmail.com',
-      copyright: 'JC Invest Talks. All rights reserved.',
+      contactLine: '獨立財經知識與宏觀研究筆記｜聯絡電郵：',
+      copyright: 'JC Invest Talks',
       dataSource: '數據來源：公開市場數據 (Yahoo Finance / FRED)，僅供教育及研究參考。',
     },
     personalBoundary:
-      'JC Invest Talks 本網站由陳紀俊（Jacky Chan，證監會中央編號：CE BXR415）以個人名義營運的財經知識與宏觀研究分享平台，專注探討宏觀流動性、資本結構、利率週期與買方風險管理。本平台所有內容純屬個人市場觀察及一般財經教育用途，與其所屬之任何持牌法團或僱主並無關聯，亦不代表任何機構立場。本平台絕不提供任何個股買賣建議、目標價或金融產品推銷。',
+      'JC Invest Talks 本網站由陳紀俊（Jacky Chan，證監會中央編號: BXR415）以個人名義營運的財經知識與宏觀研究分享平台，專注探討宏觀流動性、資本結構、利率週期與買方風險管理。本平台所有內容純屬個人市場觀察及一般財經教育用途，與其所屬之任何持牌法團或僱主並無關聯，亦不代表任何機構立場。本平台絕不提供任何個股買賣建議、目標價或金融產品推銷。',
     disclaimer: MANDATORY_DISCLAIMER,
     features: {
       newsFeed: {
@@ -431,12 +430,10 @@ export const COPY: Record<Lang, SiteCopy> = {
       founderSubheading: 'JC Invest Talks 創辦人',
       credentials: [
         { label: '現任職務', value: '擔任上市集團家辦-聯席董事' },
-        { label: '專業資格', value: '持有證監會專業牌照（中央編號：CE BXR415）' },
+        { label: '專業資格', value: '持有證監會專業牌照（中央編號: BXR415）' },
         { label: '市場資歷', value: '金融投資超過 20 年經驗' },
         { label: '學術背景', value: '畢業於美國波士頓大學（主修金融學）' },
       ],
-      editorialStatement:
-        'JC Invest Talks 是一個專注於全球市場數據、資金流向分析及跨資產風險觀察的個人財經知識平台。本欄所有內容均以客觀數據與圖表結構為基礎，純屬一般市場觀察與教育分享，絕不涉及任何金融產品推銷或個股買賣建議。',
       methodEyebrow: 'Methodology・指標方法論',
       methodTitle: '每日市場風險溫度計 (Daily Market Risk Indicator)',
       methodIntro:
@@ -505,7 +502,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: '2. 個人資料之使用與保密（絕不轉售或移交第三方機構）',
-          body: '本網站由陳紀俊（Jacky Chan，證監會中央編號：CE BXR415）以個人名義獨立營運。您所提交的個人資料僅供本網站營運及資料傳送之用，絕不會出售、出租、交換或轉移予任何第三方金融機構、持牌法團、僱主或促銷商作任何商業或產品推銷用途。',
+          body: '本網站由陳紀俊（Jacky Chan，證監會中央編號: BXR415）以個人名義獨立營運。您所提交的個人資料僅供本網站營運及資料傳送之用，絕不會出售、出租、交換或轉移予任何第三方金融機構、持牌法團、僱主或促銷商作任何商業或產品推銷用途。',
         },
         {
           title: '3. 資料保留與安全措施',
@@ -662,14 +659,14 @@ export const COPY: Record<Lang, SiteCopy> = {
       linkArticles: '深度笔记',
       linkAbout: '关于创始人与指标方法论',
       linkPrivacy: '《个人资料收集声明》',
-      contactLine: '网站查询及个人资料查阅／删除申请：jcinvesttalks@gmail.com',
-      copyright: 'JC Invest Talks. All rights reserved.',
+      contactLine: '独立财经知识与宏观研究笔记｜联系邮箱：',
+      copyright: 'JC Invest Talks',
       dataSource: '数据来源：公开市场数据 (Yahoo Finance / FRED)，仅供教育及研究参考。',
     },
     personalBoundary:
-      'JC Invest Talks 本网站由陈纪俊（Jacky Chan，证监会中央编号：CE BXR415）以个人名义营运的财经知识与宏观研究分享平台，专注探讨宏观流动性、资本结构、利率周期与买方风险管理。本平台所有内容纯属个人市场观察及一般财经教育用途，与其所属之任何持牌法团或雇主并无关联，亦不代表任何机构立场。本平台绝不提供任何个股买卖建议、目标价或金融产品推销。',
+      'JC Invest Talks 本网站由陈纪俊（Jacky Chan，证监会中央编号: BXR415）以个人名义运营的财经知识与宏观研究分享平台，专注探讨宏观流动性、资本结构、利率周期与买方风险管理。本平台所有内容纯属个人市场观察及一般财经教育用途，与其所属之任何持牌法团或雇主并无关联，亦不代表任何机构立场。本平台绝不提供任何个股买卖建议、目标价或金融产品推销。',
     disclaimer:
-      '免责声明：本网站／专页／频道上之资讯仅供一般参考及市场教育用途。其并不构成任何法律、税务或投资意见，亦不构成对任何人士发出进行当中所述之任何证券购入、购买或认购之邀请、要约、建议或招揽。过往表现并非未来业绩之指标，投资涉及风险，作出任何财务或架构决定前，请咨询独立专业顾问。',
+      '免责声明：本网站上之资讯仅供一般参考及市场教育用途。其并不构成任何法律、税务或投资意见，亦不构成对任何人士发出进行当中所述之任何证券购入、购买或认购之邀请、要约、建议或招揽。过往表现并非未来业绩之指标，作出任何投资或财务决定前，请咨询独立持牌专业顾问。',
     features: {
       newsFeed: {
         badge: '实时财经快讯',
@@ -735,12 +732,10 @@ export const COPY: Record<Lang, SiteCopy> = {
       founderSubheading: 'JC Invest Talks 创始人',
       credentials: [
         { label: '现任职务', value: '担任上市集团家办-联席董事' },
-        { label: '专业资格', value: '持有证监会专业牌照（中央编号：CE BXR415）' },
+        { label: '专业资格', value: '持有证监会专业牌照（中央编号: BXR415）' },
         { label: '市场资历', value: '金融投资超过 20 年经验' },
         { label: '学术背景', value: '毕业于美国波士顿大学（主修金融学）' },
       ],
-      editorialStatement:
-        'JC Invest Talks 是一个专注于全球市场数据、资金流向分析及跨资产风险观察的个人财经知识平台。本栏所有内容均以客观数据与图表结构为基础，纯属一般市场观察与教育分享，绝不涉及任何金融产品推销或个股买卖建议。',
       methodEyebrow: 'Methodology・指标方法论',
       methodTitle: '每日市场风险温度计 (Daily Market Risk Indicator)',
       methodIntro:
@@ -809,7 +804,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: '2. 个人资料之使用与保密（绝不转售或移交第三方机构）',
-          body: '本网站由陈纪俊（Jacky Chan，证监会中央编号：CE BXR415）以个人名义独立营运。您所提交的个人资料仅供本网站营运及资料传送之用，绝不会出售、出租、交换或转移予任何第三方金融机构、持牌法团、雇主或促销商作任何商业或产品推销用途。',
+          body: '本网站由陈纪俊（Jacky Chan，证监会中央编号: BXR415）以个人名义独立营运。您所提交的个人资料仅供本网站营运及资料传送之用，绝不会出售、出租、交换或转移予任何第三方金融机构、持牌法团、雇主或促销商作任何商业或产品推销用途。',
         },
         {
           title: '3. 资料保留与安全措施',
@@ -967,14 +962,14 @@ export const COPY: Record<Lang, SiteCopy> = {
       linkArticles: 'Deep Dives',
       linkAbout: 'About & Methodology',
       linkPrivacy: 'Personal Information Collection Statement',
-      contactLine: 'Website enquiries & PDPO data access/deletion requests: jcinvesttalks@gmail.com',
-      copyright: 'JC Invest Talks. All rights reserved.',
+      contactLine: 'Independent Financial Knowledge & Macro Research Notes | Contact: ',
+      copyright: 'JC Invest Talks',
       dataSource: 'Market Data: Public feeds (Yahoo Finance / FRED), for educational and research purposes only.',
     },
     personalBoundary:
-      'JC Invest Talks is a personal financial knowledge and macro research sharing platform independently operated by Jacky Chan (陳紀俊, SFC CE No.: BXR415) in his personal capacity, focusing on macro liquidity, capital structure, interest-rate cycles, and buy-side risk management. All content on this platform represents personal market observations for general financial education only; it is not affiliated with any licensed corporation or employer and does not represent any institutional view. This platform never provides individual stock buy/sell recommendations, target prices, or financial product promotions.',
+      'JC Invest Talks is a personal financial knowledge and macro research sharing platform independently operated by Jacky Chan (陳紀俊, SFC Central Entity No.: BXR415) in his personal capacity, focusing on macro liquidity, capital structure, interest-rate cycles, and buy-side risk management. All content on this platform represents personal market observations for general financial education only; it is not affiliated with any licensed corporation or employer and does not represent any institutional view. This platform never provides individual stock buy/sell recommendations, target prices, or financial product promotions.',
     disclaimer:
-      'Disclaimer: The information on this website, page, or channel is provided for general reference and market education purposes only. It does not constitute legal, tax, or investment advice, nor does it constitute an invitation, offer, recommendation, or solicitation to any person to acquire, purchase, or subscribe for any securities mentioned herein. Past performance is not indicative of future results. Investing involves risk; please consult an independent professional advisor before making any financial or structuring decisions.',
+      'Disclaimer: The information on this website is provided for general reference and market education purposes only. It does not constitute legal, tax, or investment advice, nor does it constitute an invitation, offer, recommendation, or solicitation to any person to acquire, purchase, or subscribe for any securities mentioned herein. Past performance is not indicative of future results. Please consult an independent licensed professional advisor before making any investment or financial decisions.',
     features: {
       newsFeed: {
         badge: 'MARKET NEWS',
@@ -1044,8 +1039,6 @@ export const COPY: Record<Lang, SiteCopy> = {
         { label: 'Experience', value: '20+ Years of Financial Market & Investment Experience' },
         { label: 'Education', value: 'B.S. in Finance, Boston University (USA)' },
       ],
-      editorialStatement:
-        'JC Invest Talks is an independent knowledge platform dedicated to global market data, capital-flow analysis, and cross-asset risk observation. All content is strictly educational and data-driven—never financial product promotion or individual stock recommendations.',
       methodEyebrow: 'Methodology',
       methodTitle: 'Daily Market Risk Indicator (0–100)',
       methodIntro:
