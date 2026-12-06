@@ -153,6 +153,7 @@ export interface SiteCopy {
       eyebrow: string;
       title: string;
       subtitle: string;
+      newsletterHook: string;
       nameLabel: string;
       namePlaceholder: string;
       emailLabel: string;
@@ -377,9 +378,11 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
       leadMagnet: {
         eyebrow: '免費機構級實戰工具 ｜ FREE EXECUTIVE GUIDE',
-        title: '下載《JC 財策室：投資理念:4核心8大招-買方檢視清單》PDF',
+        title: '下載《投資理念: 4核、8大 - 買方檢視清單》PDF',
         subtitle:
-          '超過 20 年買方實戰經驗，將「宏觀趨勢、資本結構、週期佈局、買方風控」轉化為可直接執行的買方自我體檢指標（附繁體中文、簡體中文及英文三語對照版，適合列印或保存）。',
+          '超過 20 年買方實戰經驗，將「宏觀趨勢、資本結構、週期佈局、買方風控」轉化為可直接執行的買方自我體檢指標（附繁中、簡中及英三語版）。',
+        newsletterHook:
+          '市場雜音太多？留下電郵，定期獲取結構化的宏觀週期分析與財經教育筆記。',
         nameLabel: '稱呼（選填）',
         namePlaceholder: '陳先生 / Mr. Chan',
         emailLabel: '電子郵箱（必填）',
@@ -679,9 +682,11 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
       leadMagnet: {
         eyebrow: '免费机构级实战工具 ｜ FREE EXECUTIVE GUIDE',
-        title: '下载《JC 财策室：投资理念:4核心8大招-买方检视清单》PDF',
+        title: '下载《投资理念: 4核、8大 - 买方检视清单》PDF',
         subtitle:
-          '超过 20 年买方实战经验，将“宏观趋势、资本结构、周期布局、买方风控”转化为可直接执行的买方自我体检指标（附繁体中文、简体中文及英文三语对照版，适合打印或保存）。',
+          '超过 20 年买方实战经验，将“宏观趋势、资本结构、周期布局、买方风控”转化为可直接执行的买方自我体检指标（附繁中、简中及英三语版）。',
+        newsletterHook:
+          '市场杂音太多？留下电邮，定期获取结构化的宏观周期分析与财经教育笔记。',
         nameLabel: '称呼（选填）',
         namePlaceholder: '陈先生 / Mr. Chan',
         emailLabel: '电子邮箱（必填）',
@@ -982,9 +987,11 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
       leadMagnet: {
         eyebrow: 'FREE EXECUTIVE GUIDE ｜ 免費機構級實戰工具',
-        title: 'Download JC Invest Talks: 4 Core Pillars, 8 Disciplines — Buy-Side Checklist (PDF)',
+        title: 'Download "Investment Philosophy: 4 Cores, 8 Disciplines — Buy-Side Checklist" PDF',
         subtitle:
-          'Distilled from 20+ years of direct buy-side experience, translating Macro Trends, Capital Structure, Cycle Positioning, and Buy-Side Risk Control into actionable buy-side portfolio self-audit checkpoints (includes Traditional Chinese, Simplified Chinese, and English editions—ready to print or save).',
+          'Distilled from 20+ years of direct buy-side experience, translating Macro Trends, Capital Structure, Cycle Positioning, and Buy-Side Risk Control into actionable buy-side self-audit checkpoints (includes Traditional Chinese, Simplified Chinese & English editions).',
+        newsletterHook:
+          'Too much market noise? Leave your email for periodic structured macro-cycle analysis and financial education notes.',
         nameLabel: 'Name / Title (Optional)',
         namePlaceholder: 'Mr. Chan / 陳先生',
         emailLabel: 'Email Address (Required)',
