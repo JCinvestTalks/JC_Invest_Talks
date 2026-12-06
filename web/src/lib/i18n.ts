@@ -66,7 +66,7 @@ export interface SiteCopy {
     mobileAbout: string;
   };
   hero: {
-    pillars: Array<{ title: string; motto: string }>;
+    pillars: Array<{ title: string; motto: string; description: string }>;
   };
   risk: {
     title: string;
@@ -196,10 +196,30 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     hero: {
       pillars: [
-        { title: '宏觀趨勢', motto: '看清大局，順勢而為' },
-        { title: '資本結構', motto: '優化架構，構築護城河' },
-        { title: '週期佈局', motto: '敬畏週期，精準切換' },
-        { title: '買方風控', motto: '評估風險，守住底線' },
+        {
+          title: '宏觀趨勢',
+          motto: '看清大局，順勢而為',
+          description:
+            '從每日市場噪音，環球利率走向、流動性變化及地緣經濟格局出發，掌握資金流向的長期大勢，為資產配置定下戰略方向。',
+        },
+        {
+          title: '資本結構',
+          motto: '優化架構，構築護城河',
+          description:
+            '投資回報不僅取決於「買什麼」，更取決於「用什麼架構持有」。從一級半市場（Pre-IPO、基石投資）、企業融資方案，到跨境家族信託與資產隔離設計，以頂層架構提升資本效率與安全性。',
+        },
+        {
+          title: '週期佈局',
+          motto: '敬畏週期，精準切換',
+          description:
+            '經濟有春夏秋冬，資產有輪動節奏。結合經典經濟與債務週期理論，辨識市場處於擴張、過熱、收縮或復甦階段，在不同週期靈活調整股權、債權、另類資產與現金流的配置比例。',
+        },
+        {
+          title: '買方風控',
+          motto: '評估風險，守住底線',
+          description:
+            '有別於傳統賣方只談潛在回報，我們以超過 20 年實戰視角，在每一項決策前先評估下行風險、流動性折讓與對手方信用，確保財富在穿越牛熊週期時依然穩健。',
+        },
       ],
     },
     risk: {
@@ -418,10 +438,30 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     hero: {
       pillars: [
-        { title: '宏观趋势', motto: '看清大局，顺势而为' },
-        { title: '资本结构', motto: '优化架构，构筑护城河' },
-        { title: '周期布局', motto: '敬畏周期，精准切换' },
-        { title: '买方风控', motto: '评估风险，守住底线' },
+        {
+          title: '宏观趋势',
+          motto: '看清大局，顺势而为',
+          description:
+            '从每日市场噪音、环球利率走向、流动性变化及地缘经济格局出发，掌握资金流向的长期大势，为资产配置定下战略方向。',
+        },
+        {
+          title: '资本结构',
+          motto: '优化架构，构筑护城河',
+          description:
+            '投资回报不仅取决于“买什么”，更取决于“用什么架构持有”。从一级半市场（Pre-IPO、基石投资）、企业融资方案，到跨境家族信托与资产隔离设计，以顶层架构提升资本效率与安全性。',
+        },
+        {
+          title: '周期布局',
+          motto: '敬畏周期，精准切换',
+          description:
+            '经济有春夏秋冬，资产有轮动节奏。结合经典经济与债务周期理论，辨识市场处于扩张、过热、收缩或复苏阶段，在不同周期灵活调整股权、债权、另类资产与现金流的配置比例。',
+        },
+        {
+          title: '买方风控',
+          motto: '评估风险，守住底线',
+          description:
+            '有别于传统卖方只谈潜在回报，我们以超过 20 年实战视角，在每一项决策前先评估下行风险、流动性折让与对手方信用，确保财富在穿越牛熊周期时依然稳健。',
+        },
       ],
     },
     risk: {
@@ -641,10 +681,30 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     hero: {
       pillars: [
-        { title: 'Macro Trends', motto: 'See the Big Picture, Move with the Trend' },
-        { title: 'Capital Structure', motto: 'Optimize Structure, Build the Moat' },
-        { title: 'Cycle Positioning', motto: 'Respect the Cycle, Pivot with Precision' },
-        { title: 'Buy-Side Risk', motto: 'Assess the Risk, Protect the Downside' },
+        {
+          title: 'Macro Trends',
+          motto: 'See the Big Picture, Move with the Trend',
+          description:
+            'Cut through daily market noise by tracking global rate paths, liquidity shifts, and geo-economic realignments to establish strategic direction for long-term capital allocation.',
+        },
+        {
+          title: 'Capital Structure',
+          motto: 'Optimize Structure, Build the Moat',
+          description:
+            'Returns depend not only on what you own, but how you hold it—from pre-IPO and cornerstone placements to corporate financing, cross-border family trusts, and asset-shielding architecture.',
+        },
+        {
+          title: 'Cycle Positioning',
+          motto: 'Respect the Cycle, Pivot with Precision',
+          description:
+            'Guided by economic and debt-cycle frameworks, identify expansion, overheating, contraction, and recovery phases to dynamically rebalance equities, credit, alternatives, and cash flow.',
+        },
+        {
+          title: 'Buy-Side Risk',
+          motto: 'Assess the Risk, Protect the Downside',
+          description:
+            'Unlike sell-side pitches focused solely on upside, 20+ years of principal market experience puts downside risk, liquidity discounts, and counterparty credit first across every cycle.',
+        },
       ],
     },
     risk: {
