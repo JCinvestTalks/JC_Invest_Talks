@@ -27,7 +27,7 @@ export const SUBSCRIBE_WEBHOOK_URL =
   import.meta.env.PUBLIC_SUBSCRIBE_WEBHOOK_URL ||
   'https://script.google.com/macros/s/AKfycbxAUP3luKwP1o6JAYbKhYzzWTzC4VVbDg2ER1aB0b9aWZFvRbHgN0zMfkn4eTevTx9NLA/exec';
 
-export const GUIDE_PDF_PATH = '/guide.pdf';
+export const GUIDE_PDF_PATH = '/guide.pdf?v=2';
 
 export const GISCUS_CONFIG = {
   repo: 'JCinvestTalks/JC_Invest_Talks',
