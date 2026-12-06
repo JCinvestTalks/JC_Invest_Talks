@@ -10,6 +10,7 @@ interface Props {
 
 const { risk, lang = 'zh-hk' } = Astro.props;
 const t = COPY[lang].risk;
+const lr = COPY[lang].features.liveRefresh;
 const methodologyHref = `${localizedPath(lang, '/about')}#methodology`;
 
 const score = Math.max(0, Math.min(100, Math.round(risk.composite_score)));
@@ -77,19 +78,51 @@ const deltaFormatted =
   typeof delta === 'number'
     ? `${delta > 0 ? '+' : ''}${delta.toFixed(1)}`
     : null;
+
+const clientI18n = JSON.stringify({
+  lang,
+  updatedLabel: t.updatedLabel,
+  zones: t.zones,
+  defenseTips: t.defenseTips,
+  refreshBtn: lr.button,
+  refreshLoading: lr.loading,
+  realTime: lr.realTime,
+  delayedTemplate: lr.delayedTemplate,
+  rowDelayedTemplate: lr.rowDelayedTemplate,
+  source: lr.source,
+  error: lr.error,
+});
 ---
 
-<section id="risk-gauge" class="bg-surface border border-sand-200 rounded-lg shadow-sm overflow-hidden">
+<section
+  id="risk-gauge"
+  class="bg-surface border border-sand-200 rounded-lg shadow-sm overflow-hidden"
+  data-live-i18n={clientI18n}
+>
   <!-- Header bar -->
-  <div class="px-5 sm:px-6 py-4 bg-espresso-900 text-sand-50 border-b border-gold-500/35 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+  <div class="px-5 sm:px-6 py-4 bg-espresso-900 text-sand-50 border-b border-gold-500/35 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
     <div class="flex items-center gap-2.5">
       <span class="w-2 h-2 rounded-full bg-gold-400"></span>
       <h2 class="font-serif font-bold text-lg tracking-wide text-sand-50">
         {t.title} <span class="text-gold-300/85 font-sans font-normal text-xs ml-1.5">{t.subtitle}</span>
       </h2>
     </div>
-    <div class="text-xs text-sand-200 font-mono tabular-nums">
-      {t.updatedLabel}：{risk.generated_at_hkt} (HKT)
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span
+        data-risk-delay-badge
+        class="hidden text-[11px] font-mono tabular-nums px-2 py-0.5 rounded bg-espresso-800 text-gold-300 border border-gold-500/35"
+      ></span>
+      <div class="text-xs text-sand-200 font-mono tabular-nums" data-risk-updated>
+        {t.updatedLabel}：{risk.generated_at_hkt} (HKT)
+      </div>
+      <button
+        type="button"
+        data-live-refresh
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-espresso-800 hover:bg-espresso-700 disabled:opacity-60 text-gold-300 border border-gold-500/50 text-xs font-medium transition-colors cursor-pointer"
+      >
+        <span data-refresh-icon aria-hidden="true">↻</span>
+        <span data-refresh-label>{lr.button}</span>
+      </button>
     </div>
   </div>
 
@@ -107,7 +140,7 @@ const deltaFormatted =
         <text x="208" y="42" font-size="10" fill="#8C6D4F" text-anchor="middle" font-family="JetBrains Mono, monospace">65</text>
         <text x="274" y="164" font-size="11" fill="#8C6D4F" text-anchor="middle" font-family="JetBrains Mono, monospace">100</text>
 
-        <g class="risk-needle" style={`--target-angle: ${targetAngle}deg;`}>
+        <g class="risk-needle" data-risk-needle style={`--target-angle: ${targetAngle}deg;`}>
           <line
             x1={cx}
             y1={cy}
@@ -125,7 +158,7 @@ const deltaFormatted =
       <!-- Numeric readout + Zone badge -->
       <div class="text-center -mt-3 space-y-2">
         <div class="flex items-baseline justify-center gap-2">
-          <span class="text-5xl font-bold font-mono tabular-nums tracking-tight text-ink">{score}</span>
+          <span class="text-5xl font-bold font-mono tabular-nums tracking-tight text-ink" data-risk-score>{score}</span>
           <span class="text-sm text-sand-600 font-mono">/ 100</span>
           {deltaFormatted && (
             <span class="ml-1 text-xs font-mono tabular-nums px-2 py-0.5 rounded bg-sand-100 text-espresso-800 border border-sand-200">
@@ -135,9 +168,12 @@ const deltaFormatted =
         </div>
 
         <div class="flex items-center justify-center gap-2">
-          <span class:list={['inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-sm font-semibold', zoneConfig.badgeBg]}>
-            <span class:list={['w-2 h-2 rounded-full', zoneConfig.dot]}></span>
-            {zoneLabel}
+          <span
+            data-risk-zone-badge
+            class:list={['inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-sm font-semibold', zoneConfig.badgeBg]}
+          >
+            <span data-risk-zone-dot class:list={['w-2 h-2 rounded-full', zoneConfig.dot]}></span>
+            <span data-risk-zone-label>{zoneLabel}</span>
           </span>
         </div>
 
@@ -151,11 +187,11 @@ const deltaFormatted =
 
     <!-- Right: Defense Tip + 5-Pillar Breakdown -->
     <div class="lg:col-span-7 space-y-5">
-      <div class:list={['rounded-md border p-4', zoneConfig.tipBg]}>
+      <div data-risk-tip-box class:list={['rounded-md border p-4', zoneConfig.tipBg]}>
         <div class="text-xs font-semibold uppercase tracking-wider text-sand-700 mb-1">
           {t.defenseTipLabel}
         </div>
-        <p class="text-sm sm:text-base font-medium text-ink leading-relaxed">
+        <p data-risk-tip-text class="text-sm sm:text-base font-medium text-ink leading-relaxed">
           {defenseTip}
         </p>
       </div>
@@ -172,19 +208,19 @@ const deltaFormatted =
 
         <div class="space-y-3">
           {pillarRows.map((pillar) => (
-            <div>
+            <div data-pillar-id={pillar.key}>
               <div class="flex items-center justify-between text-xs mb-1">
                 <span class="font-medium text-espresso-800">
                   {pillar.label}
                   <span class="text-sand-600 font-normal ml-1.5">{t.weightLabel} {pillar.weightPct}%</span>
                 </span>
-                <span class="font-mono tabular-nums font-semibold text-ink">{pillar.pScore} / 100</span>
+                <span class="font-mono tabular-nums font-semibold text-ink" data-pillar-score>{pillar.pScore} / 100</span>
               </div>
               <div class="w-full h-2 bg-sand-100 rounded-full overflow-hidden">
-                <div class:list={['h-full rounded-full', pillar.barColor]} style={`width: ${pillar.pScore}%`} />
+                <div data-pillar-bar class:list={['h-full rounded-full transition-all duration-500', pillar.barColor]} style={`width: ${pillar.pScore}%`} />
               </div>
               {pillar.showSummary && (
-                <div class="text-[11px] text-sand-600 mt-1 font-mono tabular-nums">
+                <div data-pillar-summary class="text-[11px] text-sand-600 mt-1 font-mono tabular-nums">
                   {pillar.summary_zh}
                 </div>
               )}
@@ -195,6 +231,191 @@ const deltaFormatted =
     </div>
   </div>
 </section>
+
+<script>
+  (function initLiveMarketRefresh() {
+    const w = window as unknown as Record<string, unknown>;
+    if (w.__jcLiveRefreshBound) return;
+    w.__jcLiveRefreshBound = true;
+
+    const gaugeEl = document.getElementById('risk-gauge');
+    const i18nRaw = gaugeEl ? gaugeEl.getAttribute('data-live-i18n') : null;
+    const cfg = i18nRaw ? JSON.parse(i18nRaw) : null;
+    const buttons = document.querySelectorAll('[data-live-refresh]');
+    if (!buttons.length || !cfg) return;
+
+    const zoneStyles: Record<string, { badge: string; dot: string; tip: string }> = {
+      GREEN: {
+        badge: 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-sm font-semibold bg-emerald-50 text-emerald-800 border-emerald-200',
+        dot: 'w-2 h-2 rounded-full bg-emerald-600',
+        tip: 'rounded-md border p-4 bg-emerald-50/70 border-emerald-200/80',
+      },
+      YELLOW: {
+        badge: 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-sm font-semibold bg-amber-50 text-amber-800 border-amber-200',
+        dot: 'w-2 h-2 rounded-full bg-amber-500',
+        tip: 'rounded-md border p-4 bg-amber-50/70 border-amber-200/80',
+      },
+      RED: {
+        badge: 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-sm font-semibold bg-rose-50 text-rose-800 border-rose-200',
+        dot: 'w-2 h-2 rounded-full bg-rose-600',
+        tip: 'rounded-md border p-4 bg-rose-50/70 border-rose-200/80',
+      },
+    };
+
+    function chgClass(val: number): string {
+      if (val > 0) return 'inline-block px-2 py-0.5 rounded text-xs font-semibold text-emerald-700 bg-emerald-50/70';
+      if (val < 0) return 'inline-block px-2 py-0.5 rounded text-xs font-semibold text-rose-700 bg-rose-50/70';
+      return 'inline-block px-2 py-0.5 rounded text-xs font-semibold text-sand-700 bg-sand-50';
+    }
+
+    function setLoading(isLoading: boolean) {
+      buttons.forEach((btn) => {
+        (btn as HTMLButtonElement).disabled = isLoading;
+        const lbl = btn.querySelector('[data-refresh-label]');
+        const icon = btn.querySelector('[data-refresh-icon]');
+        if (lbl) lbl.textContent = isLoading ? cfg.refreshLoading : cfg.refreshBtn;
+        if (icon) {
+          if (isLoading) icon.classList.add('animate-spin', 'inline-block');
+          else icon.classList.remove('animate-spin');
+        }
+      });
+    }
+
+    async function doRefresh() {
+      setLoading(true);
+      try {
+        const res = await fetch('/api/live-market', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data || data.status !== 'ok') throw new Error('Invalid live payload');
+
+        const maxDelay = Number(data.max_delay_mins || 0);
+        const delayText =
+          maxDelay > 0
+            ? `${cfg.source} · ${cfg.delayedTemplate.replace('{m}', String(maxDelay))}`
+            : `${cfg.source} · ${cfg.realTime}`;
+
+        // 1. Update Risk Gauge
+        if (data.risk) {
+          const score = Math.max(0, Math.min(100, Math.round(Number(data.risk.composite_score || 0))));
+          const zone = String(data.risk.zone || 'YELLOW');
+          const angle = Number((-90 + score * 1.8).toFixed(2));
+
+          const scoreEl = document.querySelector('[data-risk-score]');
+          if (scoreEl) scoreEl.textContent = String(score);
+
+          const needleEl = document.querySelector('[data-risk-needle]') as HTMLElement | null;
+          if (needleEl) needleEl.style.setProperty('--target-angle', `${angle}deg`);
+
+          const zStyle = zoneStyles[zone] || zoneStyles.YELLOW;
+          const badgeEl = document.querySelector('[data-risk-zone-badge]');
+          const dotEl = document.querySelector('[data-risk-zone-dot]');
+          const labelEl = document.querySelector('[data-risk-zone-label]');
+          const tipBoxEl = document.querySelector('[data-risk-tip-box]');
+          const tipTextEl = document.querySelector('[data-risk-tip-text]');
+          if (badgeEl) badgeEl.className = zStyle.badge;
+          if (dotEl) dotEl.className = zStyle.dot;
+          if (labelEl && cfg.zones && cfg.zones[zone]) labelEl.textContent = cfg.zones[zone];
+          if (tipBoxEl) tipBoxEl.className = zStyle.tip;
+          if (tipTextEl && cfg.defenseTips && cfg.defenseTips[zone]) tipTextEl.textContent = cfg.defenseTips[zone];
+
+          const riskUpdatedEl = document.querySelector('[data-risk-updated]');
+          if (riskUpdatedEl && data.generated_at_hkt) {
+            riskUpdatedEl.textContent = `${cfg.updatedLabel}：${data.generated_at_hkt} (HKT)`;
+          }
+
+          const riskDelayEl = document.querySelector('[data-risk-delay-badge]');
+          if (riskDelayEl) {
+            riskDelayEl.textContent = delayText;
+            riskDelayEl.classList.remove('hidden');
+          }
+
+          if (Array.isArray(data.risk.pillars)) {
+            for (const p of data.risk.pillars) {
+              const wrap = document.querySelector(`[data-pillar-id="${p.id}"]`);
+              if (!wrap) continue;
+              const pScore = Math.max(0, Math.min(100, Math.round(Number(p.sub_score || 0))));
+              const barColor = pScore <= 35 ? 'bg-emerald-600' : pScore <= 65 ? 'bg-amber-500' : 'bg-rose-600';
+              const sEl = wrap.querySelector('[data-pillar-score]');
+              const bEl = wrap.querySelector('[data-pillar-bar]') as HTMLElement | null;
+              const sumEl = wrap.querySelector('[data-pillar-summary]');
+              if (sEl) sEl.textContent = `${pScore} / 100`;
+              if (bEl) {
+                bEl.className = `h-full rounded-full transition-all duration-500 ${barColor}`;
+                bEl.style.width = `${pScore}%`;
+              }
+              if (sumEl && p.summary_zh) sumEl.textContent = p.summary_zh;
+            }
+          }
+        }
+
+        // 2. Update Cross-Asset Table
+        const tableUpdatedEl = document.querySelector('[data-table-updated]');
+        if (tableUpdatedEl && data.generated_at_hkt) {
+          const snapLabel = tableUpdatedEl.getAttribute('data-snapshot-label') || cfg.updatedLabel;
+          tableUpdatedEl.textContent = `${snapLabel}：${data.generated_at_hkt} (HKT)`;
+        }
+
+        const tableDelayEl = document.querySelector('[data-table-delay-badge]');
+        if (tableDelayEl) {
+          tableDelayEl.textContent = delayText;
+          tableDelayEl.classList.remove('hidden');
+        }
+
+        if (Array.isArray(data.cross_asset)) {
+          for (const item of data.cross_asset) {
+            const row = document.querySelector(`tr[data-asset-id="${item.id}"]`);
+            if (!row) continue;
+
+            const closeEl = row.querySelector('[data-asset-close]');
+            const dailyEl = row.querySelector('[data-asset-daily]');
+            const bpsEl = row.querySelector('[data-asset-bps]');
+            const weeklyEl = row.querySelector('[data-asset-weekly]');
+            const dateEl = row.querySelector('[data-asset-date]');
+            const delayTag = row.querySelector('[data-asset-delay]');
+
+            if (closeEl && item.formatted && item.formatted.close) closeEl.textContent = item.formatted.close;
+            if (dailyEl && item.formatted && item.formatted.daily) {
+              dailyEl.textContent = item.formatted.daily;
+              dailyEl.className = chgClass(Number(item.daily_chg_pct || 0));
+            }
+            if (bpsEl && item.formatted && item.formatted.daily_bps) {
+              bpsEl.textContent = item.formatted.daily_bps;
+            }
+            if (weeklyEl && item.formatted && item.formatted.weekly) {
+              weeklyEl.textContent = item.formatted.weekly;
+              weeklyEl.className = chgClass(Number(item.weekly_chg_pct || 0));
+            }
+            if (dateEl && item.as_of_date) dateEl.textContent = item.as_of_date;
+            if (delayTag) {
+              const dm = Number(item.delay_mins || 0);
+              if (dm > 0) {
+                delayTag.textContent = cfg.rowDelayedTemplate.replace('{m}', String(dm));
+                delayTag.classList.remove('hidden');
+              } else {
+                delayTag.classList.add('hidden');
+              }
+            }
+          }
+        }
+      } catch (_) {
+        const riskDelayEl = document.querySelector('[data-risk-delay-badge]');
+        if (riskDelayEl) {
+          riskDelayEl.textContent = cfg.error;
+          riskDelayEl.classList.remove('hidden');
+        }
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        doRefresh();
+      });
+    });
+  })();
+</script>
 
 <style>
   .risk-needle {

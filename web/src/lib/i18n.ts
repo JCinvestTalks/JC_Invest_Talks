@@ -160,6 +160,15 @@ export interface SiteCopy {
       setupNote: string;
       giscusLang: 'zh-TW' | 'zh-CN' | 'en';
     };
+    liveRefresh: {
+      button: string;
+      loading: string;
+      realTime: string;
+      delayedTemplate: string;
+      rowDelayedTemplate: string;
+      source: string;
+      error: string;
+    };
   };
   about: {
     pageTitle: string;
@@ -347,6 +356,15 @@ export const COPY: Record<Lang, SiteCopy> = {
         subtitle: '歡迎分享您對宏觀趨勢、實業現金流或風險管理框架的看法（交流內容僅作一般知識討論，請勿發表個股買賣建議）。',
         setupNote: '討論區已預留 Giscus (GitHub Discussions) 掛載介面，設定 PUBLIC_GISCUS_REPO_ID 及 PUBLIC_GISCUS_CATEGORY_ID 後即可即時啟用。',
         giscusLang: 'zh-TW',
+      },
+      liveRefresh: {
+        button: '刷新數據',
+        loading: '更新中...',
+        realTime: '即時報價',
+        delayedTemplate: '延遲 {m} 分鐘',
+        rowDelayedTemplate: '{m}m延遲',
+        source: 'Yahoo Finance',
+        error: '暫時未能連線，請稍後再試',
       },
     },
     about: {
@@ -591,6 +609,15 @@ export const COPY: Record<Lang, SiteCopy> = {
         setupNote: '讨论区已预留 Giscus (GitHub Discussions) 挂载接口，配置 PUBLIC_GISCUS_REPO_ID 及 PUBLIC_GISCUS_CATEGORY_ID 后即可实时启用。',
         giscusLang: 'zh-CN',
       },
+      liveRefresh: {
+        button: '刷新数据',
+        loading: '更新中...',
+        realTime: '实时报价',
+        delayedTemplate: '延迟 {m} 分钟',
+        rowDelayedTemplate: '{m}m延迟',
+        source: 'Yahoo Finance',
+        error: '暂时未能连接，请稍后再试',
+      },
     },
     about: {
       pageTitle: '关于我与风险指标方法论',
@@ -834,6 +861,15 @@ export const COPY: Record<Lang, SiteCopy> = {
         subtitle: 'Share your thoughts on macro flows, business cash flow, or risk frameworks (general educational discussion only—no individual stock tips).',
         setupNote: 'Ready for Giscus (GitHub Discussions). Set PUBLIC_GISCUS_REPO_ID and PUBLIC_GISCUS_CATEGORY_ID in Vercel environment variables to activate live comments.',
         giscusLang: 'en',
+      },
+      liveRefresh: {
+        button: 'Refresh',
+        loading: 'Refreshing...',
+        realTime: 'Real-Time',
+        delayedTemplate: 'Delayed {m} mins',
+        rowDelayedTemplate: '{m}m delay',
+        source: 'Yahoo Finance',
+        error: 'Unable to refresh right now',
       },
     },
     about: {

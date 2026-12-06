@@ -10,6 +10,7 @@ interface Props {
 
 const { snapshot, lang = 'zh-hk' } = Astro.props;
 const t = COPY[lang].crossAsset;
+const lr = COPY[lang].features.liveRefresh;
 const assets = normalizeCrossAssets(snapshot);
 
 function formatPct(val: number, fallback?: string): string {
@@ -54,7 +55,7 @@ const assetRows = assets.map((item) => {
 ---
 
 <section id="cross-asset" class="bg-surface border border-sand-200 rounded-lg shadow-sm overflow-hidden">
-  <div class="px-5 sm:px-6 py-4 border-b border-sand-200 bg-sand-50/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+  <div class="px-5 sm:px-6 py-4 border-b border-sand-200 bg-sand-50/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
     <div>
       <h2 class="font-serif font-bold text-lg text-ink">
         {t.title} <span class="text-gold-600 font-sans font-normal text-xs ml-1.5">{t.subtitle}</span>
@@ -63,8 +64,26 @@ const assetRows = assets.map((item) => {
         {t.description}
       </p>
     </div>
-    <div class="text-xs text-sand-600 font-mono tabular-nums">
-      {t.snapshotLabel}：{snapshot.generated_at_hkt} (HKT)
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span
+        data-table-delay-badge
+        class="hidden text-[11px] font-mono tabular-nums px-2 py-0.5 rounded bg-sand-100 text-espresso-800 border border-sand-300"
+      ></span>
+      <div
+        class="text-xs text-sand-600 font-mono tabular-nums"
+        data-table-updated
+        data-snapshot-label={t.snapshotLabel}
+      >
+        {t.snapshotLabel}：{snapshot.generated_at_hkt} (HKT)
+      </div>
+      <button
+        type="button"
+        data-live-refresh
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-espresso-900 hover:bg-espresso-800 disabled:opacity-60 text-gold-300 border border-gold-500/50 text-xs font-medium transition-colors cursor-pointer"
+      >
+        <span data-refresh-icon aria-hidden="true">↻</span>
+        <span data-refresh-label>{lr.button}</span>
+      </button>
     </div>
   </div>
 
@@ -81,41 +100,45 @@ const assetRows = assets.map((item) => {
       </thead>
       <tbody class="divide-y divide-sand-100 text-sm">
         {assetRows.map((item) => (
-          <tr class="hover:bg-sand-50/90 transition-colors">
+          <tr class="hover:bg-sand-50/90 transition-colors" data-asset-id={item.id}>
             <td class="py-3 px-4 sm:px-6">
-              <div class="font-medium text-ink flex items-center gap-2">
+              <div class="font-medium text-ink flex flex-wrap items-center gap-2">
                 <span>{item.displayName}</span>
                 {item.is_holiday_carry && (
                   <span class="text-[10px] px-1.5 py-0.5 rounded bg-sand-100 text-sand-700 font-normal">{t.holidayCarry}</span>
                 )}
+                <span
+                  data-asset-delay
+                  class="hidden text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-mono tabular-nums font-normal"
+                ></span>
               </div>
               <div class="text-xs text-sand-600 font-mono">
                 {item.subName}
               </div>
             </td>
 
-            <td class="py-3 px-3 text-right font-mono tabular-nums font-semibold text-ink">
+            <td class="py-3 px-3 text-right font-mono tabular-nums font-semibold text-ink" data-asset-close>
               {item.closeText}
             </td>
 
             <td class="py-3 px-3 text-right font-mono tabular-nums">
-              <span class:list={['inline-block px-2 py-0.5 rounded text-xs font-semibold', item.dailyClass]}>
+              <span data-asset-daily class:list={['inline-block px-2 py-0.5 rounded text-xs font-semibold', item.dailyClass]}>
                 {item.dailyText}
               </span>
               {item.bpsText && (
-                <div class="text-[10px] text-sand-600 mt-0.5">
+                <div data-asset-bps class="text-[10px] text-sand-600 mt-0.5">
                   {item.bpsText}
                 </div>
               )}
             </td>
 
             <td class="py-3 px-3 sm:px-6 text-right font-mono tabular-nums">
-              <span class:list={['inline-block px-2 py-0.5 rounded text-xs font-semibold', item.weeklyClass]}>
+              <span data-asset-weekly class:list={['inline-block px-2 py-0.5 rounded text-xs font-semibold', item.weeklyClass]}>
                 {item.weeklyText}
               </span>
             </td>
 
-            <td class="py-3 px-4 text-right text-xs font-mono tabular-nums text-sand-600 hidden md:table-cell">
+            <td class="py-3 px-4 text-right text-xs font-mono tabular-nums text-sand-600 hidden md:table-cell" data-asset-date>
               {item.as_of_date}
             </td>
           </tr>
