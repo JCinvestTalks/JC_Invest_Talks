@@ -74,11 +74,19 @@ def _pending_subdir(content_type: ContentType) -> Path:
     return target
 
 
-def _build_filename(content_type: ContentType, date_str: str, session: str) -> str:
+def _build_filename(
+    content_type: ContentType,
+    date_str: str,
+    session: str,
+    *,
+    mode: str | None = None,
+) -> str:
     if content_type == "premarket_brief":
         suffix = "hk" if session == "pre_hk" else "us"
         return f"{date_str}-{suffix}.md"
     if content_type == "fb_post":
+        if mode:
+            return f"{date_str}-{mode}-fb.md"
         return f"{date_str}-fb.md"
     if content_type == "daily_focus_stocks":
         return f"{date_str}-focus-stocks.md"
@@ -87,6 +95,31 @@ def _build_filename(content_type: ContentType, date_str: str, session: str) -> s
     if content_type == "sunday_recap":
         return f"{date_str}-sunday-recap.md"
     return f"{date_str}-weekly-macro.md"
+
+
+def _extract_fb_topic_hint(primary_outcome: GenerationOutcome, mode: str) -> str:
+    """Build a concise topic hint pointing the companion FB post at the exact primary brief/article."""
+    slug = primary_outcome.output_path.stem
+    section = "briefs" if primary_outcome.content_type == "premarket_brief" else "articles"
+    article_url = f"{settings.SITE_URL}/{section}/{slug}"
+
+    title = ""
+    summary = ""
+    fm_match = re.match(r"^---\s*\n(.*?)\n---", primary_outcome.draft_text, re.DOTALL)
+    if fm_match:
+        fm_block = fm_match.group(1)
+        t_match = re.search(r'^title:\s*["\']?(.+?)["\']?\s*$', fm_block, re.MULTILINE)
+        s_match = re.search(r'^summary:\s*["\']?(.+?)["\']?\s*$', fm_block, re.MULTILINE)
+        if t_match:
+            title = t_match.group(1).strip()
+        if s_match:
+            summary = s_match.group(1).strip()
+
+    parts = [f"為剛發佈的《{title or mode}》撰寫配套 Facebook 專頁貼文。"]
+    if summary:
+        parts.append(f"文章核心摘要：{summary}")
+    parts.append(f"請務必在貼文中附上此專屬全文連結：{article_url}")
+    return " ".join(parts)
 
 
 def _verify_focus_stocks_draft(draft_text: str, focus_stocks: dict[str, Any] | None) -> CheckerResult:
@@ -172,6 +205,7 @@ class PipelineOrchestrator:
         daily_news: dict[str, Any] | None = None,
         topic_hint: str | None = None,
         date_str: str | None = None,
+        mode: str | None = None,
         dry_run: bool = False,
     ) -> GenerationOutcome:
         """Generate one piece of content and enforce ALL 3 Checker gates with up to MAX_RETRIES."""
@@ -219,7 +253,9 @@ class PipelineOrchestrator:
                         print(f"  - [{r.checker_name}] {err}", flush=True)
 
             if all(r.passed for r in last_results):
-                out_path = _pending_subdir(content_type) / _build_filename(content_type, today_hkt, session)
+                out_path = _pending_subdir(content_type) / _build_filename(
+                    content_type, today_hkt, session, mode=mode
+                )
                 out_path.write_text(draft_text + "\n", encoding="utf-8")
                 return GenerationOutcome(
                     content_type=content_type,
@@ -486,9 +522,7 @@ class PipelineOrchestrator:
         daily_news = _load_json(daily_news_path) if daily_news_path.exists() else None
 
         targets: list[ContentType]
-        if mode == "premarket_hk":
-            targets = ["premarket_brief", "fb_post"]
-        elif mode == "premarket_us":
+        if mode in ("premarket_hk", "premarket_us"):
             targets = ["premarket_brief"]
         elif mode == "daily_focus_stocks":
             targets = ["daily_focus_stocks"]
@@ -501,6 +535,8 @@ class PipelineOrchestrator:
 
         today_hkt = datetime.now(HKT).strftime("%Y-%m-%d")
         outcomes: list[GenerationOutcome] = []
+        primary_passed_outcome: GenerationOutcome | None = None
+
         for ctype in targets:
             outcome = self.run_single_item(
                 ctype,
@@ -512,9 +548,12 @@ class PipelineOrchestrator:
                 daily_news=daily_news if ctype in ("global_news_brief", "sunday_recap") else None,
                 topic_hint=topic or None,
                 date_str=today_hkt,
+                mode=mode,
                 dry_run=dry_run,
             )
             outcomes.append(outcome)
+            if outcome.passed:
+                primary_passed_outcome = outcome
             if ctype in ("article", "daily_focus_stocks", "global_news_brief", "sunday_recap") and outcome.passed:
                 outcomes.extend(
                     self._translate_content_locales(
@@ -538,6 +577,23 @@ class PipelineOrchestrator:
                     )
                 )
 
+        # Generate a companion ready-to-copy Facebook Post for EVERY mode once primary content passes
+        if primary_passed_outcome is not None:
+            fb_hint = _extract_fb_topic_hint(primary_passed_outcome, mode)
+            fb_outcome = self.run_single_item(
+                "fb_post",
+                market_snapshot,
+                risk_indicator,
+                session=session,
+                focus_stocks=focus_stocks if mode == "daily_focus_stocks" else None,
+                daily_news=daily_news if mode in ("global_news_brief", "sunday_recap") else None,
+                topic_hint=fb_hint,
+                date_str=today_hkt,
+                mode=mode,
+                dry_run=dry_run,
+            )
+            outcomes.append(fb_outcome)
+
         passed_outcomes = [o for o in outcomes if o.passed]
         if passed_outcomes:
             branch = f"draft/{today_hkt}-{mode}"
@@ -551,8 +607,10 @@ class PipelineOrchestrator:
                 "",
                 "Merge this PR to promote approved website content into `content/` and archive FB drafts.",
             ]
+            rel_files: list[str] = []
             for o in passed_outcomes:
-                rel = o.output_path.relative_to(settings.REPO_ROOT)
+                rel = str(o.output_path.relative_to(settings.REPO_ROOT))
+                rel_files.append(rel)
                 body_lines.extend([f"\n---\n#### `{rel}` (attempts: {o.attempts})\n", o.draft_text])
 
             pr_url = open_draft_pr(
@@ -570,6 +628,7 @@ class PipelineOrchestrator:
                     risk_zone_zh=str(risk_indicator["zone_label_zh"]),
                     pr_url=pr_url,
                     fb_post_text=fb_text,
+                    file_list=rel_files,
                     dry_run=dry_run,
                 )
             except Exception as exc:

@@ -791,3 +791,39 @@ def test_telegram_auto_discovers_numeric_chat_id_on_400(monkeypatch: pytest.Monk
 
     assert notify_mod.send_telegram_message("Hello JC Invest Talks") is True
     assert posted_chat_ids == ["@JCinvestTalks", "-100987654321"]
+
+
+def test_notify_draft_ready_sends_two_clean_telegram_messages(monkeypatch: pytest.MonkeyPatch) -> None:
+    import pipeline.notifiers.notify as notify_mod
+
+    sent_messages: list[str] = []
+
+    def fake_send(text: str, *, dry_run: bool = False) -> bool:
+        sent_messages.append(text)
+        return True
+
+    monkeypatch.setattr(notify_mod, "send_telegram_message", fake_send)
+
+    ok = notify_mod.notify_draft_ready(
+        title="[Draft Queue] 2026-12-06 sunday_recap (Risk 59/100)",
+        risk_score=59,
+        risk_zone_zh="中性震盪（訊號分化區間）",
+        pr_url="https://github.com/JCinvestTalks/JC_Invest_Talks/pull/12",
+        fb_post_text=CLEAN_FB_POST,
+        file_list=["drafts/pending/articles/2026-12-06-sunday-recap.md", "drafts/pending/fb/2026-12-06-sunday_recap-fb.md"],
+    )
+    assert ok is True
+    assert len(sent_messages) == 2
+    assert "pull/12" in sent_messages[0]
+    assert "drafts/pending/fb/2026-12-06-sunday_recap-fb.md" in sent_messages[0]
+    # Message 2 must be PURE FB post text with zero wrapper lines
+    assert sent_messages[1] == CLEAN_FB_POST.strip()
+
+
+def test_companion_fb_post_filename_unique_per_mode() -> None:
+    from pipeline.orchestrator import _build_filename
+
+    assert _build_filename("fb_post", "2026-12-06", "pre_hk", mode="premarket_hk") == "2026-12-06-premarket_hk-fb.md"
+    assert _build_filename("fb_post", "2026-12-06", "pre_us", mode="premarket_us") == "2026-12-06-premarket_us-fb.md"
+    assert _build_filename("fb_post", "2026-12-06", "weekly", mode="sunday_recap") == "2026-12-06-sunday_recap-fb.md"
+    assert _build_filename("fb_post", "2026-12-06", "pre_hk", mode="daily_focus_stocks") == "2026-12-06-daily_focus_stocks-fb.md"

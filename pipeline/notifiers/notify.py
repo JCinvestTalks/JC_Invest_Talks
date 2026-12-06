@@ -151,9 +151,13 @@ def notify_draft_ready(
     risk_zone_zh: str,
     pr_url: str | None,
     fb_post_text: str | None = None,
+    file_list: list[str] | None = None,
     dry_run: bool = False,
 ) -> bool:
-    """Send a Draft Queue notification with 1-click PR link and ready-to-copy FB text."""
+    """Send 2 clean Telegram messages:
+    1) Concise Draft PR approval summary (mode, Risk Score, 3-Gate PASS badge, clickable PR URL, file list).
+    2) Pure ready-to-copy Facebook Post text ONLY (zero wrapper/header lines) for 1-tap mobile copy-paste.
+    """
     lines = [
         f"📋 【待審批草稿已就緒】{title}",
         f"🌡️ 市場風險溫度計：{risk_score}/100（{risk_zone_zh}）",
@@ -161,15 +165,18 @@ def notify_draft_ready(
     ]
     if pr_url:
         lines.append(f"🔗 1-Click 審批 / Merge PR：{pr_url}")
+    if file_list:
+        lines.append("📄 草稿檔案：")
+        for fpath in file_list:
+            lines.append(f"• {fpath}")
     if fb_post_text:
-        lines.extend(
-            [
-                "",
-                "——— 以下為今日 Facebook 貼文（可直接複製發佈）———",
-                fb_post_text,
-            ]
-        )
-    return send_telegram_message("\n".join(lines), dry_run=dry_run)
+        lines.append("👇 下一則訊息為純 Facebook 貼文，長按即可一鍵複製貼上。")
+
+    ok_summary = send_telegram_message("\n".join(lines), dry_run=dry_run)
+    if fb_post_text and fb_post_text.strip():
+        ok_fb = send_telegram_message(fb_post_text.strip(), dry_run=dry_run)
+        return ok_summary and ok_fb
+    return ok_summary
 
 
 def notify_pipeline_failure(
