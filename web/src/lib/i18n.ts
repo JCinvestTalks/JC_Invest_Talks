@@ -145,13 +145,20 @@ export interface SiteCopy {
       eyebrow: string;
       title: string;
       subtitle: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      emailLabel: string;
       placeholder: string;
+      interestLabel: string;
+      interestPlaceholder: string;
+      interestOptions: [string, string, string];
       buttonText: string;
       privacyNote: string;
       invalidEmail: string;
       successTitle: string;
       successBody: string;
       manualDownload: string;
+      openPrintableGuide: string;
     };
     comments: {
       eyebrow: string;
@@ -342,17 +349,28 @@ export const COPY: Record<Lang, SiteCopy> = {
         ],
       },
       leadMagnet: {
-        eyebrow: 'Free Educational Guide・免費教學懶人包',
-        title: '免費領取《買方宏觀防禦與外匯對沖實戰懶人包 PDF》',
+        eyebrow: '免費機構級實戰工具 ｜ FREE EXECUTIVE GUIDE',
+        title: '下載《JC 財策室：4大核心投資理念 × 8大買方檢視清單》完整版 PDF',
         subtitle:
-          '濃縮 20 年實業進出口現金流與買方多資產配置心法：拆解 5 大市場風險指標、FX Forward 對沖紀律與高息週期三層防禦框架（純財經教育分享，絕無產品推銷）。',
-        placeholder: '請輸入您的電郵地址 (Email)',
-        buttonText: '立即領取',
-        privacyNote: '僅用於發送宏觀筆記與教育資源，絕不濫發垃圾郵件，隨時可取消訂閱。',
-        invalidEmail: '請輸入有效的電郵地址（例如 name@example.com）。',
-        successTitle: '已為您準備好《實戰懶人包 PDF》！',
-        successBody: '系統已自動開始下載，如瀏覽器未自動彈出下載視窗，請點擊下方按鈕手動下載：',
-        manualDownload: '手動下載 PDF 懶人包',
+          '彙整超過 20 年一線買方實戰與上市集團家族辦公室經驗，將「宏觀趨勢、資本結構、週期佈局、買方風控」轉化為可直接執行的 8 項資產自我體檢指標（附繁體中文、簡體中文及英文三語對照版，適合列印保存或與家族顧問討論使用）。',
+        nameLabel: '稱呼（選填）',
+        namePlaceholder: '陳先生 / Mr. Chan',
+        emailLabel: '電子郵箱（必填）',
+        placeholder: 'name@example.com',
+        interestLabel: '關注領域（選填）',
+        interestPlaceholder: '請選擇您最關注的主題',
+        interestOptions: [
+          '宏觀趨勢與多元資產配置',
+          '一級半市場與企業融資方案',
+          '跨境財富架構與家族傳承',
+        ],
+        buttonText: '立即免費獲取 PDF 檢視表',
+        privacyNote: '我們尊重您的私隱，絕不發送垃圾訊息。本資料僅供市場教育及架構參考用途。',
+        invalidEmail: '請輸入有效的電子郵箱地址（例如 name@example.com）。',
+        successTitle: '已為您準備好《4大核心 × 8大買方檢視清單》！',
+        successBody: '系統已自動開始下載 PDF；您亦可直接開啟「三語對照 A4 列印版」線上檢視或另存完整 PDF：',
+        manualDownload: '手動下載 PDF 檢視表',
+        openPrintableGuide: '開啟三語對照 A4 列印版',
       },
       comments: {
         eyebrow: 'Reader Discussion・讀者交流區',
@@ -598,17 +616,28 @@ export const COPY: Record<Lang, SiteCopy> = {
         ],
       },
       leadMagnet: {
-        eyebrow: 'Free Educational Guide・免费教学手册',
-        title: '免费领取《买方宏观防御与外汇对冲实战懒人包 PDF》',
+        eyebrow: '免费机构级实战工具 ｜ FREE EXECUTIVE GUIDE',
+        title: '下载《JC 财策室：4大核心投资理念 × 8大买方检视清单》完整版 PDF',
         subtitle:
-          '浓缩 20 年实业进出口现金流与买方多资产配置心法：拆解 5 大市场风险指标、FX Forward 对冲纪律与高息周期三层防御框架（纯财经教育分享，绝无产品推销）。',
-        placeholder: '请输入您的电子邮箱 (Email)',
-        buttonText: '立即领取',
-        privacyNote: '仅用于发送宏观笔记与教育资源，绝不滥发垃圾邮件，随时可取消订阅。',
+          '汇整超过 20 年一线买方实战与上市集团家族办公室经验，将“宏观趋势、资本结构、周期布局、买方风控”转化为可直接执行的 8 项资产自我体检指标（附繁体中文、简体中文及英文三语对照版，适合打印保存或与家族顾问讨论使用）。',
+        nameLabel: '称呼（选填）',
+        namePlaceholder: '陈先生 / Mr. Chan',
+        emailLabel: '电子邮箱（必填）',
+        placeholder: 'name@example.com',
+        interestLabel: '关注领域（选填）',
+        interestPlaceholder: '请选择您最关注的主题',
+        interestOptions: [
+          '宏观趋势与多元资产配置',
+          '一级半市场与企业融资方案',
+          '跨境财富架构与家族传承',
+        ],
+        buttonText: '立即免费获取 PDF 检视表',
+        privacyNote: '我们尊重您的隐私，绝不发送垃圾信息。本资料仅供市场教育及架构参考用途。',
         invalidEmail: '请输入有效的电子邮箱地址（例如 name@example.com）。',
-        successTitle: '已为您准备好《实战懒人包 PDF》！',
-        successBody: '系统已自动开始下载，如浏览器未自动弹出下载窗口，请点击下方按钮手动下载：',
-        manualDownload: '手动下载 PDF 懒人包',
+        successTitle: '已为您准备好《4大核心 × 8大买方检视清单》！',
+        successBody: '系统已自动开始下载 PDF；您也可直接打开“三语对照 A4 打印版”在线浏览或另存完整 PDF：',
+        manualDownload: '手动下载 PDF 检视表',
+        openPrintableGuide: '打开三语对照 A4 打印版',
       },
       comments: {
         eyebrow: 'Reader Discussion・读者交流区',
@@ -855,17 +884,28 @@ export const COPY: Record<Lang, SiteCopy> = {
         ],
       },
       leadMagnet: {
-        eyebrow: 'Free Educational Guide',
-        title: 'Get the Free Buy-Side Macro Defense & FX Hedging Playbook (PDF)',
+        eyebrow: 'FREE EXECUTIVE GUIDE ｜ 免費機構級實戰工具',
+        title: 'Download the Complete JC Invest Talks: 4 Core Pillars × 8 Buy-Side Investment Checklist (PDF)',
         subtitle:
-          'Distilling 20+ years of real-economy treasury cash flow and buy-side multi-asset defense: 5-pillar risk scoring, FX Forward discipline, and high-rate barbell frameworks (pure education, zero product pitches).',
-        placeholder: 'Enter your email address',
-        buttonText: 'Download Free PDF',
-        privacyNote: 'Educational macro notes only. Zero spam, unsubscribe anytime.',
+          'Distilled from 20+ years of direct buy-side experience and Hong Kong-listed group family office practice. Translate Macro Trends, Capital Structure, Cycle Positioning, and Buy-Side Risk Control into an actionable 8-point portfolio audit tool (includes Traditional Chinese, Simplified Chinese, and English versions—formatted for executive printing and advisory discussions).',
+        nameLabel: 'Name / Title (Optional)',
+        namePlaceholder: 'Mr. Chan / 陳先生',
+        emailLabel: 'Email Address (Required)',
+        placeholder: 'name@example.com',
+        interestLabel: 'Primary Area of Interest (Optional)',
+        interestPlaceholder: 'Select your primary area of interest',
+        interestOptions: [
+          'Macro & Multi-Asset Allocation',
+          '1.5-Market (Pre-IPO) & Corporate Finance',
+          'Cross-Border Wealth & Succession',
+        ],
+        buttonText: 'Get Complimentary PDF Checklist',
+        privacyNote: 'We respect your privacy and never spam. Provided strictly for general educational and structural reference.',
         invalidEmail: 'Please enter a valid email address (e.g. name@example.com).',
-        successTitle: 'Your Playbook PDF Is Ready!',
-        successBody: 'Your download should begin automatically. If not, use the direct button below:',
+        successTitle: 'Your Executive Checklist PDF Is Ready!',
+        successBody: 'Your PDF download has started automatically. You can also open the full trilingual A4 printable edition below:',
         manualDownload: 'Download PDF Manually',
+        openPrintableGuide: 'Open Trilingual A4 Printable Edition',
       },
       comments: {
         eyebrow: 'Reader Discussion',

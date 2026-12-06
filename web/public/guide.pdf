@@ -6,45 +6,103 @@ endobj
 << /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 695 >>
+<< /Length 4693 >>
 stream
+0.17 0.11 0.07 rg 48 690 516 80 re f
+0.77 0.61 0.28 rg 48 688 516 2 re f
 BT
-/F1 20 Tf
-72 720 Td
-(JC Invest Talks) Tj
-/F1 14 Tf
-0 -28 Td
-(Buy-Side Macro Defense & FX Forward Hedging Playbook) Tj
-/F1 11 Tf
-0 -32 Td
-(1. Daily Market Risk Indicator: 5 Pillars - VIX, US 10Y/Spread, HYG/LQD, DXY & Gold, S&P 500 Trend.) Tj
-0 -20 Td
-(2. FX Forward Treasury Discipline: Lock cash-flow certainty rather than speculating on FX direction.) Tj
-0 -20 Td
-(3. High-Rate Barbell Defense: Liquidity buffer, cross-cycle income assets, and tail-risk hedges.) Tj
-0 -36 Td
-(Disclaimer: Educational market observation and general financial knowledge sharing only.) Tj
-0 -16 Td
-(Not investment, legal, or tax advice, nor an offer or solicitation to buy or sell any financial product.) Tj
+0.90 0.78 0.55 rg
+/F2 11 Tf 1 0 0 1 56 755 Tm (JC INVEST TALKS  |  EXECUTIVE CHECKLIST SERIES #01) Tj
+0.98 0.96 0.94 rg
+/F2 17 Tf 1 0 0 1 56 732 Tm (4 Core Pillars x 8 Buy-Side Investment Checklist) Tj
+0.87 0.80 0.71 rg
+/F1 9 Tf 1 0 0 1 56 714 Tm (Jacky Chan | Associate Director, Listed Group Family Office | SFC Licensed | 20+ Yrs Exp | B.S. Finance, Boston Univ.) Tj
+0.87 0.80 0.71 rg
+/F1 8 Tf 1 0 0 1 56 699 Tm (Trilingual Printable A4 Edition \(Traditional / Simplified Chinese / English\): https://jc-invest-talks-eight.vercel.app/guide) Tj
+0.65 0.49 0.18 rg
+/F2 11 Tf 1 0 0 1 56 670 Tm (PILLAR 01: MACRO TRENDS - See the Big Picture, Move with the Trend) Tj
+0.14 0.09 0.05 rg
+/F2 9 Tf 1 0 0 1 56 654 Tm ([ ] 01. Rates & Liquidity Alignment) Tj
+0.14 0.09 0.05 rg
+/F1 8.5 Tf 1 0 0 1 56 641 Tm (    Audit US 10Y Treasury yields, 10Y-2Y Yield Spread, and global liquidity regimes so portfolio duration moves with the tide.) Tj
+0.14 0.09 0.05 rg
+/F2 9 Tf 1 0 0 1 56 624 Tm ([ ] 02. Capital Flow & Geo-Economic Scan) Tj
+0.14 0.09 0.05 rg
+/F1 8.5 Tf 1 0 0 1 56 611 Tm (    Track DXY, Gold, USD/CNH, and cross-asset breadth to separate daily headline noise from institutional positioning.) Tj
+0.65 0.49 0.18 rg
+/F2 11 Tf 1 0 0 1 56 582 Tm (PILLAR 02: CAPITAL STRUCTURE - Optimize Structure, Build the Moat) Tj
+0.14 0.09 0.05 rg
+/F2 9 Tf 1 0 0 1 56 566 Tm ([ ] 03. Holding Architecture & Asset Shielding) Tj
+0.14 0.09 0.05 rg
+/F1 8.5 Tf 1 0 0 1 56 553 Tm (    Review personal vs. corporate vs. cross-border family trust ownership for asset shielding, compliance, and succession.) Tj
+0.14 0.09 0.05 rg
+/F2 9 Tf 1 0 0 1 56 536 Tm ([ ] 04. Capital Efficiency & 1.5-Market Access) Tj
+0.14 0.09 0.05 rg
+/F1 8.5 Tf 1 0 0 1 56 523 Tm (    Evaluate funding cost vs. net carry, and scrutinize risk-adjusted terms on Pre-IPO, cornerstone, and corporate financing.) Tj
+0.65 0.49 0.18 rg
+/F2 11 Tf 1 0 0 1 56 494 Tm (PILLAR 03: CYCLE POSITIONING - Respect the Cycle, Pivot with Precision) Tj
+0.14 0.09 0.05 rg
+/F2 9 Tf 1 0 0 1 56 478 Tm ([ ] 05. Economic & Debt-Cycle Diagnosis) Tj
+0.14 0.09 0.05 rg
+/F1 8.5 Tf 1 0 0 1 56 465 Tm (    Identify expansion, overheating, contraction, or recovery phases; never apply low-rate habits to a high-rate contraction.) Tj
+0.14 0.09 0.05 rg
+/F2 9 Tf 1 0 0 1 56 448 Tm ([ ] 06. Multi-Asset Rebalancing Discipline) Tj
+0.14 0.09 0.05 rg
+/F1 8.5 Tf 1 0 0 1 56 435 Tm (    Rebalance weights across equities, credit, real estate/REITs, alternatives, and liquidity buffers systematically.) Tj
+0.65 0.49 0.18 rg
+/F2 11 Tf 1 0 0 1 56 406 Tm (PILLAR 04: BUY-SIDE RISK - Assess the Risk, Protect the Downside) Tj
+0.14 0.09 0.05 rg
+/F2 9 Tf 1 0 0 1 56 390 Tm ([ ] 07. Downside & Liquidity-Discount Stress Test) Tj
+0.14 0.09 0.05 rg
+/F1 8.5 Tf 1 0 0 1 56 377 Tm (    Price worst-case drawdowns, stressed exit discounts, and margin thresholds before entry to protect cash-flow floors.) Tj
+0.14 0.09 0.05 rg
+/F2 9 Tf 1 0 0 1 56 360 Tm ([ ] 08. Counterparty Credit & FX Hedging Discipline) Tj
+0.14 0.09 0.05 rg
+/F1 8.5 Tf 1 0 0 1 56 347 Tm (    Verify custodian, issuer, and counterparty credit quality; apply layered FX Forward & options hedging on FX mismatches.) Tj
+0.14 0.09 0.05 rg
+/F2 9 Tf 1 0 0 1 56 314 Tm (EXECUTIVE AUDIT NOTES / STATUS:) Tj
+0.14 0.09 0.05 rg
+/F1 9 Tf 1 0 0 1 56 294 Tm (________________________________________________________________________________________________) Tj
+0.14 0.09 0.05 rg
+/F1 9 Tf 1 0 0 1 56 272 Tm (________________________________________________________________________________________________) Tj
+0.14 0.09 0.05 rg
+/F1 9 Tf 1 0 0 1 56 250 Tm (________________________________________________________________________________________________) Tj
+0.14 0.09 0.05 rg
+/F2 8 Tf 1 0 0 1 56 128 Tm (DISCLAIMER:) Tj
+0.14 0.09 0.05 rg
+/F1 7.5 Tf 1 0 0 1 56 116 Tm (The information on this website, page, or channel is provided for general reference and market education purposes only.) Tj
+0.14 0.09 0.05 rg
+/F1 7.5 Tf 1 0 0 1 56 105 Tm (It does not constitute legal, tax, or investment advice, nor does it constitute an invitation, offer, recommendation, or) Tj
+0.14 0.09 0.05 rg
+/F1 7.5 Tf 1 0 0 1 56 94 Tm (solicitation to any person to acquire, purchase, or subscribe for any securities mentioned herein. Past performance is) Tj
+0.14 0.09 0.05 rg
+/F1 7.5 Tf 1 0 0 1 56 83 Tm (not indicative of future results. Investing involves risk; please consult an independent professional advisor before) Tj
+0.14 0.09 0.05 rg
+/F1 7.5 Tf 1 0 0 1 56 72 Tm (making any financial or structuring decisions.) Tj
 ET
+
 endstream
 endobj
 5 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
 xref
-0 6
+0 7
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
 0000000115 00000 n 
-0000000241 00000 n 
-0000000987 00000 n 
+0000000251 00000 n 
+0000004996 00000 n 
+0000005066 00000 n 
 trailer
-<< /Size 6 /Root 1 0 R >>
+<< /Size 7 /Root 1 0 R >>
 startxref
-1057
+5141
 %%EOF

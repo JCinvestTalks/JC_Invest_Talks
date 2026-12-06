@@ -1,0 +1,433 @@
+---
+import { COPY } from '../lib/i18n';
+
+interface PillarChecklist {
+  code: string;
+  title: string;
+  motto: string;
+  checks: Array<{ num: string; heading: string; detail: string }>;
+}
+
+interface Edition {
+  id: string;
+  badge: string;
+  brandTitle: string;
+  seriesLabel: string;
+  docTitle: string;
+  docSubtitle: string;
+  founderLine: string;
+  notesLabel: string;
+  pillars: PillarChecklist[];
+  disclaimer: string;
+}
+
+const editions: Edition[] = [
+  {
+    id: 'zh-hk',
+    badge: '繁體中文版',
+    brandTitle: 'JC 財策室 ｜ JC Invest Talks',
+    seriesLabel: 'EXECUTIVE CHECKLIST SERIES #01',
+    docTitle: '4大核心投資理念 × 8大買方檢視清單',
+    docSubtitle: '投資理念：4核心8大招 — 資產自我體檢與家族顧問討論實戰表',
+    founderLine: '陳紀俊 (Jacky Chan)｜上市集團家辦-聯席董事・證監會持牌專業人士・20+ 年金融投資經驗・美國波士頓大學（金融學）',
+    notesLabel: '檢視紀錄 / 狀態 (Notes / Status)',
+    disclaimer: COPY['zh-hk'].disclaimer,
+    pillars: [
+      {
+        code: 'PILLAR 01',
+        title: '宏觀趨勢',
+        motto: '看清大局，順勢而為',
+        checks: [
+          {
+            num: '01',
+            heading: '利率與流動性方向校準',
+            detail: '檢視美債 10 年息率、10Y-2Y 收益率曲線與全球央行流動性週期，確認組合久期與大勢一致，而非逆勢硬扛。',
+          },
+          {
+            num: '02',
+            heading: '資金流向與地緣格局掃描',
+            detail: '追蹤美元指數 (DXY)、黃金、離岸人民幣與跨市場成交承接力，區分短期噪音與中長期機構資金部署方向。',
+          },
+        ],
+      },
+      {
+        code: 'PILLAR 02',
+        title: '資本結構',
+        motto: '優化架構，構築護城河',
+        checks: [
+          {
+            num: '03',
+            heading: '持有架構與資產隔離檢視',
+            detail: '評估核心資產以個人、控股公司還是跨境家族信託持有，確保資產隔離、稅務合規與跨世代傳承效率。',
+          },
+          {
+            num: '04',
+            heading: '資本效率與一級半市場佈局',
+            detail: '檢視融資成本與資產回報之正負利差（Carry），並評估一級半市場（Pre-IPO、基石投資）或企業融資方案的風險回報比。',
+          },
+        ],
+      },
+      {
+        code: 'PILLAR 03',
+        title: '週期佈局',
+        motto: '敬畏週期，精準切換',
+        checks: [
+          {
+            num: '05',
+            heading: '經濟與債務週期定位',
+            detail: '辨識當前處於擴張、過熱、收縮或復甦階段，避免用低息擴張期的進攻慣性去應對高息收縮期的估值考驗。',
+          },
+          {
+            num: '06',
+            heading: '多資產動態再平衡紀律',
+            detail: '定期檢視股權、債權、實物物業／REITs、另類資產與現金流儲備比例，於極端情緒時按紀律切換而非追高殺低。',
+          },
+        ],
+      },
+      {
+        code: 'PILLAR 04',
+        title: '買方風控',
+        motto: '評估風險，守住底線',
+        checks: [
+          {
+            num: '07',
+            heading: '下行風險與流動性折讓壓力測試',
+            detail: '決策前先計算最壞情境下的最大回撤、極端市況流動性折讓與強制平倉線，確保生活與企業現金流底線無虞。',
+          },
+          {
+            num: '08',
+            heading: '對手方信用與匯率對沖紀律',
+            detail: '核查託管機構、發行人及交易對手信用風險；針對多幣種敞口落實分層 FX Forward 外匯遠期與期權對沖紀律。',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'zh-cn',
+    badge: '简体中文版',
+    brandTitle: 'JC 财策室 ｜ JC Invest Talks',
+    seriesLabel: 'EXECUTIVE CHECKLIST SERIES #01',
+    docTitle: '4大核心投资理念 × 8大买方检视清单',
+    docSubtitle: '投资理念：4核心8大招 — 资产自我体检与家族顾问讨论实战表',
+    founderLine: '陈纪俊 (Jacky Chan)｜上市集团家办-联席董事・证监会持牌专业人士・20+ 年金融投资经验・美国波士顿大学（金融学）',
+    notesLabel: '检视记录 / 状态 (Notes / Status)',
+    disclaimer: COPY['zh-cn'].disclaimer,
+    pillars: [
+      {
+        code: 'PILLAR 01',
+        title: '宏观趋势',
+        motto: '看清大局，顺势而为',
+        checks: [
+          {
+            num: '01',
+            heading: '利率与流动性方向校准',
+            detail: '检视美债 10 年收益率、10Y-2Y 收益率曲线与全球央行流动性周期，确认组合久期与大势一致，而非逆势硬扛。',
+          },
+          {
+            num: '02',
+            heading: '资金流向与地缘格局扫描',
+            detail: '追踪美元指数 (DXY)、黄金、离岸人民币与跨市场成交承接力，区分短期噪音与中长期机构资金部署方向。',
+          },
+        ],
+      },
+      {
+        code: 'PILLAR 02',
+        title: '资本结构',
+        motto: '优化架构，构筑护城河',
+        checks: [
+          {
+            num: '03',
+            heading: '持有架构与资产隔离检视',
+            detail: '评估核心资产以个人、控股公司还是跨境家族信托持有，确保资产隔离、税务合规与跨世代传承效率。',
+          },
+          {
+            num: '04',
+            heading: '资本效率与一级半市场布局',
+            detail: '检视融资成本与资产回报之正负利差（Carry），并评估一级半市场（Pre-IPO、基石投资）或企业融资方案的风险回报比。',
+          },
+        ],
+      },
+      {
+        code: 'PILLAR 03',
+        title: '周期布局',
+        motto: '敬畏周期，精准切换',
+        checks: [
+          {
+            num: '05',
+            heading: '经济与债务周期定位',
+            detail: '辨识当前处于扩张、过热、收缩或复苏阶段，避免用低息扩张期的进攻惯性去应对高息收缩期的估值考验。',
+          },
+          {
+            num: '06',
+            heading: '多资产动态再平衡纪律',
+            detail: '定期检视股权、债权、实物物业／REITs、另类资产与现金流储备比例，于极端情绪时按纪律切换而非追高杀低。',
+          },
+        ],
+      },
+      {
+        code: 'PILLAR 04',
+        title: '买方风控',
+        motto: '评估风险，守住底线',
+        checks: [
+          {
+            num: '07',
+            heading: '下行风险与流动性折让压力测试',
+            detail: '决策前先计算最坏情境下的最大回撤、极端市况流动性折让与强制平仓线，确保生活与企业现金流底线无虞。',
+          },
+          {
+            num: '08',
+            heading: '对手方信用与汇率对冲纪律',
+            detail: '核查托管机构、发行人及交易对手信用风险；针对多币种敞口落实分层 FX Forward 外汇远期与期权对冲纪律。',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'en',
+    badge: 'English Edition',
+    brandTitle: 'JC Invest Talks ｜ JC 財策室',
+    seriesLabel: 'EXECUTIVE CHECKLIST SERIES #01',
+    docTitle: '4 Core Pillars × 8 Buy-Side Investment Checklist',
+    docSubtitle: 'Executive Portfolio Self-Audit & Family-Office Advisory Worksheet',
+    founderLine: 'Jacky Chan (陳紀俊) · Associate Director, Listed Group Family Office · SFC Licensed · 20+ Yrs Experience · B.S. Finance, Boston University',
+    notesLabel: 'Notes / Status',
+    disclaimer: COPY.en.disclaimer,
+    pillars: [
+      {
+        code: 'PILLAR 01',
+        title: 'Macro Trends',
+        motto: 'See the Big Picture, Move with the Trend',
+        checks: [
+          {
+            num: '01',
+            heading: 'Rates & Liquidity Alignment',
+            detail: 'Audit US 10Y Treasury yields, 10Y-2Y Yield Spread, and global central-bank liquidity regimes so portfolio duration moves with the tide.',
+          },
+          {
+            num: '02',
+            heading: 'Capital Flow & Geo-Economic Scan',
+            detail: 'Track DXY, Gold, USD/CNH, and cross-asset market breadth to separate daily headline noise from durable institutional positioning.',
+          },
+        ],
+      },
+      {
+        code: 'PILLAR 02',
+        title: 'Capital Structure',
+        motto: 'Optimize Structure, Build the Moat',
+        checks: [
+          {
+            num: '03',
+            heading: 'Holding Architecture & Asset Shielding',
+            detail: 'Review personal vs. corporate vs. cross-border family trust ownership to reinforce asset shielding, tax compliance, and succession readiness.',
+          },
+          {
+            num: '04',
+            heading: 'Capital Efficiency & 1.5-Market Access',
+            detail: 'Evaluate funding cost vs. net asset carry, and scrutinize risk-adjusted terms on Pre-IPO, cornerstone placements, and corporate financing.',
+          },
+        ],
+      },
+      {
+        code: 'PILLAR 03',
+        title: 'Cycle Positioning',
+        motto: 'Respect the Cycle, Pivot with Precision',
+        checks: [
+          {
+            num: '05',
+            heading: 'Economic & Debt-Cycle Diagnosis',
+            detail: 'Identify whether markets sit in expansion, overheating, contraction, or recovery—never apply low-rate habits to a high-rate contraction.',
+          },
+          {
+            num: '06',
+            heading: 'Multi-Asset Rebalancing Discipline',
+            detail: 'Rebalance weights across equities, credit, real estate/REITs, alternatives, and liquidity buffers systematically rather than chasing momentum.',
+          },
+        ],
+      },
+      {
+        code: 'PILLAR 04',
+        title: 'Buy-Side Risk',
+        motto: 'Assess the Risk, Protect the Downside',
+        checks: [
+          {
+            num: '07',
+            heading: 'Downside & Liquidity-Discount Stress Test',
+            detail: 'Price worst-case drawdowns, stressed exit discounts, and margin thresholds before entry so household and enterprise cash flow stay protected.',
+          },
+          {
+            num: '08',
+            heading: 'Counterparty Credit & FX Hedging Discipline',
+            detail: 'Verify custodian, issuer, and counterparty credit quality; apply layered FX Forward and options hedging against multi-currency mismatches.',
+          },
+        ],
+      },
+    ],
+  },
+];
+---
+
+<!doctype html>
+<html lang="zh-Hant-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JC 財策室 ｜ 4大核心投資理念 × 8大買方檢視清單（三語列印版）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-paper text-ink font-sans antialiased">
+    <!-- Screen-only Action Toolbar -->
+    <div class="no-print sticky top-0 z-40 bg-espresso-900 text-sand-50 border-b border-gold-500/40 shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <a href="/" class="text-xs text-sand-200 hover:text-gold-300 transition-colors">
+            &larr; 返回 JC Invest Talks
+          </a>
+          <span class="text-gold-500/50">|</span>
+          <span class="text-xs font-mono text-gold-300">EXECUTIVE CHECKLIST SERIES #01</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a
+            href="/guide.pdf"
+            download="JC-Invest-Talks-4-Pillars-8-Checklist.pdf"
+            class="px-3 py-1.5 rounded border border-gold-500/50 bg-espresso-800 hover:bg-espresso-700 text-gold-300 text-xs font-medium transition-colors"
+          >
+            下載精簡版 PDF &darr;
+          </a>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-4 py-1.5 rounded bg-gold-500 hover:bg-gold-400 text-espresso-950 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          >
+            列印 / 儲存為三語完整版 PDF (Print / Save as PDF)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Printable A4 Sheets (繁中 / 简中 / EN) -->
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-10 print:p-0 print:max-w-none print:space-y-0">
+      {editions.map((ed, idx) => (
+        <article
+          id={ed.id}
+          class:list={[
+            'a4-sheet bg-surface border border-sand-200 rounded-lg shadow-sm overflow-hidden print:border-0 print:rounded-none print:shadow-none',
+            idx === 0 ? '' : 'print-page-break',
+          ]}
+        >
+          <!-- Executive Masthead -->
+          <header class="bg-espresso-900 text-sand-50 px-6 py-5 border-b-2 border-gold-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono tracking-wider text-gold-300 uppercase">
+                <span>{ed.seriesLabel}</span>
+                <span>·</span>
+                <span class="px-1.5 py-0.5 rounded bg-espresso-800 border border-gold-500/40">{ed.badge}</span>
+              </div>
+              <div class="text-xs text-sand-200 font-medium">{ed.brandTitle}</div>
+              <h1 class="font-serif font-bold text-xl sm:text-2xl text-sand-50 leading-tight">
+                {ed.docTitle}
+              </h1>
+              <p class="text-xs text-gold-300/90">{ed.docSubtitle}</p>
+            </div>
+            <img
+              src="/jacky-portrait.jpg?v=2"
+              alt="Jacky Chan"
+              class="w-16 h-16 rounded-full object-cover object-center border-2 border-gold-500/80 shrink-0"
+            />
+          </header>
+
+          <!-- Founder Credentials Strip -->
+          <div class="px-6 py-2.5 bg-sand-100/80 border-b border-sand-200 text-[11px] text-espresso-800 font-medium">
+            {ed.founderLine}
+          </div>
+
+          <!-- 2x2 Four-Pillar Matrix -->
+          <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5 print:grid-cols-2 print:gap-4 print:p-5">
+            {ed.pillars.map((pillar) => (
+              <section class="bg-sand-50/70 border border-sand-200 border-t-2 border-t-gold-500 rounded-md p-4 flex flex-col justify-between space-y-3">
+                <div class="space-y-3">
+                  <div class="border-b border-sand-200 pb-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10px] font-mono font-semibold tracking-wider text-gold-600 uppercase">
+                        {pillar.code}
+                      </span>
+                      <span class="text-xs font-serif font-bold text-espresso-900">
+                        {pillar.title}
+                      </span>
+                    </div>
+                    <div class="text-xs font-medium text-espresso-700 mt-0.5">
+                      {pillar.motto}
+                    </div>
+                  </div>
+
+                  <div class="space-y-3">
+                    {pillar.checks.map((chk) => (
+                      <div class="flex items-start gap-2.5">
+                        <span
+                          class="mt-0.5 inline-flex items-center justify-center w-4 h-4 rounded-sm border border-espresso-700 bg-surface text-[10px] font-mono text-espresso-900 shrink-0"
+                          aria-hidden="true"
+                        >
+                          □
+                        </span>
+                        <div class="space-y-0.5">
+                          <div class="text-xs font-bold text-ink">
+                            <span class="font-mono text-gold-600 mr-1">{chk.num}.</span>
+                            {chk.heading}
+                          </div>
+                          <p class="text-[11px] text-sand-700 leading-relaxed">
+                            {chk.detail}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <!-- Ruled Notes / Status Area -->
+                <div class="pt-2 border-t border-dashed border-sand-300">
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-sand-600 mb-1.5">
+                    {ed.notesLabel}
+                  </div>
+                  <div class="h-5 border-b border-sand-300/90"></div>
+                </div>
+              </section>
+            ))}
+          </div>
+
+          <!-- Official SFC Disclaimer Footer -->
+          <footer class="px-6 py-3.5 bg-sand-50 border-t border-sand-200 text-[10px] text-sand-700 leading-relaxed">
+            {ed.disclaimer}
+          </footer>
+        </article>
+      ))}
+    </main>
+
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      @media print {
+        body {
+          background: #ffffff !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .no-print {
+          display: none !important;
+        }
+        .print-page-break {
+          break-before: page;
+          page-break-before: always;
+        }
+      }
+    </style>
+  </body>
+</html>
