@@ -8,7 +8,7 @@
   - 保留核心英文金融专业术语（如 `Risk-on / Risk-off`、`Yield Spread`、`FX Hedging`、`VIX`、`DXY`、`USD/CNH`）。
 - **當 `target_lang == "en"`（English — Institutional Buy-Side Pre-Market Brief）**：
   - Use crisp, restrained institutional buy-side English suitable for family offices, business owners, and cross-asset allocators.
-  - Keep the 3-section structure (`Overnight Market Recap`, `Key Macro Events Today`, `Buy-Side & Real-Economy Risk Lens`) clear and scannable.
+  - Keep the 3-section structure (`Overnight Market Recap`, `Key Macro Events Today`, `Buy-Side Risk Control Perspective`) clear and scannable (and for `zh-cn`, use `## 三、买方风控视角解读`).
 
 ## 嚴格保留規則（零容忍紅線）
 1. **YAML Frontmatter 欄位結構 100% 保留**：
