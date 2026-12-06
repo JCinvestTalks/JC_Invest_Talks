@@ -8,12 +8,22 @@ from typing import Any, Literal
 from pipeline import settings
 from pipeline.llm_client import generate_text
 
-ContentType = Literal["premarket_brief", "fb_post", "article"]
+ContentType = Literal[
+    "premarket_brief",
+    "fb_post",
+    "article",
+    "daily_focus_stocks",
+    "global_news_brief",
+    "sunday_recap",
+]
 
 PROMPT_MAP: dict[ContentType, str] = {
     "premarket_brief": "writer_brief.md",
     "fb_post": "writer_fb.md",
     "article": "writer_article.md",
+    "daily_focus_stocks": "writer_focus_stocks.md",
+    "global_news_brief": "writer_global_news.md",
+    "sunday_recap": "writer_sunday_recap.md",
 }
 
 
@@ -49,6 +59,8 @@ class WriterAgent:
         *,
         session: str = "pre_hk",
         risk_history: list[dict[str, Any]] | None = None,
+        focus_stocks: dict[str, Any] | None = None,
+        daily_news: dict[str, Any] | None = None,
         topic_hint: str | None = None,
         revision_feedback: list[str] | None = None,
         previous_draft: str | None = None,
@@ -62,6 +74,10 @@ class WriterAgent:
         }
         if risk_history:
             payload["risk_history_last_7d"] = risk_history[-7:]
+        if focus_stocks:
+            payload["focus_stocks"] = focus_stocks
+        if daily_news:
+            payload["daily_news"] = daily_news
         if topic_hint:
             payload["topic_hint"] = topic_hint
 
@@ -94,6 +110,8 @@ class WriterAgent:
         *,
         session: str = "pre_hk",
         risk_history: list[dict[str, Any]] | None = None,
+        focus_stocks: dict[str, Any] | None = None,
+        daily_news: dict[str, Any] | None = None,
         topic_hint: str | None = None,
         revision_feedback: list[str] | None = None,
         previous_draft: str | None = None,
@@ -106,6 +124,8 @@ class WriterAgent:
             risk_indicator,
             session=session,
             risk_history=risk_history,
+            focus_stocks=focus_stocks,
+            daily_news=daily_news,
             topic_hint=topic_hint,
             revision_feedback=revision_feedback,
             previous_draft=previous_draft,

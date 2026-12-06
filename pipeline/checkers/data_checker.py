@@ -264,6 +264,22 @@ def _load_risk_history(
         return []
     return []
 
+
+def _load_focus_stocks(focus_stocks_path: Optional[Path] = None) -> List[Dict[str, Any]]:
+    """Load stock records from data/focus_stocks.json if present."""
+    if focus_stocks_path is None:
+        focus_stocks_path = Path(__file__).resolve().parents[2] / "data" / "focus_stocks.json"
+    if not focus_stocks_path.exists():
+        return []
+    try:
+        raw = json.loads(focus_stocks_path.read_text(encoding="utf-8"))
+        stocks = raw.get("stocks", []) if isinstance(raw, dict) else []
+        if isinstance(stocks, list):
+            return [s for s in stocks if isinstance(s, dict)]
+    except Exception:
+        return []
+    return []
+
 # Non-market numbers allowed in narrative text (e.g. "20年", "50天線", "200天線", "S&P 500")
 _ALLOWLIST_CONTEXT_RE = re.compile(
     r"(?:(?:50|200)\s*(?:天線|日線|日均線|天均線|DMA|MA)|"
@@ -288,6 +304,8 @@ def _build_ground_truth(
     config_path: Optional[Path] = None,
     risk_history: Optional[List[Dict[str, Any]]] = None,
     history_path: Optional[Path] = None,
+    focus_stocks: Optional[List[Dict[str, Any]]] = None,
+    focus_stocks_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Build exact-match numeric pools and alias-to-asset bindings from JSON ground truth."""
     allowed_pcts_signed: Set[float] = set()
@@ -408,6 +426,20 @@ def _build_ground_truth(
                     for bound_asset in _PILLAR_ASSET_BINDINGS.get(str(pid), ()):
                         _add_asset_val(bound_asset, "price", fv)
 
+    # Focus 20 stocks ground truth (data/focus_stocks.json) for daily_focus_stocks posts
+    stock_entries = _load_focus_stocks(focus_stocks_path=focus_stocks_path) if focus_stocks is None else focus_stocks
+    for st in stock_entries:
+        if not isinstance(st, dict):
+            continue
+        for key in ("latest_close", "prev_close", "daily_chg_abs"):
+            val = st.get(key)
+            if isinstance(val, (int, float)):
+                allowed_prices.add(_norm_num(float(val)))
+                allowed_prices.add(_norm_num(abs(float(val))))
+        pct_val = st.get("daily_chg_pct")
+        if isinstance(pct_val, (int, float)):
+            allowed_pcts_signed.add(_norm_num(float(pct_val)))
+
     # Sort aliases longest-first for reliable matching
     alias_to_asset.sort(key=lambda pair: len(pair[0]), reverse=True)
 
@@ -444,6 +476,8 @@ def validate_stage_b(
     config_path: Optional[Path] = None,
     risk_history: Optional[List[Dict[str, Any]]] = None,
     history_path: Optional[Path] = None,
+    focus_stocks: Optional[List[Dict[str, Any]]] = None,
+    focus_stocks_path: Optional[Path] = None,
 ) -> CheckerResult:
     """Regex-verify every market number, %, bps, and Risk Indicator score/zone in draft_text."""
     errors: List[str] = []
@@ -454,6 +488,8 @@ def validate_stage_b(
         config_path=config_path,
         risk_history=risk_history,
         history_path=history_path,
+        focus_stocks=focus_stocks,
+        focus_stocks_path=focus_stocks_path,
     )
 
     body = draft_text

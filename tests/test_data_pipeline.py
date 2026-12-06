@@ -272,3 +272,17 @@ def test_stage_b_negative_cues_chinese_and_english_and_sign_enforcement() -> Non
     res_inv = validate_stage_b(bad_invented, custom_snap, risk)
     assert not res_inv.passed
     assert any("8.88%" in e and "excerpt:" in e for e in res_inv.errors)
+
+
+def test_stage_b_allows_focus_stocks_json_and_rejects_invented_stock_price() -> None:
+    snap, risk = _load_seeds()
+    good_focus = (
+        "AI / 半導體板塊：輝達 (NVDA) 收報 146.80 美元（+1.80%，升 2.60）；"
+        "騰訊控股 (0700.HK) 收報 418.60 港元（-0.62%，跌 2.60）。"
+    )
+    assert validate_stage_b(good_focus, snap, risk).passed
+
+    bad_focus = "輝達 (NVDA) 收報 999.99 美元（+1.80%）。"
+    res_bad = validate_stage_b(bad_focus, snap, risk)
+    assert not res_bad.passed
+    assert any("999.99" in e for e in res_bad.errors)

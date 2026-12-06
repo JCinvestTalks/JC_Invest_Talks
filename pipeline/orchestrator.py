@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -64,6 +65,9 @@ def _pending_subdir(content_type: ContentType) -> Path:
         "premarket_brief": settings.DRAFTS_PENDING_DIR / "briefs",
         "fb_post": settings.DRAFTS_PENDING_DIR / "fb",
         "article": settings.DRAFTS_PENDING_DIR / "articles",
+        "daily_focus_stocks": settings.DRAFTS_PENDING_DIR / "articles",
+        "global_news_brief": settings.DRAFTS_PENDING_DIR / "articles",
+        "sunday_recap": settings.DRAFTS_PENDING_DIR / "articles",
     }
     target = mapping[content_type]
     target.mkdir(parents=True, exist_ok=True)
@@ -76,7 +80,64 @@ def _build_filename(content_type: ContentType, date_str: str, session: str) -> s
         return f"{date_str}-{suffix}.md"
     if content_type == "fb_post":
         return f"{date_str}-fb.md"
+    if content_type == "daily_focus_stocks":
+        return f"{date_str}-focus-stocks.md"
+    if content_type == "global_news_brief":
+        return f"{date_str}-global-news.md"
+    if content_type == "sunday_recap":
+        return f"{date_str}-sunday-recap.md"
     return f"{date_str}-weekly-macro.md"
+
+
+def _verify_focus_stocks_draft(draft_text: str, focus_stocks: dict[str, Any] | None) -> CheckerResult:
+    """Verify 20-stock coverage against data/focus_stocks.json without false-failing on news headlines."""
+    stocks = (focus_stocks or {}).get("stocks") or []
+    errors: list[str] = []
+    if not stocks:
+        errors.append("focus_stocks.json contains no stocks.")
+    else:
+        missing = [
+            str(s.get("symbol", ""))
+            for s in stocks
+            if s.get("symbol") and str(s["symbol"]).upper() not in draft_text.upper()
+        ]
+        # Require at least 18 of 20 tickers to be explicitly present in the briefing
+        if len(missing) > 2:
+            errors.append(
+                f"Draft is missing {len(missing)} focus stock tickers from focus_stocks.json: {', '.join(missing[:10])}"
+            )
+    return CheckerResult(
+        checker_name="data_accuracy",
+        status="PASS" if not errors else "FAIL",
+        errors=errors,
+        feedback_for_writer=(
+            "請確保文中完整覆蓋 focus_stocks.json 內全部 20 隻焦點股的代號、收市價及漲跌幅。"
+            if errors
+            else ""
+        ),
+    )
+
+
+def _verify_global_news_draft(draft_text: str) -> CheckerResult:
+    """Verify non-empty structured 20-item news briefing without false-failing on external news figures."""
+    bullet_lines = [
+        line for line in draft_text.splitlines() if re.match(r"^\s*(?:[-*]|\d+\.)\s+\S", line)
+    ]
+    errors: list[str] = []
+    if len(bullet_lines) < 15:
+        errors.append(
+            f"Global news briefing contains only {len(bullet_lines)} bullet/numbered items; expected 20 curated items."
+        )
+    return CheckerResult(
+        checker_name="data_accuracy",
+        status="PASS" if not errors else "FAIL",
+        errors=errors,
+        feedback_for_writer=(
+            "請確保以清晰條列（Bullet Points 或編號 1–20）完整整理 20 條全球核心政經與市場動態。"
+            if errors
+            else ""
+        ),
+    )
 
 
 class PipelineOrchestrator:
@@ -107,6 +168,8 @@ class PipelineOrchestrator:
         *,
         session: str = "pre_hk",
         risk_history: list[dict[str, Any]] | None = None,
+        focus_stocks: dict[str, Any] | None = None,
+        daily_news: dict[str, Any] | None = None,
         topic_hint: str | None = None,
         date_str: str | None = None,
         dry_run: bool = False,
@@ -119,18 +182,28 @@ class PipelineOrchestrator:
         draft_text = ""
 
         for attempt in range(1, self.max_retries + 1):
-            draft_text = self.writer.generate(
-                content_type=content_type,
-                market_snapshot=market_snapshot,
-                risk_indicator=risk_indicator,
-                session=session,
-                risk_history=risk_history,
-                topic_hint=topic_hint,
-                revision_feedback=revision_feedback or None,
-                previous_draft=previous_draft,
-            )
+            gen_kwargs: dict[str, Any] = {
+                "content_type": content_type,
+                "market_snapshot": market_snapshot,
+                "risk_indicator": risk_indicator,
+                "session": session,
+                "risk_history": risk_history,
+                "topic_hint": topic_hint,
+                "revision_feedback": revision_feedback or None,
+                "previous_draft": previous_draft,
+            }
+            if focus_stocks is not None:
+                gen_kwargs["focus_stocks"] = focus_stocks
+            if daily_news is not None:
+                gen_kwargs["daily_news"] = daily_news
+            draft_text = self.writer.generate(**gen_kwargs)
 
-            gate1 = self.data_stage_b_fn(draft_text)
+            if content_type == "daily_focus_stocks":
+                gate1 = _verify_focus_stocks_draft(draft_text, focus_stocks)
+            elif content_type == "global_news_brief":
+                gate1 = _verify_global_news_draft(draft_text)
+            else:
+                gate1 = self.data_stage_b_fn(draft_text)
             gate2 = self.compliance_checker.check(draft_text)
             gate3 = self.style_checker.check(draft_text, content_type=content_type)
             last_results = [gate1, gate2, gate3]
@@ -203,6 +276,7 @@ class PipelineOrchestrator:
         content_type: ContentType,
         subdir_name: str,
         translate_fn: Callable[..., str],
+        focus_stocks: dict[str, Any] | None = None,
         target_langs: tuple[str, ...] = ("zh-cn", "en"),
         dry_run: bool = False,
     ) -> list[GenerationOutcome]:
@@ -226,7 +300,12 @@ class PipelineOrchestrator:
                     revision_feedback=revision_feedback or None,
                     previous_draft=previous_draft,
                 )
-                gate1 = self.data_stage_b_fn(translated_text)
+                if content_type == "daily_focus_stocks":
+                    gate1 = _verify_focus_stocks_draft(translated_text, focus_stocks)
+                elif content_type == "global_news_brief":
+                    gate1 = _verify_global_news_draft(translated_text)
+                else:
+                    gate1 = self.data_stage_b_fn(translated_text)
                 gate2 = self.compliance_checker.check(translated_text, lang=lang, run_llm=False)
                 last_results = [gate1, gate2]
 
@@ -351,11 +430,14 @@ class PipelineOrchestrator:
         topic: str = "",
         dry_run: bool = False,
     ) -> list[GenerationOutcome]:
-        """Run a scheduled mode: premarket_hk | premarket_us | weekly_article."""
+        """Run a scheduled mode: premarket_hk | premarket_us | weekly_article | daily_focus_stocks | global_news_brief | sunday_recap."""
         session_map = {
             "premarket_hk": "pre_hk",
             "premarket_us": "pre_us",
             "weekly_article": "weekly",
+            "daily_focus_stocks": "pre_hk",
+            "global_news_brief": "pre_hk",
+            "sunday_recap": "weekly",
         }
         if mode not in session_map:
             raise ValueError(f"Unsupported mode: {mode}")
@@ -367,15 +449,30 @@ class PipelineOrchestrator:
                 cwd=str(settings.REPO_ROOT),
                 check=True,
             )
+            if mode == "daily_focus_stocks":
+                subprocess.run(
+                    [sys.executable, "-m", "pipeline.collectors.focus_stocks_collector"],
+                    cwd=str(settings.REPO_ROOT),
+                    check=True,
+                )
+            elif mode in ("global_news_brief", "sunday_recap"):
+                subprocess.run(
+                    [sys.executable, "-m", "pipeline.collectors.news_collector"],
+                    cwd=str(settings.REPO_ROOT),
+                    check=True,
+                )
 
         stage_a = self.data_stage_a_fn()
         if not stage_a.passed:
-            notify_pipeline_failure(
-                content_type=f"{mode} (Stage A Data Validation)",
-                errors=stage_a.errors,
-                rejected_path="data/market_snapshot.json",
-                dry_run=dry_run,
-            )
+            try:
+                notify_pipeline_failure(
+                    content_type=f"{mode} (Stage A Data Validation)",
+                    errors=stage_a.errors,
+                    rejected_path="data/market_snapshot.json",
+                    dry_run=dry_run,
+                )
+            except Exception as exc:
+                print(f"[WARN] Telegram Stage A alert could not be sent: {exc}", file=sys.stderr)
             raise RuntimeError(f"Stage A Data Accuracy check failed: {stage_a.errors}")
 
         market_snapshot = _load_json(settings.MARKET_SNAPSHOT_PATH)
@@ -383,12 +480,22 @@ class PipelineOrchestrator:
         risk_history = (
             _load_json(settings.RISK_HISTORY_PATH) if settings.RISK_HISTORY_PATH.exists() else []
         )
+        focus_stocks_path = settings.DATA_DIR / "focus_stocks.json"
+        daily_news_path = settings.DATA_DIR / "daily_news.json"
+        focus_stocks = _load_json(focus_stocks_path) if focus_stocks_path.exists() else None
+        daily_news = _load_json(daily_news_path) if daily_news_path.exists() else None
 
         targets: list[ContentType]
         if mode == "premarket_hk":
             targets = ["premarket_brief", "fb_post"]
         elif mode == "premarket_us":
             targets = ["premarket_brief"]
+        elif mode == "daily_focus_stocks":
+            targets = ["daily_focus_stocks"]
+        elif mode == "global_news_brief":
+            targets = ["global_news_brief"]
+        elif mode == "sunday_recap":
+            targets = ["sunday_recap"]
         else:
             targets = ["article"]
 
@@ -400,18 +507,24 @@ class PipelineOrchestrator:
                 market_snapshot,
                 risk_indicator,
                 session=session,
-                risk_history=risk_history if ctype == "article" else None,
+                risk_history=risk_history if ctype in ("article", "sunday_recap") else None,
+                focus_stocks=focus_stocks if ctype == "daily_focus_stocks" else None,
+                daily_news=daily_news if ctype in ("global_news_brief", "sunday_recap") else None,
                 topic_hint=topic or None,
                 date_str=today_hkt,
                 dry_run=dry_run,
             )
             outcomes.append(outcome)
-            if ctype == "article" and outcome.passed:
+            if ctype in ("article", "daily_focus_stocks", "global_news_brief", "sunday_recap") and outcome.passed:
                 outcomes.extend(
-                    self.translate_article_locales(
+                    self._translate_content_locales(
                         outcome,
                         market_snapshot,
                         risk_indicator,
+                        content_type=ctype,
+                        subdir_name="articles",
+                        translate_fn=self.writer.translate_article,
+                        focus_stocks=focus_stocks if ctype == "daily_focus_stocks" else None,
                         dry_run=dry_run,
                     )
                 )
@@ -470,7 +583,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--mode",
         required=True,
-        choices=["premarket_hk", "premarket_us", "weekly_article"],
+        choices=[
+            "premarket_hk",
+            "premarket_us",
+            "weekly_article",
+            "daily_focus_stocks",
+            "global_news_brief",
+            "sunday_recap",
+        ],
     )
     parser.add_argument("--collect", action="store_true", help="Run Data Collector inline before writing.")
     parser.add_argument("--topic", default="", help="Optional topic angle for weekly_article.")

@@ -1,0 +1,349 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-06T00:15:00Z",
+  "generated_at_hkt": "2026-12-06T08:15:00+08:00",
+  "as_of_date": "2026-12-04",
+  "stock_count": 20,
+  "stocks": [
+    {
+      "symbol": "NVDA",
+      "name_zh": "輝達 (NVIDIA)",
+      "name_en": "NVIDIA",
+      "sector_zh": "AI / 半導體",
+      "currency": "USD",
+      "latest_close": 146.8,
+      "prev_close": 144.2,
+      "daily_chg_pct": 1.8,
+      "daily_chg_abs": 2.6,
+      "volume": 248500000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "146.80", "daily_pct": "+1.80%", "daily_abs": "+2.60" },
+      "news": [
+        { "title": "Hyperscalers reiterate 2027 AI data-center capex expansion plans", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "TSM",
+      "name_zh": "台積電 (ADR)",
+      "name_en": "TSMC (ADR)",
+      "sector_zh": "AI / 半導體",
+      "currency": "USD",
+      "latest_close": 212.45,
+      "prev_close": 209.8,
+      "daily_chg_pct": 1.26,
+      "daily_chg_abs": 2.65,
+      "volume": 14200000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "212.45", "daily_pct": "+1.26%", "daily_abs": "+2.65" },
+      "news": [
+        { "title": "Advanced 2nm foundry utilization remains near full capacity", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "AVGO",
+      "name_zh": "博通 (Broadcom)",
+      "name_en": "Broadcom",
+      "sector_zh": "AI / 半導體",
+      "currency": "USD",
+      "latest_close": 182.3,
+      "prev_close": 180.95,
+      "daily_chg_pct": 0.75,
+      "daily_chg_abs": 1.35,
+      "volume": 22100000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "182.30", "daily_pct": "+0.75%", "daily_abs": "+1.35" },
+      "news": [
+        { "title": "Custom AI ASIC networking demand underpins institutional inflows", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "AMD",
+      "name_zh": "超微半導體 (AMD)",
+      "name_en": "AMD",
+      "sector_zh": "AI / 半導體",
+      "currency": "USD",
+      "latest_close": 139.6,
+      "prev_close": 141.1,
+      "daily_chg_pct": -1.06,
+      "daily_chg_abs": -1.5,
+      "volume": 38400000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "139.60", "daily_pct": "-1.06%", "daily_abs": "-1.50" },
+      "news": [
+        { "title": "Semiconductor rotation weighs on secondary GPU peers", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "name_zh": "蘋果 (Apple)",
+      "name_en": "Apple",
+      "sector_zh": "大型科技",
+      "currency": "USD",
+      "latest_close": 244.15,
+      "prev_close": 243.4,
+      "daily_chg_pct": 0.31,
+      "daily_chg_abs": 0.75,
+      "volume": 41200000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "244.15", "daily_pct": "+0.31%", "daily_abs": "+0.75" },
+      "news": [
+        { "title": "Services margin resilience offsets cautious holiday hardware checks", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "MSFT",
+      "name_zh": "微軟 (Microsoft)",
+      "name_en": "Microsoft",
+      "sector_zh": "大型科技",
+      "currency": "USD",
+      "latest_close": 448.9,
+      "prev_close": 446.1,
+      "daily_chg_pct": 0.63,
+      "daily_chg_abs": 2.8,
+      "volume": 19800000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "448.90", "daily_pct": "+0.63%", "daily_abs": "+2.80" },
+      "news": [
+        { "title": "Enterprise cloud adoption remains steady despite elevated Treasury yields", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "GOOGL",
+      "name_zh": "Alphabet (Google)",
+      "name_en": "Alphabet",
+      "sector_zh": "大型科技",
+      "currency": "USD",
+      "latest_close": 184.5,
+      "prev_close": 185.7,
+      "daily_chg_pct": -0.65,
+      "daily_chg_abs": -1.2,
+      "volume": 24900000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "184.50", "daily_pct": "-0.65%", "daily_abs": "-1.20" },
+      "news": [
+        { "title": "Regulatory headlines keep mega-cap ad tech in tight consolidation", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "name_zh": "亞馬遜 (Amazon)",
+      "name_en": "Amazon",
+      "sector_zh": "大型科技",
+      "currency": "USD",
+      "latest_close": 221.4,
+      "prev_close": 219.6,
+      "daily_chg_pct": 0.82,
+      "daily_chg_abs": 1.8,
+      "volume": 35600000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "221.40", "daily_pct": "+0.82%", "daily_abs": "+1.80" },
+      "news": [
+        { "title": "AWS growth momentum and holiday logistics efficiency support shares", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "META",
+      "name_zh": "Meta Platforms",
+      "name_en": "Meta Platforms",
+      "sector_zh": "大型科技",
+      "currency": "USD",
+      "latest_close": 612.8,
+      "prev_close": 616.5,
+      "daily_chg_pct": -0.6,
+      "daily_chg_abs": -3.7,
+      "volume": 12400000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "612.80", "daily_pct": "-0.60%", "daily_abs": "-3.70" },
+      "news": [
+        { "title": "Profit-taking emerges after multi-week mega-cap rally", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "0700.HK",
+      "name_zh": "騰訊控股",
+      "name_en": "Tencent Holdings",
+      "sector_zh": "中概 / 港股核心",
+      "currency": "HKD",
+      "latest_close": 418.6,
+      "prev_close": 421.2,
+      "daily_chg_pct": -0.62,
+      "daily_chg_abs": -2.6,
+      "volume": 16800000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "418.60", "daily_pct": "-0.62%", "daily_abs": "-2.60" },
+      "news": [
+        { "title": "Ongoing share buybacks cushion Hong Kong tech heavyweight pullback", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "9988.HK",
+      "name_zh": "阿里巴巴-W",
+      "name_en": "Alibaba Group",
+      "sector_zh": "中概 / 港股核心",
+      "currency": "HKD",
+      "latest_close": 86.45,
+      "prev_close": 87.3,
+      "daily_chg_pct": -0.97,
+      "daily_chg_abs": -0.85,
+      "volume": 58200000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "86.45", "daily_pct": "-0.97%", "daily_abs": "-0.85" },
+      "news": [
+        { "title": "E-commerce competition and offshore yuan tone weigh on HK internet names", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "3690.HK",
+      "name_zh": "美團-W",
+      "name_en": "Meituan",
+      "sector_zh": "中概 / 港股核心",
+      "currency": "HKD",
+      "latest_close": 166.2,
+      "prev_close": 168.0,
+      "daily_chg_pct": -1.07,
+      "daily_chg_abs": -1.8,
+      "volume": 27400000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "166.20", "daily_pct": "-1.07%", "daily_abs": "-1.80" },
+      "news": [
+        { "title": "Domestic consumption data keeps local-services stocks range-bound", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "1810.HK",
+      "name_zh": "小米集團-W",
+      "name_en": "Xiaomi Corp",
+      "sector_zh": "中概 / 港股核心",
+      "currency": "HKD",
+      "latest_close": 29.85,
+      "prev_close": 29.4,
+      "daily_chg_pct": 1.53,
+      "daily_chg_abs": 0.45,
+      "volume": 134000000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "29.85", "daily_pct": "+1.53%", "daily_abs": "+0.45" },
+      "news": [
+        { "title": "EV delivery momentum draws southbound capital inflows", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "1211.HK",
+      "name_zh": "比亞迪股份",
+      "name_en": "BYD Company",
+      "sector_zh": "中概 / 港股核心",
+      "currency": "HKD",
+      "latest_close": 274.4,
+      "prev_close": 272.0,
+      "daily_chg_pct": 0.88,
+      "daily_chg_abs": 2.4,
+      "volume": 5100000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "274.40", "daily_pct": "+0.88%", "daily_abs": "+2.40" },
+      "news": [
+        { "title": "Overseas NEV export shipments remain resilient amid tariff watch", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "TSLA",
+      "name_zh": "特斯拉 (Tesla)",
+      "name_en": "Tesla",
+      "sector_zh": "新能源 / 汽車與能源",
+      "currency": "USD",
+      "latest_close": 356.2,
+      "prev_close": 361.4,
+      "daily_chg_pct": -1.44,
+      "daily_chg_abs": -5.2,
+      "volume": 78500000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "356.20", "daily_pct": "-1.44%", "daily_abs": "-5.20" },
+      "news": [
+        { "title": "High-beta EV stocks consolidate as US 10Y Treasury yields hold above 5%", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "XOM",
+      "name_zh": "埃克森美孚 (ExxonMobil)",
+      "name_en": "ExxonMobil",
+      "sector_zh": "新能源 / 汽車與能源",
+      "currency": "USD",
+      "latest_close": 118.4,
+      "prev_close": 117.65,
+      "daily_chg_pct": 0.64,
+      "daily_chg_abs": 0.75,
+      "volume": 13900000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "118.40", "daily_pct": "+0.64%", "daily_abs": "+0.75" },
+      "news": [
+        { "title": "OPEC+ supply discipline supports integrated oil majors", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "JPM",
+      "name_zh": "摩根大通 (JPMorgan)",
+      "name_en": "JPMorgan Chase",
+      "sector_zh": "金融 / 醫療 / 消費龍頭",
+      "currency": "USD",
+      "latest_close": 246.7,
+      "prev_close": 245.1,
+      "daily_chg_pct": 0.65,
+      "daily_chg_abs": 1.6,
+      "volume": 8900000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "246.70", "daily_pct": "+0.65%", "daily_abs": "+1.60" },
+      "news": [
+        { "title": "Positive yield-curve slope supports large US bank net interest margins", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "BRK-B",
+      "name_zh": "巴郡 (Berkshire B)",
+      "name_en": "Berkshire Hathaway B",
+      "sector_zh": "金融 / 醫療 / 消費龍頭",
+      "currency": "USD",
+      "latest_close": 472.3,
+      "prev_close": 470.8,
+      "daily_chg_pct": 0.32,
+      "daily_chg_abs": 1.5,
+      "volume": 3600000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "472.30", "daily_pct": "+0.32%", "daily_abs": "+1.50" },
+      "news": [
+        { "title": "Defensive cash-rich conglomerates attract institutional allocation", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "LLY",
+      "name_zh": "禮來 (Eli Lilly)",
+      "name_en": "Eli Lilly",
+      "sector_zh": "金融 / 醫療 / 消費龍頭",
+      "currency": "USD",
+      "latest_close": 814.5,
+      "prev_close": 808.2,
+      "daily_chg_pct": 0.78,
+      "daily_chg_abs": 6.3,
+      "volume": 3200000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "814.50", "daily_pct": "+0.78%", "daily_abs": "+6.30" },
+      "news": [
+        { "title": "GLP-1 supply expansion continues to anchor healthcare inflows", "publisher": "Yahoo Finance" }
+      ]
+    },
+    {
+      "symbol": "WMT",
+      "name_zh": "沃爾瑪 (Walmart)",
+      "name_en": "Walmart",
+      "sector_zh": "金融 / 醫療 / 消費龍頭",
+      "currency": "USD",
+      "latest_close": 94.15,
+      "prev_close": 93.7,
+      "daily_chg_pct": 0.48,
+      "daily_chg_abs": 0.45,
+      "volume": 15400000,
+      "as_of_date": "2026-12-04",
+      "formatted": { "close": "94.15", "daily_pct": "+0.48%", "daily_abs": "+0.45" },
+      "news": [
+        { "title": "Value-oriented retail traffic remains resilient into year-end", "publisher": "Yahoo Finance" }
+      ]
+    }
+  ]
+}

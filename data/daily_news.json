@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-06T00:25:00Z",
+  "generated_at_hkt": "2026-12-06T08:25:00+08:00",
+  "as_of_date": "2026-12-06",
+  "headline_count": 25,
+  "headlines": [
+    {
+      "title": "US 10-year Treasury yield holds near 5.09% ahead of key inflation and payroll prints",
+      "source": "CNBC Finance",
+      "category": "global_macro_politics",
+      "category_zh": "全球宏觀與政經",
+      "published": "2026-12-06T06:30:00+08:00",
+      "link": "https://www.cnbc.com/markets/"
+    },
+    {
+      "title": "Fed officials emphasize data-dependent approach as services inflation stays sticky",
+      "source": "Google News Macro EN",
+      "category": "global_macro_politics",
+      "category_zh": "全球宏觀與政經",
+      "published": "2026-12-06T05:10:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "ECB policymakers debate pace of rate adjustments amid uneven Eurozone PMI data",
+      "source": "Google News Macro EN",
+      "category": "global_macro_politics",
+      "category_zh": "全球宏觀與政經",
+      "published": "2026-12-06T03:45:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "PBOC maintains steady liquidity injections via open-market reverse repos",
+      "source": "Google News Business",
+      "category": "global_macro_politics",
+      "category_zh": "全球宏觀與政經",
+      "published": "2026-12-06T02:15:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Bank of Japan monitors wage negotiation trends ahead of December policy meeting",
+      "source": "Google News Macro EN",
+      "category": "global_macro_politics",
+      "category_zh": "全球宏觀與政經",
+      "published": "2026-12-05T23:40:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Wall Street indices consolidate as semiconductor strength offsets rate-sensitive sectors",
+      "source": "CNBC Markets",
+      "category": "equities_markets",
+      "category_zh": "環球股市與資金流",
+      "published": "2026-12-06T05:30:00+08:00",
+      "link": "https://www.cnbc.com/markets/"
+    },
+    {
+      "title": "Hong Kong equities see selective southbound inflows into hardware and dividend leaders",
+      "source": "Google News Business",
+      "category": "equities_markets",
+      "category_zh": "環球股市與資金流",
+      "published": "2026-12-05T18:20:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Global institutional equity funds rotate toward cash-flow quality and financials",
+      "source": "CNBC Finance",
+      "category": "equities_markets",
+      "category_zh": "環球股市與資金流",
+      "published": "2026-12-06T01:15:00+08:00",
+      "link": "https://www.cnbc.com/finance/"
+    },
+    {
+      "title": "US corporate credit spreads widen modestly as high-yield issuance slows",
+      "source": "CNBC Finance",
+      "category": "equities_markets",
+      "category_zh": "環球股市與資金流",
+      "published": "2026-12-05T22:50:00+08:00",
+      "link": "https://www.cnbc.com/finance/"
+    },
+    {
+      "title": "Asian export-oriented equities track US dollar index stability near 105",
+      "source": "Google News Business",
+      "category": "equities_markets",
+      "category_zh": "環球股市與資金流",
+      "published": "2026-12-05T19:00:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "US 30-year mortgage rates hover near multi-month highs alongside firmer Treasury yields",
+      "source": "Google News Real Estate",
+      "category": "real_estate",
+      "category_zh": "地產與樓市動態",
+      "published": "2026-12-06T04:00:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Hong Kong primary residential launches see steady weekend viewing traffic",
+      "source": "Google News HK Property",
+      "category": "real_estate",
+      "category_zh": "地產與樓市動態",
+      "published": "2026-12-05T20:10:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Commercial real estate refinancing calendar remains a key focus for regional banks",
+      "source": "Google News Real Estate",
+      "category": "real_estate",
+      "category_zh": "地產與樓市動態",
+      "published": "2026-12-05T21:30:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Mainland tier-one city housing transaction volumes stabilize after policy support",
+      "source": "Google News HK Property",
+      "category": "real_estate",
+      "category_zh": "地產與樓市動態",
+      "published": "2026-12-05T17:45:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Data-center and logistics REITs outperform traditional office portfolios",
+      "source": "Google News Real Estate",
+      "category": "real_estate",
+      "category_zh": "地產與樓市動態",
+      "published": "2026-12-05T16:20:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Gold holds firm near $3,750/oz on central-bank reserve demand and geopolitical hedging",
+      "source": "Google News Commodities",
+      "category": "commodities_energy",
+      "category_zh": "大宗商品與能源",
+      "published": "2026-12-06T04:50:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Crude oil steadies as OPEC+ signals continued supply discipline into Q1",
+      "source": "Google News Commodities",
+      "category": "commodities_energy",
+      "category_zh": "大宗商品與能源",
+      "published": "2026-12-06T02:30:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Copper prices track global manufacturing PMI and power-grid investment trends",
+      "source": "Google News Commodities",
+      "category": "commodities_energy",
+      "category_zh": "大宗商品與能源",
+      "published": "2026-12-05T22:10:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "European natural gas storage drawdowns accelerate with colder winter forecasts",
+      "source": "Google News Commodities",
+      "category": "commodities_energy",
+      "category_zh": "大宗商品與能源",
+      "published": "2026-12-05T19:40:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Container freight rates remain sensitive to trade-policy and Red Sea routing shifts",
+      "source": "Google News Commodities",
+      "category": "commodities_energy",
+      "category_zh": "大宗商品與能源",
+      "published": "2026-12-05T15:30:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Bitcoin trades near $53,750 as institutional spot ETF flows turn mixed",
+      "source": "CoinDesk",
+      "category": "crypto_web3",
+      "category_zh": "加密貨幣與 Web3",
+      "published": "2026-12-06T06:00:00+08:00",
+      "link": "https://www.coindesk.com/"
+    },
+    {
+      "title": "Stablecoin settlement volumes expand across cross-border institutional rails",
+      "source": "CoinDesk",
+      "category": "crypto_web3",
+      "category_zh": "加密貨幣與 Web3",
+      "published": "2026-12-06T03:10:00+08:00",
+      "link": "https://www.coindesk.com/"
+    },
+    {
+      "title": "Hong Kong regulators advance tokenized asset and virtual-asset custody frameworks",
+      "source": "Google News Crypto",
+      "category": "crypto_web3",
+      "category_zh": "加密貨幣與 Web3",
+      "published": "2026-12-05T20:45:00+08:00",
+      "link": "https://news.google.com/"
+    },
+    {
+      "title": "Crypto derivatives open interest moderates as macro rate volatility rises",
+      "source": "CoinDesk",
+      "category": "crypto_web3",
+      "category_zh": "加密貨幣與 Web3",
+      "published": "2026-12-05T18:55:00+08:00",
+      "link": "https://www.coindesk.com/"
+    },
+    {
+      "title": "Tokenized US Treasury funds draw inflows from on-chain treasury managers",
+      "source": "CoinDesk",
+      "category": "crypto_web3",
+      "category_zh": "加密貨幣與 Web3",
+      "published": "2026-12-05T14:20:00+08:00",
+      "link": "https://www.coindesk.com/"
+    }
+  ]
+}

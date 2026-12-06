@@ -40,94 +40,44 @@ const styledZones = a.zones.map((z) => ({
   lang={lang}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-    <!-- Founder Bio -->
-    <section class="bg-surface border border-sand-200 rounded-lg p-6 sm:p-8 shadow-sm space-y-6">
-      <div class="space-y-1.5 border-b border-sand-200 pb-5">
-        <div class="text-xs font-semibold uppercase tracking-wider text-gold-600">
-          {a.eyebrow}
+    <!-- Concise Executive Founder Profile Card -->
+    <section class="bg-surface border border-sand-200 border-t-4 border-t-gold-500 rounded-lg p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-sand-200 pb-5">
+        <div class="space-y-1">
+          <div class="text-xs font-semibold uppercase tracking-wider text-gold-600">
+            {a.eyebrow}
+          </div>
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl text-ink">
+            {a.founderHeading}
+          </h1>
+          <p class="text-sm font-medium text-espresso-700">
+            {a.founderSubheading}
+          </p>
         </div>
-        <h1 class="font-serif font-bold text-2xl sm:text-3xl text-ink">
-          {a.founderHeading}
-        </h1>
-        <p class="text-sm font-medium text-espresso-700">
-          {a.founderSubheading}
-        </p>
+        <div class="w-14 h-14 rounded-sm bg-espresso-900 border border-gold-500/70 flex items-center justify-center font-serif font-bold text-gold-300 text-xl tracking-wide shrink-0">
+          JC
+        </div>
       </div>
 
-      <div class="space-y-4 text-sm sm:text-base text-espresso-800 leading-relaxed">
-        <p>{a.introLead}</p>
-        <p class="text-sand-700">{a.introBody}</p>
-      </div>
-
-      <!-- 3 Core Pillars of Background -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-        {a.highlights.map((item) => (
-          <div class="bg-sand-50 border border-sand-200 rounded-md p-4 space-y-1.5">
+      <!-- 4 Executive Credentials Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {a.credentials.map((cred) => (
+          <div class="bg-sand-50 border border-sand-200 border-l-4 border-l-gold-500 rounded-r-md px-4 py-3.5 space-y-1">
             <div class="text-[11px] font-semibold uppercase tracking-wider text-gold-600">
-              {item.tag}
+              {cred.label}
             </div>
-            <div class="text-sm font-bold text-espresso-900 leading-snug">
-              {item.title}
+            <div class="text-sm sm:text-base font-serif font-bold text-espresso-900 leading-snug">
+              {cred.value}
             </div>
-            <p class="text-xs text-sand-700 leading-relaxed">
-              {item.body}
-            </p>
           </div>
         ))}
       </div>
 
-      <!-- Core Differentiation -->
-      <div class="bg-espresso-900 text-sand-50 border border-gold-500/35 rounded-md p-5 sm:p-6 space-y-2">
-        <h2 class="font-serif font-bold text-base sm:text-lg text-gold-300">
-          {a.diffTitle}
-        </h2>
-        <p class="text-xs sm:text-sm text-sand-200 leading-relaxed">
-          {a.diffBody}
+      <!-- Concise 2-Sentence Editorial Positioning -->
+      <div class="bg-espresso-900 text-sand-100 border border-gold-500/35 rounded-md p-5">
+        <p class="text-xs sm:text-sm text-sand-200 leading-relaxed m-0">
+          {a.editorialStatement}
         </p>
-      </div>
-
-      <!-- UHNW Empathy + Trilingual -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 pt-1">
-        <div class="md:col-span-7 bg-sand-50 border border-sand-200 rounded-md p-5 space-y-3">
-          <h2 class="font-serif font-bold text-base text-ink">{a.uhnwTitle}</h2>
-          <ul class="space-y-2 text-xs sm:text-sm text-espresso-800">
-            {a.uhnwItems.map((item) => (
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0"></span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="md:col-span-5 bg-sand-50 border border-sand-200 rounded-md p-5 space-y-3 flex flex-col justify-between">
-          <div class="space-y-2">
-            <h2 class="font-serif font-bold text-base text-ink">{a.trilingualTitle}</h2>
-            <p class="text-xs sm:text-sm text-sand-700 leading-relaxed">
-              {a.trilingualBody}
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-1.5 pt-2">
-            <span class="text-[11px] font-medium px-2.5 py-1 rounded bg-surface border border-sand-200 text-espresso-800">粵語 / Cantonese</span>
-            <span class="text-[11px] font-medium px-2.5 py-1 rounded bg-surface border border-sand-200 text-espresso-800">English</span>
-            <span class="text-[11px] font-medium px-2.5 py-1 rounded bg-surface border border-sand-200 text-espresso-800">普通話 / Mandarin</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mission 4 Pillars -->
-      <div class="space-y-3 pt-1">
-        <h2 class="font-serif font-bold text-base sm:text-lg text-ink">
-          {a.missionTitle}
-        </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {a.missionPillars.map((mp) => (
-            <div class="border border-sand-200 border-t-2 border-t-gold-500 rounded-md p-4 bg-surface">
-              <div class="font-serif font-bold text-sm text-espresso-900 mb-1">{mp.label}</div>
-              <p class="text-xs text-sand-700 leading-relaxed">{mp.desc}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
 

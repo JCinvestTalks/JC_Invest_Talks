@@ -1,13 +1,23 @@
-name: Weekly Deep-Dive Article Draft (2-3x/Week)
+name: Weekly Deep-Dive Article & Sunday Recap Draft
 
 on:
   schedule:
-    # Tue, Thu, Sun HKT 09:00 = UTC 01:00
-    - cron: "0 1 * * 2,4,0"
+    # Tue & Thu HKT 09:00 = UTC 01:00 -> weekly_article
+    - cron: "0 1 * * 2,4"
+    # Sun HKT 20:00 = UTC 12:00 -> sunday_recap (【週日夜讀】)
+    - cron: "0 12 * * 0"
   workflow_dispatch:
     inputs:
+      mode:
+        description: "Post mode to generate"
+        required: false
+        default: "weekly_article"
+        type: choice
+        options:
+          - weekly_article
+          - sunday_recap
       topic:
-        description: "Optional macro topic angle for this deep-dive article"
+        description: "Optional macro topic angle (used by weekly_article)"
         required: false
         default: ""
 
@@ -17,7 +27,7 @@ permissions:
   models: read
 
 jobs:
-  weekly-article:
+  weekly-content:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -38,7 +48,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-      - name: Run Weekly Deep-Dive Article Pipeline
+      - name: Run Weekly Deep-Dive or Sunday Recap Pipeline
         env:
           LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -53,5 +63,13 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           SITE_URL: ${{ vars.SITE_URL || 'https://jc-invest-talks.vercel.app' }}
           ARTICLE_TOPIC: ${{ github.event.inputs.topic }}
+          DISPATCH_MODE: ${{ github.event.inputs.mode }}
+          CRON_EXPR: ${{ github.event.schedule }}
         run: |
-          python -m pipeline.orchestrator --mode weekly_article --collect --topic "${ARTICLE_TOPIC}"
+          if [ "${CRON_EXPR}" = "0 12 * * 0" ] || [ "${DISPATCH_MODE}" = "sunday_recap" ]; then
+            RUN_MODE="sunday_recap"
+          else
+            RUN_MODE="weekly_article"
+          fi
+          echo "Selected pipeline mode: ${RUN_MODE}"
+          python -m pipeline.orchestrator --mode "${RUN_MODE}" --collect --topic "${ARTICLE_TOPIC}"

@@ -169,17 +169,8 @@ export interface SiteCopy {
     eyebrow: string;
     founderHeading: string;
     founderSubheading: string;
-    introLead: string;
-    introBody: string;
-    highlights: Array<{ tag: string; title: string; body: string }>;
-    diffTitle: string;
-    diffBody: string;
-    uhnwTitle: string;
-    uhnwItems: string[];
-    missionTitle: string;
-    missionPillars: Array<{ label: string; desc: string }>;
-    trilingualTitle: string;
-    trilingualBody: string;
+    credentials: Array<{ label: string; value: string }>;
+    editorialStatement: string;
     methodEyebrow: string;
     methodTitle: string;
     methodIntro: string;
@@ -339,53 +330,20 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
     },
     about: {
-      pageTitle: '關於 JC Invest Talks 與風險指標方法論',
+      pageTitle: '關於我與風險指標方法論',
       pageDescription:
-        '認識 JC Invest Talks 創辦人陳紀俊 (Jacky Chan)：波士頓大學商學院畢業、20 年實業進出口與外匯對沖經驗、20 年買方多資產配置實戰。',
-      eyebrow: 'About the Founder・關於創辦人',
+        'JC Invest Talks 創辦人陳紀俊 (Jacky Chan)：上市集團家辦聯席董事、證監會持牌專業人士、超過 20 年金融投資經驗，畢業於美國波士頓大學金融學。',
+      eyebrow: 'About Me・關於我',
       founderHeading: '陳紀俊 (Jacky Chan)',
-      founderSubheading: 'JC Invest Talks 創辦人｜實業企業主・20 年買方多資產投資者',
-      introLead:
-        '中學赴美留學，畢業於波士頓大學 Questrom 商學院（Boston University, B.S. in Business Administration / Management）。大學時期已親身投入美股日內交易（Day Trading）、期權對沖（Options Hedging）、波動率管理及利潤鎖定，建立紮實的市場微觀結構觸覺。',
-      introBody:
-        '過去 20 多年來，一方面親身經營家族實業，業務橫跨工廠製造出口及批發進口貿易，長期實戰企業資金庫管理（Corporate Treasury）與外匯遠期對沖（FX Forward Hedging），直面匯率波動、原材料成本起伏與應收賬現金流節奏；另一方面以買方（Buy-Side）投資者身份橫跨多元資產週期，深刻理解「守住現金流底線」與「資產跨週期配置」的本質。',
-      highlights: [
-        {
-          tag: '學術與交易起點',
-          title: '波士頓大學商學院・大學起實戰期權對沖',
-          body: '美國中學及波士頓大學商管學士背景，早於大學階段已實戰美股短線交易、期權對沖、波動率管理及利潤鎖定紀律。',
-        },
-        {
-          tag: '20+ 年實業經營',
-          title: '工廠出口、批發進口與外匯遠期對沖',
-          body: '親手管理家族製造業出口與進口批發業務，長期處理多幣種結算、FX Forward 外匯對沖、原材料價格波動與現金流週期。',
-        },
-        {
-          tag: '20+ 年買方多資產',
-          title: '橫跨股債、實物物業與另類資產',
-          body: '親身配置股票、債券、REITs、高息收益基金、實物物業（住宅、工商廈、商舖）、加密資產、NFT 及大宗商品。',
-        },
+      founderSubheading: 'JC Invest Talks 創辦人',
+      credentials: [
+        { label: '現任職務', value: '擔任上市集團家辦－聯席董事' },
+        { label: '專業資格', value: '持有證監會專業牌照' },
+        { label: '市場資歷', value: '金融投資超過 20 年經驗' },
+        { label: '學術背景', value: '畢業於美國波士頓大學（主修金融學）' },
       ],
-      diffTitle: '買方市場參與者 vs. 傳統私人銀行銷售視角',
-      diffBody:
-        '與傳統賣方客戶經理（Sell-Side RM）以推銷單一金融產品為導向截然不同，JC Invest Talks 堅持 100% 站在直接市場參與者、本金投資者與實業企業主的同一陣線思考——所有分享只談真實資金流、風險回報結構與資產防禦框架，絕不推銷金融產品，亦不提供個股貼士。',
-      uhnwTitle: '深刻理解企業主與高淨值家族（UHNW）核心訴求',
-      uhnwItems: [
-        '下行風險保護（Downside Protection）與極端市況下的資本保全',
-        '跨週期現金流確定性（Cash-Flow Certainty）與多幣種流動性管理',
-        '資產隔離與保障架構（Asset Shielding）及稅務與傳承效率',
-        '跨行業與跨地域的策略性資源對接（Strategic Resource Connectivity）',
-      ],
-      missionTitle: '平台理念：以 20 年實業與多資產實戰創造真實價值',
-      missionPillars: [
-        { label: '資源對接', desc: '連結實業供應鏈、資本市場與跨界策略夥伴的真實洞察。' },
-        { label: '做配置', desc: '以宏觀利率與跨資產相關性為核心，建立攻守兼備的多元組合思維。' },
-        { label: '規劃資產', desc: '兼顧流動性、現金流回報與下行防禦，避免單一市場集中風險。' },
-        { label: '長遠佈局', desc: '跳出短期噪音，以跨世代視角思考財富穩健複利與風險治理。' },
-      ],
-      trilingualTitle: '三語跨市場溝通能力',
-      trilingualBody:
-        '熟練運用粵語（地道香港商界與金融術語）、英語（國際機構與買方視角）及普通話（內地企業主與高淨值交流語境），連結香港、大灣區及海外市場觀察。',
+      editorialStatement:
+        'JC Invest Talks 是一個專注於全球市場數據、資金流向分析及跨資產風險觀察的個人財經知識平台。本欄所有內容均以客觀數據與圖表結構為基礎，純屬一般市場觀察與教育分享，絕不涉及任何金融產品推銷或個股買賣建議。',
       methodEyebrow: 'Methodology・指標方法論',
       methodTitle: '每日市場風險溫度計 (Daily Market Risk Indicator)',
       methodIntro:
@@ -593,53 +551,20 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
     },
     about: {
-      pageTitle: '关于 JC Invest Talks 与风险指标方法论',
+      pageTitle: '关于我与风险指标方法论',
       pageDescription:
-        '认识 JC Invest Talks 创始人陈纪俊 (Jacky Chan)：波士顿大学商学院毕业、20 年实业进出口与外汇对冲经验、20 年买方多资产配置实战。',
-      eyebrow: 'About the Founder・关于创始人',
+        'JC Invest Talks 创始人陈纪俊 (Jacky Chan)：上市集团家办联席董事、证监会持牌专业人士、超过 20 年金融投资经验，毕业于美国波士顿大学金融学。',
+      eyebrow: 'About Me・关于我',
       founderHeading: '陈纪俊 (Jacky Chan)',
-      founderSubheading: 'JC Invest Talks 创始人｜实业企业主・20 年买方多资产投资者',
-      introLead:
-        '中学赴美留学，毕业于波士顿大学 Questrom 商学院（Boston University, B.S. in Business Administration / Management）。大学时期即亲身投入美股日内交易（Day Trading）、期权对冲（Options Hedging）、波动率管理与利润锁定，建立扎实的市场微观结构敏感度。',
-      introBody:
-        '过去 20 多年来，一方面亲身经营家族实业，业务横跨工厂制造出口及批发进口贸易，长期实战企业资金库管理（Corporate Treasury）与外汇远期对冲（FX Forward Hedging），直面汇率波动、原材料成本起伏与应收账现金流节奏；另一方面以买方（Buy-Side）投资者身份穿越多元资产周期，深刻理解“守住现金流底线”与“资产跨周期配置”的底层逻辑。',
-      highlights: [
-        {
-          tag: '学术与交易起点',
-          title: '波士顿大学商学院・大学起实战期权对冲',
-          body: '美国中学及波士顿大学商管学士背景，早于大学阶段已实战美股日内交易、期权对冲、波动率管理与利润锁定纪律。',
-        },
-        {
-          tag: '20+ 年实业经营',
-          title: '工厂出口、批发进口与外汇远期对冲',
-          body: '亲手管理家族制造业出口与进口批发业务，长期处理多币种结算、FX Forward 外汇对冲、原材料价格波动与现金流周期。',
-        },
-        {
-          tag: '20+ 年买方多资产',
-          title: '横跨股债、实物物业与另类资产',
-          body: '亲身配置股票、债券、REITs、高息收益基金、实物物业（住宅、工商厦、商铺）、加密资产、NFT 及大宗商品。',
-        },
+      founderSubheading: 'JC Invest Talks 创始人',
+      credentials: [
+        { label: '现任职务', value: '担任上市集团家办－联席董事' },
+        { label: '专业资格', value: '持有证监会专业牌照' },
+        { label: '市场资历', value: '金融投资超过 20 年经验' },
+        { label: '学术背景', value: '毕业于美国波士顿大学（主修金融学）' },
       ],
-      diffTitle: '买方市场参与者 vs. 传统私人银行销售视角',
-      diffBody:
-        '与传统卖方客户经理（Sell-Side RM）以推销单一金融产品为导向截然不同，JC Invest Talks 坚持 100% 站在直接市场参与者、本金投资者与实业企业主的同一阵线思考——所有分享只谈真实资金流、风险回报结构与资产防御框架，绝不推销金融产品，亦不提供个股贴士。',
-      uhnwTitle: '深刻理解企业主与超高净值家族（UHNW）核心诉求',
-      uhnwItems: [
-        '下行风险保护（Downside Protection）与极端市况下的资本保全',
-        '跨周期现金流确定性（Cash-Flow Certainty）与多币种流动性管理',
-        '资产隔离与保障架构（Asset Shielding）及税务与传承效率',
-        '跨行业与跨地域的战略性资源对接（Strategic Resource Connectivity）',
-      ],
-      missionTitle: '平台理念：以 20 年实业与多资产实战创造真实价值',
-      missionPillars: [
-        { label: '资源对接', desc: '连接实业供应链、资本市场与跨界战略伙伴的真实洞察。' },
-        { label: '做配置', desc: '以宏观利率与跨资产相关性为核心，建立攻守兼备的多元组合思维。' },
-        { label: '规划资产', desc: '兼顾流动性、现金流回报与下行防御，避免单一市场集中风险。' },
-        { label: '长远布局', desc: '跳出短期噪音，以跨世代视角思考财富稳健复利与风险治理。' },
-      ],
-      trilingualTitle: '三语跨市场沟通能力',
-      trilingualBody:
-        '熟练运用粤语（地道香港商界与金融术语）、英语（国际机构与买方视角）及普通话（内地企业主与高净值交流语境），连接香港、大湾区及海外市场观察。',
+      editorialStatement:
+        'JC Invest Talks 是一个专注于全球市场数据、资金流向分析及跨资产风险观察的个人财经知识平台。本栏所有内容均以客观数据与图表结构为基础，纯属一般市场观察与教育分享，绝不涉及任何金融产品推销或个股买卖建议。',
       methodEyebrow: 'Methodology・指标方法论',
       methodTitle: '每日市场风险温度计 (Daily Market Risk Indicator)',
       methodIntro:
@@ -848,53 +773,20 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
     },
     about: {
-      pageTitle: 'About JC Invest Talks & Risk Methodology',
+      pageTitle: 'About Me & Risk Methodology',
       pageDescription:
-        'Meet Jacky Chan (陳紀俊), founder of JC Invest Talks: Boston University Questrom alumnus, 20+ years in real-world manufacturing/import-export FX hedging, and 20+ years as a multi-asset buy-side investor.',
-      eyebrow: 'About the Founder',
+        'Jacky Chan (陳紀俊), founder of JC Invest Talks: Associate Director at a Listed Group Family Office, SFC Licensed Professional, 20+ years of financial market experience, B.S. in Finance from Boston University.',
+      eyebrow: 'About Me',
       founderHeading: 'Jacky Chan (陳紀俊)',
-      founderSubheading: 'Founder of JC Invest Talks · Business Owner & 20+ Year Multi-Asset Buy-Side Investor',
-      introLead:
-        'Educated in the United States from secondary school through Boston University (Questrom School of Business, B.S. in Business Administration / Management). Active in live markets since university—spanning US equity day trading, options hedging, volatility management, and disciplined profit locking.',
-      introBody:
-        'Over the past 20+ years, Jacky has operated family businesses across factory manufacturing/exporting and wholesale importing—managing real-world corporate treasury, FX forward hedging, raw material volatility, and cash-flow timing—while investing across global asset cycles as a principal buy-side participant.',
-      highlights: [
-        {
-          tag: 'Education & Trading Roots',
-          title: 'Boston University Questrom · Options & Volatility Discipline',
-          body: 'US secondary school & BU Questrom B.S. in Business Administration. Built early market reflexes through university equity day trading, options hedging, volatility management, and profit locking.',
-        },
-        {
-          tag: '20+ Yrs Real-World Business',
-          title: 'Factory Export, Wholesale Import & Corporate FX Treasury',
-          body: 'Hands-on operator of family manufacturing/export and wholesale import enterprises, executing FX forward hedging to manage currency exposure, raw-material swings, and receivables timing.',
-        },
-        {
-          tag: '20+ Yrs Multi-Asset Buy-Side',
-          title: 'Cross-Cycle Principal Allocation',
-          body: 'Direct investor across equities, bonds, REITs, high-dividend yield funds, physical real estate (residential, industrial/commercial, retail shops), crypto, NFTs, and commodities.',
-        },
+      founderSubheading: 'Founder, JC Invest Talks',
+      credentials: [
+        { label: 'Role', value: 'Associate Director, Listed Group Family Office' },
+        { label: 'Credential', value: 'SFC Licensed Professional' },
+        { label: 'Experience', value: '20+ Years of Financial Market & Investment Experience' },
+        { label: 'Education', value: 'B.S. in Finance, Boston University (USA)' },
       ],
-      diffTitle: 'Direct Market Participant vs. Traditional Sell-Side RM Lens',
-      diffBody:
-        'Unlike traditional private banking relationship managers driven by product-pushing quotas, JC Invest Talks operates 100% from the perspective of a direct market participant, principal investor, and business owner. Every note focuses purely on capital flows, risk-reward asymmetry, and downside defense—never product sales or stock tips.',
-      uhnwTitle: 'Deep Empathy for Business Owners & UHNW Families',
-      uhnwItems: [
-        'Downside protection and capital preservation across macro stress regimes',
-        'Cash-flow certainty and multi-currency treasury liquidity',
-        'Asset shielding, tax efficiency, and multi-generational succession thinking',
-        'Strategic resource connectivity across real-economy industries and capital markets',
-      ],
-      missionTitle: 'Mission: Genuine Value Creation Across Cycles',
-      missionPillars: [
-        { label: 'Resource Matchmaking (資源對接)', desc: 'Bridging real-economy supply chains, capital markets, and strategic partners.' },
-        { label: 'Holistic Allocation (做配置)', desc: 'Structuring resilient multi-asset frameworks anchored by rates and cross-asset correlations.' },
-        { label: 'Wealth Planning (規劃資產)', desc: 'Balancing liquidity, cash-flow yield, and structural downside protection.' },
-        { label: 'Long-Term Positioning (長遠佈局)', desc: 'Looking beyond short-term noise toward durable, multi-generational compounding.' },
-      ],
-      trilingualTitle: 'Trilingual Cross-Market Fluency',
-      trilingualBody:
-        'Fluent in Cantonese (authentic Hong Kong business & finance vernacular), English (international institutional buy-side framing), and Mandarin (mainland entrepreneur & HNW perspective).',
+      editorialStatement:
+        'JC Invest Talks is an independent knowledge platform dedicated to global market data, capital-flow analysis, and cross-asset risk observation. All content is strictly educational and data-driven—never financial product promotion or individual stock recommendations.',
       methodEyebrow: 'Methodology',
       methodTitle: 'Daily Market Risk Indicator (0–100)',
       methodIntro:

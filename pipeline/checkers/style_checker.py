@@ -77,6 +77,14 @@ class StyleChecker:
             warnings.append(
                 f"Article CJK character count ({cjk_chars}) is outside the ideal 500–800 word target window."
             )
+        elif content_type in ("daily_focus_stocks", "global_news_brief") and cjk_chars < 500:
+            warnings.append(
+                f"{content_type} CJK character count ({cjk_chars}) looks short for a 20-item structured briefing."
+            )
+        elif content_type == "sunday_recap" and cjk_chars < 700:
+            warnings.append(
+                f"Sunday recap CJK character count ({cjk_chars}) looks short for a 4-section weekly report."
+            )
         elif content_type == "fb_post" and "http" not in text:
             errors.append("[FB_LINK_MISSING] Daily FB post must include the website link.")
 
