@@ -485,8 +485,12 @@ def _build_ground_truth(
 
 def _infer_entity(prefix_text: str, aliases: List[Tuple[str, str]]) -> Optional[str]:
     """Find the closest asset entity mentioned in the same clause immediately before a number."""
-    # Look only after the last sentence/clause delimiter
-    clause = re.split(r"[，,。；;！!？?\n|]", prefix_text)[-1]
+    # Look only after the last sentence/clause delimiter (preserving dots inside tickers like 0700.HK)
+    clause = re.split(
+        r"(?:\.(?=\s|$)|[，,。；;：:、！!？?\n|]|\b(?:while|whereas)\b)",
+        prefix_text,
+        flags=re.IGNORECASE,
+    )[-1]
     best_pos = -1
     best_asset: Optional[str] = None
     for alias, asset_id in aliases:
