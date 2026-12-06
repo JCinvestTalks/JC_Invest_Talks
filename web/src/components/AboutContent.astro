@@ -66,22 +66,8 @@ const styledZones = a.zones.map((z) => ({
         </div>
       </div>
 
-      <!-- 4 Executive Credentials Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {a.credentials.map((cred) => (
-          <div class="bg-sand-50 border border-sand-200 border-l-4 border-l-gold-500 rounded-r-md px-4 py-3.5 space-y-1">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-gold-600">
-              {cred.label}
-            </div>
-            <div class="text-sm sm:text-base font-serif font-bold text-espresso-900 leading-snug">
-              {cred.value}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <!-- 4 Core Investment Philosophy Pillars -->
-      <div class="space-y-3.5 pt-2">
+      <!-- 4 Core Investment Philosophy Pillars (Top) -->
+      <div class="space-y-3.5">
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
           <h2 class="font-serif font-bold text-lg text-ink">
@@ -103,6 +89,20 @@ const styledZones = a.zones.map((z) => ({
             </div>
           ))}
         </div>
+      </div>
+
+      <!-- 4 Executive Credentials Grid (Below Philosophy) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        {a.credentials.map((cred) => (
+          <div class="bg-sand-50 border border-sand-200 border-l-4 border-l-gold-500 rounded-r-md px-4 py-3.5 space-y-1">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-gold-600">
+              {cred.label}
+            </div>
+            <div class="text-sm sm:text-base font-serif font-bold text-espresso-900 leading-snug">
+              {cred.value}
+            </div>
+          </div>
+        ))}
       </div>
 
       <!-- Concise 2-Sentence Editorial Positioning -->
