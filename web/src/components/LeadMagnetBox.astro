@@ -47,7 +47,8 @@ const t = COPY[lang].features.leadMagnet;
           />
           <button
             type="submit"
-            class="shrink-0 px-5 py-2.5 rounded bg-gold-500 hover:bg-gold-400 text-espresso-950 font-semibold text-sm transition-colors cursor-pointer"
+            data-lead-submit
+            class="shrink-0 px-5 py-2.5 rounded bg-gold-500 hover:bg-gold-400 disabled:opacity-60 disabled:cursor-wait text-espresso-950 font-semibold text-sm transition-colors cursor-pointer"
           >
             {t.buttonText}
           </button>
@@ -94,6 +95,7 @@ const t = COPY[lang].features.leadMagnet;
 
       const form = box.querySelector('[data-lead-form]');
       const input = box.querySelector('[data-lead-email]') as HTMLInputElement | null;
+      const submitBtn = box.querySelector('[data-lead-submit]') as HTMLButtonElement | null;
       const errEl = box.querySelector('[data-lead-error]');
       const okEl = box.querySelector('[data-lead-success]');
       const webhookUrl = (box.getAttribute('data-webhook-url') || '').trim();
@@ -103,7 +105,7 @@ const t = COPY[lang].features.leadMagnet;
 
       if (!form || !input || !errEl || !okEl) return;
 
-      form.addEventListener('submit', (ev) => {
+      form.addEventListener('submit', async (ev) => {
         ev.preventDefault();
         const email = input.value.trim();
 
@@ -116,28 +118,45 @@ const t = COPY[lang].features.leadMagnet;
         }
 
         errEl.classList.add('hidden');
-        okEl.classList.remove('hidden');
+        if (submitBtn) submitBtn.disabled = true;
 
         if (webhookUrl) {
           const isGoogleAppsScript = webhookUrl.includes('script.google.com');
-          fetch(webhookUrl, {
+          const payload = JSON.stringify({
+            email,
+            lang,
+            source: 'jc-invest-talks-guide',
+            pageUrl: window.location.href,
+            submittedAt: new Date().toISOString(),
+          });
+
+          const fetchPromise = fetch(webhookUrl, {
             method: 'POST',
             mode: isGoogleAppsScript ? 'no-cors' : 'cors',
-            keepalive: true,
+            redirect: 'follow',
             headers: {
               'Content-Type': isGoogleAppsScript ? 'text/plain;charset=utf-8' : 'application/json',
             },
-            body: JSON.stringify({
-              email,
-              lang,
-              source: 'jc-invest-talks-guide',
-              pageUrl: window.location.href,
-              submittedAt: new Date().toISOString(),
-            }),
+            body: payload,
           }).catch(() => {
-            // Non-blocking: still allow immediate PDF download
+            if (typeof navigator.sendBeacon === 'function') {
+              try {
+                navigator.sendBeacon(
+                  webhookUrl,
+                  new Blob([payload], { type: 'text/plain;charset=utf-8' })
+                );
+              } catch (_) {}
+            }
           });
+
+          await Promise.race([
+            fetchPromise,
+            new Promise((resolve) => setTimeout(resolve, 2000)),
+          ]);
         }
+
+        if (submitBtn) submitBtn.disabled = false;
+        okEl.classList.remove('hidden');
 
         const link = document.createElement('a');
         link.href = pdfPath;
