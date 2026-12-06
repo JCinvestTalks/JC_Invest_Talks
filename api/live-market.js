@@ -36,14 +36,18 @@ function interpPiecewise(x, points) {
   return points[points.length - 1][1];
 }
 
-function formatHktNow() {
-  const now = new Date();
-  const hkt = new Date(now.getTime() + 8 * 60 * 60 * 1000);
+function formatHktFromEpoch(epochSec) {
+  const ms = epochSec && Number.isFinite(epochSec) && epochSec > 0 ? epochSec * 1000 : Date.now();
+  const hkt = new Date(ms + 8 * 60 * 60 * 1000);
   const pad = (n) => String(n).padStart(2, '0');
   return (
     `${hkt.getUTCFullYear()}-${pad(hkt.getUTCMonth() + 1)}-${pad(hkt.getUTCDate())} ` +
     `${pad(hkt.getUTCHours())}:${pad(hkt.getUTCMinutes())}:${pad(hkt.getUTCSeconds())}`
   );
+}
+
+function formatHktNow() {
+  return formatHktFromEpoch(Math.floor(Date.now() / 1000));
 }
 
 function formatDateFromEpoch(sec) {
@@ -125,6 +129,7 @@ function parseAsset(spec, chart) {
   const weeklyBps = spec.isYield ? Number(((latest - weekAgo) * 100).toFixed(1)) : null;
   const delayMins = Number(meta.exchangeDataDelayedBy || 0);
   const marketState = String(meta.marketState || '');
+  const regularMarketTime = Number(meta.regularMarketTime || lastEntry.ts || 0);
 
   return {
     id: spec.id,
@@ -136,7 +141,9 @@ function parseAsset(spec, chart) {
     weekly_chg_pct: Number(weeklyPct.toFixed(2)),
     daily_chg_bps: dailyBps,
     weekly_chg_bps: weeklyBps,
-    as_of_date: formatDateFromEpoch(meta.regularMarketTime || lastEntry.ts),
+    as_of_date: formatDateFromEpoch(regularMarketTime),
+    regular_market_time: Number.isFinite(regularMarketTime) ? regularMarketTime : 0,
+    quote_time_hkt: formatHktFromEpoch(regularMarketTime),
     delay_mins: Number.isFinite(delayMins) ? delayMins : 0,
     market_state: marketState,
     formatted: {
@@ -353,11 +360,13 @@ module.exports = async function handler(req, res) {
     }
 
     const risk = computeRiskIndicator(byId, hygRes, lqdRes);
+    const latestSourceEpoch = Math.max(0, ...crossAsset.map((a) => a.regular_market_time || 0));
 
     return res.status(200).json({
       status: 'ok',
       source: 'Yahoo Finance',
-      generated_at_hkt: formatHktNow(),
+      generated_at_hkt: latestSourceEpoch > 0 ? formatHktFromEpoch(latestSourceEpoch) : formatHktNow(),
+      fetched_at_hkt: formatHktNow(),
       max_delay_mins: maxDelayMins,
       cross_asset: crossAsset,
       risk,
