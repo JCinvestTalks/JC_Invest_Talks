@@ -8,6 +8,7 @@
 - [跨資產市場數據摘要](https://jc-invest-talks-eight.vercel.app/#cross-asset): 涵蓋美港A股、美債息、匯率、黃金、原油、加密貨幣與 VIX 的 14 項每日結構化對比表。
 
 ## 長青深度指南（Evergreen Guides）
+- [JC 市場風險指標方法論（0–100 量化評分拆解）](https://jc-invest-talks-eight.vercel.app/articles/2026-12-06-jc-market-risk-indicator-methodology): 拆解 Yahoo Finance 波動率與 FRED 宏觀流動性五維模型，建立系統性買方風控紀律。
 - [企業現金流與外匯對沖框架](https://jc-invest-talks-eight.vercel.app/articles/2026-12-03-fx-forward-treasury-hedging-framework): 針對香港出入口企業主的實戰 FX Forward 貨幣風險管理邏輯。
 - [高息週期下的多資產防禦配置邏輯](https://jc-invest-talks-eight.vercel.app/articles/2026-12-02-high-rate-multi-asset-defense-logic): 買方視角下的利率週期應對與三層槓鈴流動性管理。
 - [實體物業、REITs 與美債的跨週期定價](https://jc-invest-talks-eight.vercel.app/articles/2026-12-01-real-estate-reits-vs-bonds-yield-spread): 從 Yield Spread 解讀實物資產、REITs 與主權債的資金輪動。
