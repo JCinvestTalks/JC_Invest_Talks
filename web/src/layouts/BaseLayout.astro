@@ -27,7 +27,7 @@ const resolvedDescription = description || t.defaultDescription;
 const siteName = t.brandName;
 const isHomeTitle = title === '首頁' || title === '首页' || title === 'Home';
 const fullTitle = isHomeTitle ? `${siteName}｜${t.brandTagline}` : `${title}｜${siteName}`;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://jc-invest-talks.vercel.app').toString();
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://jc-invest-talks-eight.vercel.app').toString();
 
 const homeHref = localizedPath(lang, '/');
 const briefsHref = localizedPath(lang, '/briefs');
@@ -51,6 +51,88 @@ const langSwitchItems: Array<{ code: Lang; label: string; href: string; active: 
 ];
 
 const currentYear = new Date().getFullYear();
+
+const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://jc-invest-talks-eight.vercel.app').replace(/\/$/, '');
+const schemaInLanguage = lang === 'zh-cn' ? 'zh-CN' : lang === 'en' ? 'en' : 'zh-HK';
+const normalizedPublishedIso = publishedTime
+  ? publishedTime.includes('T')
+    ? publishedTime
+    : publishedTime.length === 10
+      ? `${publishedTime}T08:30:00+08:00`
+      : `${publishedTime.replace(' ', 'T')}:00+08:00`
+  : undefined;
+
+const schemaGraph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${siteOrigin}/#organization`,
+    name: 'JC 財策室 | JC Invest Talks',
+    url: `${siteOrigin}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteOrigin}/jacky-portrait.jpg`,
+    },
+    sameAs: [
+      'https://www.facebook.com/JCinvestTalks/',
+      'https://www.youtube.com/@InvestTalksJC',
+    ],
+  },
+  {
+    '@type': 'Person',
+    '@id': `${siteOrigin}/#author-jc`,
+    name: 'Jacky Chan 陳紀俊',
+    alternateName: 'JC',
+    url: `${siteOrigin}/about`,
+    jobTitle: '上市集團家辦-聯席董事（香港證監會持牌人士）',
+    description: '擁有超過 20 年實業營運與買方多資產投資經驗，專注宏觀週期、企業現金流及跨資產防守架構分析。',
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Boston University Questrom School of Business',
+    },
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Regulatory License',
+      name: 'Hong Kong SFC Licensed Representative (Type 4 & Type 9) - CE No. BXR415',
+      recognizedBy: {
+        '@type': 'GovernmentOrganization',
+        name: 'Securities and Futures Commission (Hong Kong)',
+      },
+    },
+    knowsAbout: [
+      'Macroeconomic Cycles',
+      'Multi-Asset Allocation',
+      'Corporate Cash Flow Management',
+      'FX Hedging',
+      'Market Risk Indicators',
+    ],
+    sameAs: [
+      'https://www.facebook.com/JCinvestTalks/',
+      'https://www.youtube.com/@InvestTalksJC',
+    ],
+  },
+];
+
+if (ogType === 'article') {
+  schemaGraph.push({
+    '@type': 'Article',
+    '@id': `${canonicalUrl}#article`,
+    headline: title,
+    description: resolvedDescription,
+    inLanguage: schemaInLanguage,
+    ...(normalizedPublishedIso ? { datePublished: normalizedPublishedIso, dateModified: normalizedPublishedIso } : {}),
+    author: { '@id': `${siteOrigin}/#author-jc` },
+    publisher: { '@id': `${siteOrigin}/#organization` },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+  });
+}
+
+const jsonLdString = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': schemaGraph,
+});
 ---
 
 <!doctype html>
@@ -75,6 +157,9 @@ const currentYear = new Date().getFullYear();
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={resolvedDescription} />
+
+    <!-- Schema.org JSON-LD (SEO & AI Search Entity Graph) -->
+    <script type="application/ld+json" set:html={jsonLdString} />
 
     <!-- Traditional & Simplified Chinese + Institutional Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
