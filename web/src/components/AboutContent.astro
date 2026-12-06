@@ -66,8 +66,22 @@ const styledZones = a.zones.map((z) => ({
         </div>
       </div>
 
-      <!-- 4 Core Investment Philosophy Pillars (Top) -->
-      <div class="space-y-3.5">
+      <!-- 4 Executive Credentials Grid (Top — Dark Espresso + Gold) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {a.credentials.map((cred) => (
+          <div class="bg-espresso-900 border border-gold-500/35 border-t-2 border-t-gold-500 rounded-md px-4 py-3.5 shadow-sm space-y-1">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-gold-300">
+              {cred.label}
+            </div>
+            <div class="text-sm sm:text-base font-serif font-bold text-sand-50 leading-snug">
+              {cred.value}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- 4 Core Investment Philosophy Pillars (Below — Light Warm Sand + Gold) -->
+      <div class="space-y-3.5 pt-2">
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
           <h2 class="font-serif font-bold text-lg text-ink">
@@ -76,33 +90,19 @@ const styledZones = a.zones.map((z) => ({
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           {corePillars.map((pillar) => (
-            <div class="bg-espresso-900 border border-gold-500/35 border-t-2 border-t-gold-500 rounded-md p-5 shadow-sm space-y-1.5">
-              <div class="text-xs font-semibold uppercase tracking-wider text-gold-300">
+            <div class="bg-sand-50 border border-sand-200 border-t-2 border-t-gold-500 rounded-md p-5 space-y-1.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-gold-600">
                 {pillar.title}
               </div>
-              <div class="font-serif font-bold text-base sm:text-lg text-sand-50 leading-snug">
+              <div class="font-serif font-bold text-base sm:text-lg text-ink leading-snug">
                 {pillar.motto}
               </div>
-              <p class="text-xs sm:text-sm text-sand-200/90 leading-relaxed pt-1">
+              <p class="text-xs sm:text-sm text-sand-700 leading-relaxed pt-1">
                 {pillar.description}
               </p>
             </div>
           ))}
         </div>
-      </div>
-
-      <!-- 4 Executive Credentials Grid (Below Philosophy) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-        {a.credentials.map((cred) => (
-          <div class="bg-sand-50 border border-sand-200 border-l-4 border-l-gold-500 rounded-r-md px-4 py-3.5 space-y-1">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-gold-600">
-              {cred.label}
-            </div>
-            <div class="text-sm sm:text-base font-serif font-bold text-espresso-900 leading-snug">
-              {cred.value}
-            </div>
-          </div>
-        ))}
       </div>
 
       <!-- Concise 2-Sentence Editorial Positioning -->
