@@ -375,7 +375,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       founderHeading: '陳紀俊 (Jacky Chan)',
       founderSubheading: 'JC Invest Talks 創辦人',
       credentials: [
-        { label: '現任職務', value: '擔任上市集團家辦－聯席董事' },
+        { label: '現任職務', value: '擔任上市集團家辦-聯席董事' },
         { label: '專業資格', value: '持有證監會專業牌照' },
         { label: '市場資歷', value: '金融投資超過 20 年經驗' },
         { label: '學術背景', value: '畢業於美國波士頓大學（主修金融學）' },
@@ -627,7 +627,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       founderHeading: '陈纪俊 (Jacky Chan)',
       founderSubheading: 'JC Invest Talks 创始人',
       credentials: [
-        { label: '现任职务', value: '担任上市集团家办－联席董事' },
+        { label: '现任职务', value: '担任上市集团家办-联席董事' },
         { label: '专业资格', value: '持有证监会专业牌照' },
         { label: '市场资历', value: '金融投资超过 20 年经验' },
         { label: '学术背景', value: '毕业于美国波士顿大学（主修金融学）' },
