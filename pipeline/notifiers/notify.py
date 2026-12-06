@@ -29,11 +29,39 @@ def normalize_telegram_chat_id(raw_chat_id: str) -> str:
     return cleaned
 
 
+def _discover_telegram_chat_id(token: str) -> str | None:
+    """Query Telegram getUpdates (newest first) to auto-discover a numeric chat_id. Never logs token."""
+    try:
+        resp = requests.get(
+            f"https://api.telegram.org/bot{token}/getUpdates",
+            timeout=15,
+        )
+        if resp.status_code >= 400:
+            return None
+        payload = resp.json()
+        updates = payload.get("result") if isinstance(payload, dict) else None
+        if not isinstance(updates, list):
+            return None
+        for upd in reversed(updates):
+            if not isinstance(upd, dict):
+                continue
+            for key in ("message", "channel_post", "my_chat_member"):
+                obj = upd.get(key)
+                if isinstance(obj, dict):
+                    chat = obj.get("chat")
+                    if isinstance(chat, dict) and chat.get("id") is not None:
+                        return str(chat["id"])
+    except Exception as exc:
+        logger.warning("Telegram getUpdates auto-discovery failed: %s", exc)
+    return None
+
+
 def send_telegram_message(text: str, *, dry_run: bool = False) -> bool:
     """Send a plain-text message to Jacky's Telegram chat. Returns True on success.
 
     Plain text (no parse_mode) prevents 400 Bad Request entity parsing errors on raw Markdown.
-    Never logs the bot token.
+    If sendMessage returns HTTP 400 'chat not found', automatically queries getUpdates to
+    discover the newest numeric chat_id and retries once. Never logs the bot token.
     """
     if dry_run:
         return True
@@ -56,6 +84,28 @@ def send_telegram_message(text: str, *, dry_run: bool = False) -> bool:
         },
         timeout=15,
     )
+    if resp.status_code == 400 and "chat not found" in (resp.text or "").lower():
+        discovered_chat_id = _discover_telegram_chat_id(settings.TELEGRAM_BOT_TOKEN)
+        if discovered_chat_id and discovered_chat_id != chat_id:
+            retry_resp = requests.post(
+                url,
+                json={
+                    "chat_id": discovered_chat_id,
+                    "text": safe_text,
+                    "disable_web_page_preview": True,
+                },
+                timeout=15,
+            )
+            if retry_resp.status_code < 400:
+                print(
+                    f"[OK] Telegram delivered via auto-discovered chat_id={discovered_chat_id}. "
+                    f"Tip: update TELEGRAM_CHAT_ID secret to {discovered_chat_id}.",
+                    flush=True,
+                )
+                return True
+            resp = retry_resp
+            chat_id = discovered_chat_id
+
     if resp.status_code >= 400:
         detail = (resp.text or "")[:300]
         logger.warning(

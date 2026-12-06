@@ -747,3 +747,47 @@ def test_compliance_sfc_finfluencer_passes_ok_observational_wording() -> None:
     )
     res_en = checker.check(ok_en, lang="en")
     assert res_en.passed, res_en.errors
+
+
+def test_telegram_auto_discovers_numeric_chat_id_on_400(monkeypatch: pytest.MonkeyPatch) -> None:
+    import pipeline.notifiers.notify as notify_mod
+
+    monkeypatch.setattr(settings, "TELEGRAM_BOT_TOKEN", "123456:TEST_TOKEN")
+    monkeypatch.setattr(settings, "TELEGRAM_CHAT_ID", "@JCinvestTalks")
+
+    posted_chat_ids: list[str] = []
+
+    class FakeResp:
+        def __init__(self, status_code: int, payload: dict[str, Any]) -> None:
+            self.status_code = status_code
+            self._payload = payload
+            self.text = str(payload)
+
+        def json(self) -> dict[str, Any]:
+            return self._payload
+
+    def fake_post(url: str, *, json: dict[str, Any], timeout: float) -> FakeResp:
+        assert url.endswith("/sendMessage")
+        posted_chat_ids.append(str(json["chat_id"]))
+        if json["chat_id"] == "@JCinvestTalks":
+            return FakeResp(400, {"ok": False, "description": "Bad Request: chat not found"})
+        return FakeResp(200, {"ok": True, "result": {"message_id": 99}})
+
+    def fake_get(url: str, *, timeout: float) -> FakeResp:
+        assert url.endswith("/getUpdates")
+        return FakeResp(
+            200,
+            {
+                "ok": True,
+                "result": [
+                    {"update_id": 1, "message": {"chat": {"id": 111111}}},
+                    {"update_id": 2, "channel_post": {"chat": {"id": -100987654321}}},
+                ],
+            },
+        )
+
+    monkeypatch.setattr(notify_mod.requests, "post", fake_post)
+    monkeypatch.setattr(notify_mod.requests, "get", fake_get)
+
+    assert notify_mod.send_telegram_message("Hello JC Invest Talks") is True
+    assert posted_chat_ids == ["@JCinvestTalks", "-100987654321"]
