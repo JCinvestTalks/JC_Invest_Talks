@@ -41,17 +41,23 @@ FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 
 LOCALIZED_DISCLAIMERS: dict[str, str] = {
     "zh-cn": (
-        "免责声明：本内容纯属个人市场观察及一般财经知识分享，并不构成任何投资、法律或税务意见，"
-        "亦不构成任何证券或金融产品之买卖要约或招揽。投资涉及风险，过往表现不代表未来回报，"
-        "作出任何投资决定前请咨询独立专业顾问。"
+        "免责声明：本网站／专页／频道上之资讯仅供一般参考及市场教育用途。其并不构成任何法律、税务或投资意见，"
+        "亦不构成对任何人士发出进行当中所述之任何证券购入、购买或认购之邀请、要约、建议或招揽。"
+        "过往表现并非未来业绩之指标，投资涉及风险，作出任何财务或架构决定前，请咨询独立专业顾问。"
     ),
     "en": (
-        "Disclaimer: This content is strictly personal market observation and general financial knowledge sharing. "
-        "It does not constitute investment, legal, or tax advice, nor an offer or solicitation to buy or sell any "
-        "securities or financial products. Investing involves risk, and past performance is not indicative of future "
-        "results. Please consult an independent professional advisor before making any investment decision."
+        "Disclaimer: The information on this website, page, or channel is provided for general reference and market "
+        "education purposes only. It does not constitute legal, tax, or investment advice, nor does it constitute an "
+        "invitation, offer, recommendation, or solicitation to any person to acquire, purchase, or subscribe for any "
+        "securities mentioned herein. Past performance is not indicative of future results. Investing involves risk; "
+        "please consult an independent professional advisor before making any financial or structuring decisions."
     ),
 }
+
+
+def _normalize_disclaimer_spacing(text: str) -> str:
+    """Tolerate an optional space right after '免責聲明：' or '免责声明：'."""
+    return re.sub(r"(免[責责][聲声]明：)\s+", r"\1", text)
 
 
 def get_expected_disclaimer(lang: str = "zh-hk") -> str:
@@ -106,8 +112,8 @@ class ComplianceChecker:
                 errors.append(f"[HARD_BLOCK] {label}: {', '.join(unique_hits)}")
                 matched_rules.append(label)
 
-        disclaimer = get_expected_disclaimer(lang)
-        disclaimer_present = disclaimer in text
+        disclaimer = _normalize_disclaimer_spacing(get_expected_disclaimer(lang))
+        disclaimer_present = disclaimer in _normalize_disclaimer_spacing(text)
         if not disclaimer_present:
             errors.append(
                 f"[DISCLAIMER_MISSING] Exact verbatim mandatory SFC disclaimer for lang='{lang}' is missing or altered."

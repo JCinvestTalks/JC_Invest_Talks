@@ -31,4 +31,4 @@ Understanding Yield Spreads prevents two opposite mistakes: blindly extrapolatin
 
 ---
 
-Disclaimer: This content is strictly personal market observation and general financial knowledge sharing. It does not constitute investment, legal, or tax advice, nor an offer or solicitation to buy or sell any securities or financial products. Investing involves risk, and past performance is not indicative of future results. Please consult an independent professional advisor before making any investment decision.
+Disclaimer: The information on this website, page, or channel is provided for general reference and market education purposes only. It does not constitute legal, tax, or investment advice, nor does it constitute an invitation, offer, recommendation, or solicitation to any person to acquire, purchase, or subscribe for any securities mentioned herein. Past performance is not indicative of future results. Investing involves risk; please consult an independent professional advisor before making any financial or structuring decisions.
