@@ -710,3 +710,40 @@ def test_trilingual_brief_translation_and_compliance(
     assert all(t.passed for t in translations)
     assert (tmp_path / "pending" / "briefs" / "zh-cn" / "2026-12-06-hk.md").exists()
     assert (tmp_path / "pending" / "briefs" / "en" / "2026-12-06-hk.md").exists()
+
+
+@pytest.mark.parametrize(
+    ("ng_text", "lang"),
+    [
+        (f"市場恐慌情緒升溫，建議投資者立即減倉。\n\n{DISCLAIMER}", "zh-hk"),
+        (f"買方宜控制倉位槓桿並減持風險資產。\n\n{DISCLAIMER}", "zh-hk"),
+        (f"低風險進攻階段適合逐步加碼風險資產。\n\n{DISCLAIMER}", "zh-hk"),
+        (f"市场震荡，建议减仓观望。\n\n{get_expected_disclaimer('zh-cn')}", "zh-cn"),
+        (f"Investors should accumulate equities and overweight tech.\n\n{get_expected_disclaimer('en')}", "en"),
+    ],
+)
+def test_compliance_sfc_finfluencer_blocks_ng_advisory_wording(ng_text: str, lang: str) -> None:
+    checker = ComplianceChecker(enable_llm=False)
+    result = checker.check(ng_text, lang=lang)
+    assert not result.passed
+    assert result.status == "FAIL"
+    assert any("[HARD_BLOCK]" in e for e in result.errors)
+
+
+def test_compliance_sfc_finfluencer_passes_ok_observational_wording() -> None:
+    checker = ComplianceChecker(enable_llm=False)
+
+    ok_zh_hk = (
+        "買方研究視角：跨資產訊號分化與區間震盪期間，機構買方一般較著重檢視倉位槓桿水平及匯率、利率對沖紀律；"
+        f"本內容不構成任何投資建議。\n\n{DISCLAIMER}"
+    )
+    res_hk = checker.check(ok_zh_hk, lang="zh-hk")
+    assert res_hk.passed, res_hk.errors
+
+    ok_en = (
+        "Buy-Side Research Perspective: During periods of cross-asset divergence, institutional buy-side frameworks "
+        "typically focus on leverage discipline, liquidity buffers, and FX/rate hedging.\n\n"
+        f"{get_expected_disclaimer('en')}"
+    )
+    res_en = checker.check(ok_en, lang="en")
+    assert res_en.passed, res_en.errors

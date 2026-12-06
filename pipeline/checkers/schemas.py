@@ -148,7 +148,7 @@ class RiskIndicator(BaseModel):
     prev_score: Optional[int] = Field(default=None, ge=0, le=100)
     score_delta_1d: Optional[int] = None
     zone: Literal["GREEN", "YELLOW", "RED"]
-    zone_label_zh: Literal["低風險進攻", "中性震盪", "高風險防禦"]
+    zone_label_zh: Literal["波動偏低（低壓力區間）", "中性震盪（訊號分化區間）", "波動偏高（高壓力警戒區）"]
     color_hex: Literal["#16A34A", "#D97706", "#DC2626"]
     defense_tip_zh: str
     pillars: List[PillarScore]
@@ -167,5 +167,5 @@ class RiskHistoryEntry(BaseModel):
     date: str  # YYYY-MM-DD (HKT)
     composite_score: int = Field(..., ge=0, le=100)
     zone: Literal["GREEN", "YELLOW", "RED"]
-    zone_label_zh: Literal["低風險進攻", "中性震盪", "高風險防禦"]
+    zone_label_zh: str
     pillar_scores: Dict[str, float]

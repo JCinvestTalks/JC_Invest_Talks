@@ -19,7 +19,7 @@
    - `publishedAtHkt`: **原樣保留**
    - `riskScore`: **原樣保留整數**
    - `riskZone`: **原樣保留** (`GREEN` / `YELLOW` / `RED`)
-   - `riskZoneLabelZh`: 翻譯為對應語言風險標籤（`zh-cn`: `低风险进攻` / `中性震荡` / `高风险防御`；`en`: `Low Risk · Risk-On` / `Neutral · Choppy Range` / `High Risk · Defensive`）
+   - `riskZoneLabelZh`: 翻譯為對應語言風險標籤（`zh-cn`: `波动偏低（低压力区间）` / `中性震荡（信号分化区间）` / `波动偏高（高压力警戒区）`；`en`: `Low Volatility (Low-Stress Regime)` / `Neutral (Divergent Signals)` / `Elevated Volatility (High-Stress Zone)`）
    - `defenseTipZh`: 翻譯為目標語言的一句話買方防禦提示
    - `summary`: 翻譯為目標語言的盤前核心摘要
 2. **數據 100% 精確不變**：

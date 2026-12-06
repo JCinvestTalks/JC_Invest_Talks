@@ -9,6 +9,7 @@ interface Props {
 
 const { lang = 'zh-hk' } = Astro.props;
 const a = COPY[lang].about;
+const personalBoundary = COPY[lang].personalBoundary;
 const corePillars = COPY[lang].hero.pillars;
 const philosophyHeading =
   lang === 'en'
@@ -108,9 +109,12 @@ const styledZones = a.zones.map((z) => ({
         </div>
       </div>
 
-      <!-- Concise 2-Sentence Editorial Positioning -->
-      <div class="bg-espresso-900 text-sand-100 border border-gold-500/35 rounded-md p-5">
-        <p class="text-xs sm:text-sm text-sand-200 leading-relaxed m-0">
+      <!-- Personal-Capacity Boundary & Editorial Positioning -->
+      <div class="bg-espresso-900 text-sand-100 border border-gold-500/35 rounded-md p-5 space-y-2.5">
+        <p class="text-xs sm:text-sm text-sand-100 leading-relaxed m-0">
+          {personalBoundary}
+        </p>
+        <p class="text-xs text-sand-300 leading-relaxed m-0">
           {a.editorialStatement}
         </p>
       </div>

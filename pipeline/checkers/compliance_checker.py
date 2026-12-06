@@ -35,9 +35,30 @@ FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ),
     (
         "Guaranteed return or misleading claim",
-        re.compile(r"(必賺|必赚|穩賺|稳赚|保證回報|保证回报|無風險回報|无风险回报|零風險回報|零风险回报|穩贏|稳赢|翻倍秘訣|抄底良機|guaranteed\s+return)", re.IGNORECASE),
+        re.compile(r"(必賺|必赚|穩賺|稳赚|保證回報|保证回报|無風險回報|无风险回报|零風險回報|零风险回报|穩贏|稳赢|翻倍秘訣|抄底良機|guaranteed\s+returns?)", re.IGNORECASE),
+    ),
+    (
+        "SFC Finfluencer directive / advisory / predictive wording (CJK)",
+        re.compile(
+            r"(買方宜|买方宜|投資者宜|投资者宜|建議投資者|建议投资者|建議減倉|建议减仓|建議加倉|建议加仓|建議買入|建议买入|建議賣出|建议卖出|"
+            r"應該買|应该买|應該賣|应该卖|應該減倉|应该减仓|應該加倉|应该加仓|應當|应当|必須買|必须买|必須賣|必须卖|"
+            r"適合買入|适合买入|適合逐步加碼|适合逐步加码|適合加碼|适合加码|適合減持|适合减持|適合清倉|适合清仓|"
+            r"不妨買|不妨买|不妨考慮|不妨考虑|可以考慮買|可以考虑买|可以考慮賣|可以考虑卖|抄底|必定見頂|必定见顶|保本|低風險進攻|低风险进攻)"
+        ),
+    ),
+    (
+        "SFC Finfluencer directive / advisory / predictive wording (EN)",
+        re.compile(
+            r"\b(investors?\s+should|we\s+recommend|we\s+advise|accumulate|overweight|underweight|guaranteed\s+returns?|must\s+buy|must\s+sell)\b",
+            re.IGNORECASE,
+        ),
     ),
 ]
+
+_STANDALONE_ADVICE_RE = re.compile(r"(建議|建议)")
+_NEGATION_WINDOW_RE = re.compile(
+    r"(不構成|不构成|並不構成|并不构成|並非|并非|非投資|非投资|絕不提供|绝不提供|無任何|无任何|沒有任何|没有任何)"
+)
 
 LOCALIZED_DISCLAIMERS: dict[str, str] = {
     "zh-cn": (
@@ -101,23 +122,39 @@ class ComplianceChecker:
         self.enable_llm = enable_llm
 
     def check_hard_rules(self, text: str, *, lang: str = "zh-hk") -> tuple[list[str], dict[str, Any]]:
-        """Run deterministic regex blocklist and exact verbatim disclaimer verification."""
+        """Run deterministic regex blocklist (on body excluding disclaimer) and verbatim disclaimer verification."""
         errors: list[str] = []
         matched_rules: list[str] = []
 
+        normalized_text = _normalize_disclaimer_spacing(text)
+        disclaimer = _normalize_disclaimer_spacing(get_expected_disclaimer(lang))
+        disclaimer_present = disclaimer in normalized_text
+        if not disclaimer_present:
+            errors.append(
+                f"[DISCLAIMER_MISSING] Exact verbatim mandatory SFC disclaimer for lang='{lang}' is missing or altered."
+            )
+
+        # Strip verbatim disclaimer text before scanning advisory/directive keywords to prevent false positives
+        scan_body = normalized_text.replace(disclaimer, "")
+
         for label, pattern in FORBIDDEN_PATTERNS:
-            matches = pattern.findall(text)
+            matches = pattern.findall(scan_body)
             if matches:
                 unique_hits = sorted({m if isinstance(m, str) else "".join(m) for m in matches})
                 errors.append(f"[HARD_BLOCK] {label}: {', '.join(unique_hits)}")
                 matched_rules.append(label)
 
-        disclaimer = _normalize_disclaimer_spacing(get_expected_disclaimer(lang))
-        disclaimer_present = disclaimer in _normalize_disclaimer_spacing(text)
-        if not disclaimer_present:
-            errors.append(
-                f"[DISCLAIMER_MISSING] Exact verbatim mandatory SFC disclaimer for lang='{lang}' is missing or altered."
-            )
+        # Standalone '建議'/'建议' check with 12-char negation window (allows '不構成任何投資建議', blocks '建議減倉')
+        unnegated_advice: list[str] = []
+        for m in _STANDALONE_ADVICE_RE.finditer(scan_body):
+            prefix = scan_body[max(0, m.start() - 12) : m.start()]
+            if not _NEGATION_WINDOW_RE.search(prefix):
+                snippet = scan_body[max(0, m.start() - 4) : min(len(scan_body), m.end() + 6)].strip()
+                unnegated_advice.append(snippet)
+        if unnegated_advice:
+            label = "SFC Finfluencer standalone advisory wording ('建議'/'建议')"
+            errors.append(f"[HARD_BLOCK] {label}: {', '.join(sorted(set(unnegated_advice))[:5])}")
+            matched_rules.append(label)
 
         return errors, {
             "lang": lang,
@@ -151,7 +188,9 @@ class ComplianceChecker:
 
         if errors:
             feedback_parts.append(
-                "必須立即移除所有違規詞彙（禁止提及雲鋒/云锋/萬通/万通/YF Life、任何目標價/買入價/止蝕/必賺/開戶推銷），並確保文末一字不差附上對應語言的標準免責聲明。"
+                "必須立即移除所有違規或指令性詞彙（禁止提及雲鋒/云锋/萬通/万通/YF Life、任何目標價/買入價/止蝕/必賺/開戶推銷，"
+                "以及『買方宜』『建議』『應該』『適合買入/加碼/減持』『抄底』『低風險進攻』『should/recommend/accumulate』等操作建議字眼），"
+                "請改寫為客觀買方研究觀察語氣（如『市場結構』『跨資產訊號』『機構買方一般會』『買方風險管理框架通常著重』），並確保文末一字不差附上對應語言的標準免責聲明。"
             )
 
         use_llm = self.enable_llm if run_llm is None else run_llm

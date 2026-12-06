@@ -62,7 +62,7 @@ def test_risk_calculator_reproduces_seed_exactly() -> None:
     assert recomputed.composite_score == 49
     assert recomputed.composite_score_raw == seed_risk.composite_score_raw
     assert recomputed.zone == "YELLOW"
-    assert recomputed.zone_label_zh == "中性震盪"
+    assert recomputed.zone_label_zh == "中性震盪（訊號分化區間）"
     assert recomputed.score_delta_1d == 1
 
 
@@ -88,7 +88,7 @@ def test_risk_calculator_green_and_red_zones() -> None:
     )
     assert 0 <= green.composite_score <= 35
     assert green.zone == "GREEN"
-    assert green.zone_label_zh == "低風險進攻"
+    assert green.zone_label_zh == "波動偏低（低壓力區間）"
 
     red = calculate_risk_indicator(
         run_id="test_red",
@@ -111,7 +111,7 @@ def test_risk_calculator_green_and_red_zones() -> None:
     )
     assert 66 <= red.composite_score <= 100
     assert red.zone == "RED"
-    assert red.zone_label_zh == "高風險防禦"
+    assert red.zone_label_zh == "波動偏高（高壓力警戒區）"
 
 
 def test_five_pillar_monotonicity() -> None:
@@ -215,7 +215,7 @@ def test_stage_b_validates_astro_camelcase_frontmatter() -> None:
 title: "港股盤前觀察"
 riskScore: 49
 riskZone: "YELLOW"
-riskZoneLabelZh: "中性震盪"
+riskZoneLabelZh: "中性震盪（訊號分化區間）"
 ---
 市場風險溫度計報 49分，標普500報 7,401.26（-0.04%）。
 """

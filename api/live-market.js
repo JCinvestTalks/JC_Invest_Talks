@@ -307,11 +307,26 @@ function computeRiskIndicator(byId, hygChart, lqdChart) {
   const rawScore = pillars.reduce((acc, p) => acc + p.sub_score * p.weight, 0);
   const composite = clamp(Math.round(rawScore), 0, 100);
   const zone = composite <= 35 ? 'GREEN' : composite <= 65 ? 'YELLOW' : 'RED';
+  const ZONE_LABELS = {
+    GREEN: '波動偏低（低壓力區間）',
+    YELLOW: '中性震盪（訊號分化區間）',
+    RED: '波動偏高（高壓力警戒區）',
+  };
+  const DEFENSE_TIPS = {
+    GREEN:
+      '買方研究視角：跨資產波動率與信用利差維持低位，市場風險溢價收窄；買方框架在此環境下多會留意估值安全邊際及潛在均值回歸風險。',
+    YELLOW:
+      '買方研究視角：跨資產訊號分化與區間震盪期間，機構買方一般較著重檢視倉位槓桿水平及匯率、利率對沖紀律。',
+    RED:
+      '買方研究視角：VIX 與信用利差同步走闊，市場進入高壓力區間；在買方資產管理實務中，此階段普遍較關注流動性緩衝與下行保護。',
+  };
 
   return {
     composite_score: composite,
     composite_score_raw: Number(rawScore.toFixed(2)),
     zone,
+    zone_label_zh: ZONE_LABELS[zone],
+    defense_tip_zh: DEFENSE_TIPS[zone],
     pillars,
   };
 }

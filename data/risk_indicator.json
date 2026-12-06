@@ -9,9 +9,9 @@
   "prev_score": 57,
   "score_delta_1d": 2,
   "zone": "YELLOW",
-  "zone_label_zh": "中性震盪",
+  "zone_label_zh": "中性震盪（訊號分化區間）",
   "color_hex": "#D97706",
-  "defense_tip_zh": "跨資產訊號分化、市場處於區間震盪期，買方宜控制倉位槓桿並加強匯率及利率對沖紀律。",
+  "defense_tip_zh": "買方研究視角：跨資產訊號分化與區間震盪期間，機構買方一般較著重檢視倉位槓桿水平及匯率、利率對沖紀律。",
   "pillars": [
     {
       "id": "volatility",

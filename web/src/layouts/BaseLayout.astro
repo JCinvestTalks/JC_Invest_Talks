@@ -33,6 +33,7 @@ const homeHref = localizedPath(lang, '/');
 const briefsHref = localizedPath(lang, '/briefs');
 const articlesHref = localizedPath(lang, '/articles');
 const aboutHref = localizedPath(lang, '/about');
+const privacyHref = localizedPath(lang, '/privacy');
 
 const navItems = [
   { href: homeHref, label: t.nav.home, isActive: currentPath === homeHref },
@@ -92,7 +93,7 @@ const currentYear = new Date().getFullYear();
           return;
         }
         var p = window.location.pathname || '/';
-        var localizable = /^\/(?:about\/?|articles(?:\/[^/]+)?\/?|briefs(?:\/[^/]+)?\/?)?$/.test(p);
+        var localizable = /^\/(?:about\/?|privacy\/?|articles(?:\/[^/]+)?\/?|briefs(?:\/[^/]+)?\/?)?$/.test(p);
         if (!localizable) return;
 
         var raw = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
@@ -198,16 +199,30 @@ const currentYear = new Date().getFullYear();
               {t.brandTagline}
             </p>
           </div>
-          <div class="flex items-center gap-5 text-xs text-sand-300">
+          <div class="flex flex-wrap items-center gap-5 text-xs text-sand-300">
             <a href={homeHref} class="hover:text-gold-300 transition-colors">{t.footer.linkHome}</a>
             <a href={articlesHref} class="hover:text-gold-300 transition-colors">{t.footer.linkArticles}</a>
             <a href={aboutHref} class="hover:text-gold-300 transition-colors">{t.footer.linkAbout}</a>
+            <a href={privacyHref} class="hover:text-gold-300 transition-colors">{t.footer.linkPrivacy}</a>
           </div>
         </div>
 
+        <p class="text-xs text-sand-200/90 leading-relaxed m-0">
+          {t.personalBoundary}
+        </p>
+
         <DisclaimerBox variant="dark" lang={lang} />
 
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-sand-300/80 pt-2">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-sand-300/85 pt-2 border-t border-espresso-800">
+          <span>
+            {t.footer.contactLine}
+          </span>
+          <span>
+            <a href={privacyHref} class="underline hover:text-gold-300 transition-colors">{t.footer.linkPrivacy}</a>
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-sand-300/80">
           <span>&copy; {currentYear} {t.footer.copyright}</span>
           <span>{t.footer.dataSource}</span>
         </div>

@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DisclaimerBox from './DisclaimerBox.astro';
+import { COPY, localizedPath, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh-hk' } = Astro.props;
+const p = COPY[lang].privacy;
+const personalBoundary = COPY[lang].personalBoundary;
+const currentPath = localizedPath(lang, '/privacy');
+const homeHref = localizedPath(lang, '/');
+const backHomeLabel = lang === 'en' ? 'Back to Home' : lang === 'zh-cn' ? '返回首页' : '返回首頁';
+---
+
+<BaseLayout
+  title={p.pageTitle}
+  description={p.pageDescription}
+  currentPath={currentPath}
+  lang={lang}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <section class="bg-surface border border-sand-200 border-t-4 border-t-gold-500 rounded-lg p-6 sm:p-8 shadow-sm space-y-6">
+      <header class="border-b border-sand-200 pb-5 space-y-1.5">
+        <div class="text-xs font-semibold uppercase tracking-wider text-gold-600">
+          {p.eyebrow}
+        </div>
+        <h1 class="font-serif font-bold text-2xl sm:text-3xl text-ink">
+          {p.heading}
+        </h1>
+        <p class="text-sm text-sand-700 leading-relaxed">
+          {p.subtitle}
+        </p>
+      </header>
+
+      <div class="space-y-5">
+        {p.clauses.map((clause) => (
+          <div class="bg-sand-50 border border-sand-200 border-l-4 border-l-gold-500 rounded-r-md p-4 sm:p-5 space-y-1.5">
+            <h2 class="font-serif font-bold text-base text-espresso-900">
+              {clause.title}
+            </h2>
+            <p class="text-xs sm:text-sm text-sand-700 leading-relaxed">
+              {clause.body}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div class="bg-espresso-900 text-sand-100 border border-gold-500/35 rounded-md p-5">
+        <p class="text-xs sm:text-sm text-sand-200 leading-relaxed m-0">
+          {personalBoundary}
+        </p>
+      </div>
+    </section>
+
+    <DisclaimerBox variant="light" lang={lang} />
+
+    <div>
+      <a href={homeHref} class="text-sm font-medium text-gold-600 hover:text-espresso-900 transition-colors">
+        &larr; {backHomeLabel}
+      </a>
+    </div>
+  </div>
+</BaseLayout>
