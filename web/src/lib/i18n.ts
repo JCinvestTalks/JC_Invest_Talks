@@ -66,9 +66,7 @@ export interface SiteCopy {
     mobileAbout: string;
   };
   hero: {
-    kicker: [string, string, string];
-    headline: string;
-    subheadline: string;
+    pillars: Array<{ title: string; motto: string }>;
   };
   risk: {
     title: string;
@@ -183,9 +181,9 @@ export interface SiteCopy {
 export const COPY: Record<Lang, SiteCopy> = {
   'zh-hk': {
     brandName: 'JC Invest Talks',
-    brandTagline: '宏觀趨勢・實業現金流・買方風控',
+    brandTagline: '宏觀趨勢 ｜ 資本結構 ｜ 週期佈局 ｜ 買方風控',
     defaultDescription:
-      'JC Invest Talks — 結合 20 年實業進出口現金流與外匯對沖經驗、以及 20 年買方多資產配置視角的個人投資知識平台與每日市場風險溫度計。',
+      'JC Invest Talks — 宏觀趨勢、資本結構、週期佈局與買方風控的個人財經知識平台與每日市場風險溫度計。',
     nav: {
       home: '首頁',
       riskGauge: '風險溫度計',
@@ -197,10 +195,12 @@ export const COPY: Record<Lang, SiteCopy> = {
       mobileAbout: '關於',
     },
     hero: {
-      kicker: ['20年實業進出口現金流', '外匯遠期對沖', '買方多資產配置'],
-      headline: '看懂跨資產訊號，用實業現金流思維守住風險底線',
-      subheadline:
-        '每日追蹤全球利率、匯率、信用利差與波動率結構，將宏觀數據轉化為可執行的買方風控框架與多資產防禦筆記。',
+      pillars: [
+        { title: '宏觀趨勢', motto: '看清大局，順勢而為' },
+        { title: '資本結構', motto: '優化架構，構築護城河' },
+        { title: '週期佈局', motto: '敬畏週期，精準切換' },
+        { title: '買方風控', motto: '評估風險，守住底線' },
+      ],
     },
     risk: {
       title: '每日市場風險溫度計',
@@ -403,9 +403,9 @@ export const COPY: Record<Lang, SiteCopy> = {
 
   'zh-cn': {
     brandName: 'JC Invest Talks',
-    brandTagline: '宏观趋势・实业现金流・买方风控',
+    brandTagline: '宏观趋势 ｜ 资本结构 ｜ 周期布局 ｜ 买方风控',
     defaultDescription:
-      'JC Invest Talks — 结合 20 年实业进出口现金流与外汇对冲经验、以及 20 年买方多资产配置视角的个人投资知识平台与每日市场风险温度计。',
+      'JC Invest Talks — 宏观趋势、资本结构、周期布局与买方风控的个人财经知识平台与每日市场风险温度计。',
     nav: {
       home: '首页',
       riskGauge: '风险温度计',
@@ -417,10 +417,12 @@ export const COPY: Record<Lang, SiteCopy> = {
       mobileAbout: '关于',
     },
     hero: {
-      kicker: ['20年实业进出口现金流', '外汇远期对冲', '买方多资产配置'],
-      headline: '看懂跨资产信号，用实业现金流思维守住风险底线',
-      subheadline:
-        '每日追踪全球利率、汇率、信用利差与波动率结构，将宏观数据转化为可执行的买方风控框架与多资产防御笔记。',
+      pillars: [
+        { title: '宏观趋势', motto: '看清大局，顺势而为' },
+        { title: '资本结构', motto: '优化架构，构筑护城河' },
+        { title: '周期布局', motto: '敬畏周期，精准切换' },
+        { title: '买方风控', motto: '评估风险，守住底线' },
+      ],
     },
     risk: {
       title: '每日市场风险温度计',
@@ -624,9 +626,9 @@ export const COPY: Record<Lang, SiteCopy> = {
 
   en: {
     brandName: 'JC Invest Talks',
-    brandTagline: 'Macro Flows · Real-Economy Cash Flow · Buy-Side Risk',
+    brandTagline: 'Macro Trends | Capital Structure | Cycle Positioning | Buy-Side Risk',
     defaultDescription:
-      'JC Invest Talks — Independent macro & multi-asset investment knowledge platform combining 20+ years of real-world import/export FX hedging with 20+ years of buy-side portfolio risk management.',
+      'JC Invest Talks — Independent financial knowledge platform and Daily Market Risk Indicator focused on Macro Trends, Capital Structure, Cycle Positioning, and Buy-Side Risk.',
     nav: {
       home: 'Home',
       riskGauge: 'Risk Gauge',
@@ -638,10 +640,12 @@ export const COPY: Record<Lang, SiteCopy> = {
       mobileAbout: 'About',
     },
     hero: {
-      kicker: ['20+ Yrs Real-Business Cash Flow', 'FX Forward Hedging', 'Buy-Side Multi-Asset'],
-      headline: 'Decode Cross-Asset Signals Through a Principal Investor & Cash-Flow Lens',
-      subheadline:
-        'Tracking global yields, FX, credit spreads, and volatility daily—translating macro shifts into disciplined buy-side risk management and multi-asset defense.',
+      pillars: [
+        { title: 'Macro Trends', motto: 'See the Big Picture, Move with the Trend' },
+        { title: 'Capital Structure', motto: 'Optimize Structure, Build the Moat' },
+        { title: 'Cycle Positioning', motto: 'Respect the Cycle, Pivot with Precision' },
+        { title: 'Buy-Side Risk', motto: 'Assess the Risk, Protect the Downside' },
+      ],
     },
     risk: {
       title: 'Daily Market Risk Indicator',
