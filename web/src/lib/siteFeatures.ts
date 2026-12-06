@@ -30,7 +30,7 @@ export const GUIDE_PDF_PATH = '/guide.pdf';
 
 export const GISCUS_CONFIG = {
   repo: 'JCinvestTalks/JC_Invest_Talks',
-  repoId: import.meta.env.PUBLIC_GISCUS_REPO_ID || '',
+  repoId: import.meta.env.PUBLIC_GISCUS_REPO_ID || 'R_kgDOWGCR2Q',
   category: 'General',
-  categoryId: import.meta.env.PUBLIC_GISCUS_CATEGORY_ID || '',
+  categoryId: import.meta.env.PUBLIC_GISCUS_CATEGORY_ID || 'DIC_kwDOWGCR2c4DMxuk',
 };

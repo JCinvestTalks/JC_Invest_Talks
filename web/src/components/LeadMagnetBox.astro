@@ -119,14 +119,20 @@ const t = COPY[lang].features.leadMagnet;
         okEl.classList.remove('hidden');
 
         if (webhookUrl) {
+          const isGoogleAppsScript = webhookUrl.includes('script.google.com');
           fetch(webhookUrl, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            mode: isGoogleAppsScript ? 'no-cors' : 'cors',
+            keepalive: true,
+            headers: {
+              'Content-Type': isGoogleAppsScript ? 'text/plain;charset=utf-8' : 'application/json',
+            },
             body: JSON.stringify({
               email,
               lang,
-              source: window.location.pathname,
-              timestamp: new Date().toISOString(),
+              source: 'jc-invest-talks-guide',
+              pageUrl: window.location.href,
+              submittedAt: new Date().toISOString(),
             }),
           }).catch(() => {
             // Non-blocking: still allow immediate PDF download
