@@ -253,6 +253,24 @@ _PILLAR_ASSET_BINDINGS: Dict[str, Tuple[str, ...]] = {
     "equity_trend": ("sp500",),
 }
 
+_FUTURES_PARENT_BINDINGS: Dict[str, str] = {
+    "es_f": "sp500",
+    "es_fut": "sp500",
+    "ES=F": "sp500",
+    "nq_f": "nasdaq",
+    "nq_fut": "nasdaq",
+    "NQ=F": "nasdaq",
+    "ym_f": "dow",
+    "ym_fut": "dow",
+    "YM=F": "dow",
+}
+
+_LOCALIZED_ZONE_LABELS: Dict[str, Set[str]] = {
+    "GREEN": {"波動偏低（低壓力區間）", "波动偏低（低压力区间）", "Low Volatility (Low-Stress Regime)", "低風險進攻"},
+    "YELLOW": {"中性震盪（訊號分化區間）", "中性震荡（信号分化区间）", "Neutral (Divergent Signals)", "中性震盪"},
+    "RED": {"波動偏高（高壓力警戒區）", "波动偏高（高压力警戒区）", "Elevated Volatility (High-Stress Zone)", "高風險防禦"},
+}
+
 
 def _load_risk_history(
     history_path: Optional[Path] = None,
@@ -361,6 +379,10 @@ def _build_ground_truth(
         _add_asset_val(f.id, "pct", f.daily_chg_pct)
         alias_to_asset.append((f.name_zh, f.id))
         alias_to_asset.append((f.ticker, f.id))
+        parent_id = _FUTURES_PARENT_BINDINGS.get(f.id) or _FUTURES_PARENT_BINDINGS.get(f.ticker)
+        if parent_id:
+            _add_asset_val(parent_id, "price", f.latest_close)
+            _add_asset_val(parent_id, "pct", f.daily_chg_pct)
 
     # Economic calendar percentage/numeric values (forecast/previous/actual)
     for ev in list(snapshot.economic_calendar.next_48h) + list(snapshot.economic_calendar.this_week_key):
@@ -520,10 +542,12 @@ def validate_stage_b(
                                 f"[frontmatter] {zone_key}={fm_data[zone_key]} does not match JSON zone={risk.zone}"
                             )
                 if "riskZoneLabelZh" in fm_data and fm_data["riskZoneLabelZh"] is not None:
-                    if str(fm_data["riskZoneLabelZh"]).strip() != risk.zone_label_zh:
+                    label_val = str(fm_data["riskZoneLabelZh"]).strip()
+                    valid_labels = _LOCALIZED_ZONE_LABELS.get(risk.zone, set()) | {risk.zone_label_zh}
+                    if label_val not in valid_labels:
                         errors.append(
                             f"[frontmatter] riskZoneLabelZh={fm_data['riskZoneLabelZh']} "
-                            f"does not match JSON zone_label_zh={risk.zone_label_zh}"
+                            f"does not match JSON zone={risk.zone} ({risk.zone_label_zh})"
                         )
         except Exception:
             pass

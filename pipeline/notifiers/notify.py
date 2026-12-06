@@ -29,6 +29,24 @@ def normalize_telegram_chat_id(raw_chat_id: str) -> str:
     return cleaned
 
 
+def _get_bot_username(token: str) -> str | None:
+    """Query Telegram getMe to identify the active bot username (never logs token)."""
+    try:
+        resp = requests.get(
+            f"https://api.telegram.org/bot{token}/getMe",
+            timeout=10,
+        )
+        if resp.status_code >= 400:
+            return None
+        payload = resp.json()
+        result = payload.get("result") if isinstance(payload, dict) else None
+        if isinstance(result, dict) and result.get("username"):
+            return str(result["username"])
+    except Exception:
+        return None
+    return None
+
+
 def _discover_telegram_chat_id(token: str) -> str | None:
     """Query Telegram getUpdates (newest first) to auto-discover a numeric chat_id. Never logs token."""
     try:
@@ -105,6 +123,14 @@ def send_telegram_message(text: str, *, dry_run: bool = False) -> bool:
                 return True
             resp = retry_resp
             chat_id = discovered_chat_id
+        elif not discovered_chat_id:
+            bot_username = _get_bot_username(settings.TELEGRAM_BOT_TOKEN)
+            if bot_username:
+                print(
+                    f"[HINT] Active TELEGRAM_BOT_TOKEN belongs to @{bot_username} "
+                    f"(open https://t.me/{bot_username} in Telegram and tap Start).",
+                    flush=True,
+                )
 
     if resp.status_code >= 400:
         detail = (resp.text or "")[:300]

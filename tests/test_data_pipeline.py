@@ -288,3 +288,42 @@ def test_stage_b_allows_focus_stocks_json_and_rejects_invented_stock_price() -> 
     res_bad = validate_stage_b(bad_focus, snap, risk)
     assert not res_bad.passed
     assert any("999.99" in e for e in res_bad.errors)
+
+
+def test_stage_b_localized_zone_labels_and_us_futures_entity_binding() -> None:
+    snap, risk = _load_seeds()
+    # Grab live YM=F and NQ=F values from snapshot so test works on live or seed snapshots
+    ym = next(f for f in snap.premarket_overnight.us_futures if f.ticker == "YM=F")
+    nq = next(f for f in snap.premarket_overnight.us_futures if f.ticker == "NQ=F")
+
+    zh_cn_draft = f"""---
+title: "美股盘前观察"
+riskScore: {risk.composite_score}
+riskZone: "{risk.zone}"
+riskZoneLabelZh: "中性震荡（信号分化区间）"
+---
+道琼斯期货报 {ym.formatted_close}（{ym.formatted_daily}），纳斯达克期货报 {nq.formatted_close}（{nq.formatted_daily}）。
+"""
+    en_draft = f"""---
+title: "US Pre-Market Watchlist"
+riskScore: {risk.composite_score}
+riskZone: "{risk.zone}"
+riskZoneLabelZh: "Neutral (Divergent Signals)"
+---
+Dow Jones futures trade at {ym.formatted_close} ({ym.formatted_daily}) while Nasdaq futures stand at {nq.formatted_close} ({nq.formatted_daily}).
+"""
+    assert validate_stage_b(zh_cn_draft, snap, risk).passed
+    assert validate_stage_b(en_draft, snap, risk).passed
+
+    # Mismatched zone label (RED label on YELLOW risk) must still FAIL
+    bad_label = f"""---
+title: "US Pre-Market Watchlist"
+riskScore: {risk.composite_score}
+riskZone: "{risk.zone}"
+riskZoneLabelZh: "Elevated Volatility (High-Stress Zone)"
+---
+Dow Jones futures trade at {ym.formatted_close}.
+"""
+    res_bad = validate_stage_b(bad_label, snap, risk)
+    assert not res_bad.passed
+    assert any("riskZoneLabelZh" in e for e in res_bad.errors)
