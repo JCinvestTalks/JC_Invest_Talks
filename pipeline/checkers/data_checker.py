@@ -130,7 +130,14 @@ def validate_stage_a(
                 f"exceeds ±{rule['max_abs_daily_chg_bps']} bps"
             )
 
-    expected_ids = {"sp500", "nasdaq", "hsi", "hstech", "us10y", "dxy", "usdcnh", "gold", "btc", "vix"}
+    expected_ids = (
+        set(guardrails.keys())
+        if guardrails
+        else {
+            "sp500", "dow", "nasdaq", "hsi", "hstech", "shanghai",
+            "us10y", "dxy", "usdcnh", "gold", "wti_oil", "btc", "vix",
+        }
+    )
     missing = expected_ids - seen_ids
     if missing:
         errors.append(f"Missing required cross_asset IDs: {sorted(missing)}")

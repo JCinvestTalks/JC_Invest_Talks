@@ -8,13 +8,16 @@ const YF_HEADERS = {
 
 const CROSS_ASSET_SPECS = [
   { id: 'sp500', symbol: '^GSPC', range: '1y', precision: 2, isYield: false },
+  { id: 'dow', symbol: '^DJI', range: '3mo', precision: 2, isYield: false },
   { id: 'nasdaq', symbol: '^IXIC', range: '3mo', precision: 2, isYield: false },
   { id: 'hsi', symbol: '^HSI', range: '3mo', precision: 2, isYield: false },
   { id: 'hstech', symbol: '^HSTECH', fallback: '3033.HK', range: '3mo', precision: 2, isYield: false },
+  { id: 'shanghai', symbol: '000001.SS', range: '3mo', precision: 2, isYield: false },
   { id: 'us10y', symbol: '^TNX', range: '3mo', precision: 2, isYield: true },
   { id: 'dxy', symbol: 'DX-Y.NYB', range: '3mo', precision: 2, isYield: false },
   { id: 'usdcnh', symbol: 'CNH=X', range: '3mo', precision: 4, isYield: false },
   { id: 'gold', symbol: 'GC=F', range: '3mo', precision: 2, isYield: false },
+  { id: 'wti_oil', symbol: 'CL=F', range: '3mo', precision: 2, isYield: false },
   { id: 'btc', symbol: 'BTC-USD', range: '3mo', precision: 2, isYield: false },
   { id: 'vix', symbol: '^VIX', range: '3mo', precision: 2, isYield: false },
 ];

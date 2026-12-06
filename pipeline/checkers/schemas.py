@@ -34,14 +34,14 @@ class FormattedAssetValues(BaseModel):
 
 
 class CrossAssetItem(BaseModel):
-    """One asset row in the 10-item Cross-Asset Market Data Summary."""
+    """One asset row in the Cross-Asset Market Data Summary."""
 
     id: str
     name_zh: str
     name_en: str
     ticker: str
     source: str
-    asset_class: Literal["equity_us", "equity_hk", "bond_yield", "fx", "commodity", "crypto", "volatility"]
+    asset_class: Literal["equity_us", "equity_hk", "equity_cn", "bond_yield", "fx", "commodity", "crypto", "volatility"]
     as_of_date: str  # YYYY-MM-DD
     latest_close: float
     prev_close: float
@@ -114,9 +114,9 @@ class MarketSnapshot(BaseModel):
 
     @field_validator("cross_asset")
     @classmethod
-    def check_ten_assets(cls, v: List[CrossAssetItem]) -> List[CrossAssetItem]:
-        if len(v) != 10:
-            raise ValueError(f"cross_asset must contain exactly 10 items, got {len(v)}")
+    def check_cross_assets_non_empty(cls, v: List[CrossAssetItem]) -> List[CrossAssetItem]:
+        if len(v) < 10:
+            raise ValueError(f"cross_asset must contain at least 10 items, got {len(v)}")
         return v
 
 

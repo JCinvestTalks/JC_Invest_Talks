@@ -13,6 +13,17 @@ cross_asset:
     max_abs_daily_chg_pct: 12.0
     aliases: ["標普500", "標普", "S&P 500", "S&P500", "SPX"]
 
+  - id: dow
+    name_zh: 道瓊斯工業指數
+    name_en: Dow Jones
+    ticker: "^DJI"
+    fallback_ticker: "DIA"
+    asset_class: equity_us
+    unit: pts
+    precision: 2
+    max_abs_daily_chg_pct: 12.0
+    aliases: ["道瓊斯", "道指", "道瓊斯工業指數", "Dow Jones", "DJIA"]
+
   - id: nasdaq
     name_zh: 納斯達克綜合指數
     name_en: Nasdaq Composite
@@ -45,6 +56,16 @@ cross_asset:
     precision: 2
     max_abs_daily_chg_pct: 15.0
     aliases: ["恒生科技指數", "恒生科指", "科指", "HSTECH"]
+
+  - id: shanghai
+    name_zh: 上證綜合指數
+    name_en: Shanghai Composite
+    ticker: "000001.SS"
+    asset_class: equity_cn
+    unit: pts
+    precision: 2
+    max_abs_daily_chg_pct: 12.0
+    aliases: ["上證", "上證指數", "上證綜合指數", "滬指", "A股", "Shanghai Composite"]
 
   - id: us10y
     name_zh: 美國10年期國債息率
@@ -92,6 +113,19 @@ cross_asset:
     precision: 2
     max_abs_daily_chg_pct: 8.0
     aliases: ["黃金", "金價", "現貨金", "期金", "Gold"]
+
+  - id: wti_oil
+    name_zh: WTI 原油期貨
+    name_en: WTI Crude Oil
+    ticker: "CL=F"
+    fallback_ticker: "USO"
+    asset_class: commodity
+    unit: "USD/bbl"
+    precision: 2
+    min_value: 10.0
+    max_value: 250.0
+    max_abs_daily_chg_pct: 15.0
+    aliases: ["WTI", "美油", "原油", "WTI原油", "紐約期油", "Crude Oil"]
 
   - id: btc
     name_zh: 比特幣
