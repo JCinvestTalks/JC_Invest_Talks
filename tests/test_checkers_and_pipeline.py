@@ -655,3 +655,58 @@ def test_deepseek_top_priority_and_openrouter_fallback(monkeypatch: pytest.Monke
         "https://api.deepseek.com/chat/completions",
         "https://openrouter.ai/api/v1/chat/completions",
     ]
+
+
+def test_trilingual_brief_translation_and_compliance(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "DRAFTS_PENDING_DIR", tmp_path / "pending")
+    monkeypatch.setattr(settings, "DRAFTS_REJECTED_DIR", tmp_path / "rejected")
+    monkeypatch.setattr(settings, "REPO_ROOT", tmp_path)
+
+    zh_cn_disclaimer = get_expected_disclaimer("zh-cn")
+    en_disclaimer = get_expected_disclaimer("en")
+
+    class FakeTrilingualBriefWriter(FakeWriter):
+        def translate_brief(
+            self,
+            zh_hk_content: str,
+            target_lang: str,
+            snapshot: dict[str, Any],
+            risk: dict[str, Any],
+            **kwargs: Any,
+        ) -> str:
+            if target_lang == "zh-cn":
+                return f"---\ntitle: \"港股盘前速览\"\n---\n\n简体中文盘前速览 47/100。\n\n{zh_cn_disclaimer}"
+            return f"---\ntitle: \"HK Pre-Market Brief\"\n---\n\nEnglish institutional pre-market brief 47/100.\n\n{en_disclaimer}"
+
+    writer = FakeTrilingualBriefWriter([CLEAN_BRIEF])
+    pass_data = lambda _text: CheckerResult(checker_name="data_accuracy", status="PASS")
+    orchestrator = PipelineOrchestrator(
+        writer=writer,  # type: ignore[arg-type]
+        compliance_checker=ComplianceChecker(enable_llm=False),
+        style_checker=StyleChecker(enable_llm=False),
+        data_stage_a_fn=lambda: CheckerResult(checker_name="data_accuracy", status="PASS"),
+        data_stage_b_fn=pass_data,
+        max_retries=3,
+    )
+
+    zh_hk = orchestrator.run_single_item(
+        "premarket_brief",
+        market_snapshot={"dummy": True},
+        risk_indicator={"composite_score": 47, "zone_label_zh": "中性震盪"},
+        session="pre_hk",
+        date_str="2026-12-06",
+        dry_run=True,
+    )
+    assert zh_hk.passed
+    translations = orchestrator.translate_brief_locales(
+        zh_hk,
+        market_snapshot={"dummy": True},
+        risk_indicator={"composite_score": 47, "zone_label_zh": "中性震盪"},
+        dry_run=True,
+    )
+    assert len(translations) == 2
+    assert all(t.passed for t in translations)
+    assert (tmp_path / "pending" / "briefs" / "zh-cn" / "2026-12-06-hk.md").exists()
+    assert (tmp_path / "pending" / "briefs" / "en" / "2026-12-06-hk.md").exists()

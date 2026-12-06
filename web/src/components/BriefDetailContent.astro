@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DisclaimerBox from './DisclaimerBox.astro';
+import { COPY, localizedPath, type Lang } from '../lib/i18n';
+
+interface Props {
+  slug: string;
+  title: string;
+  session: 'pre_hk' | 'pre_us';
+  publishedAtHkt: string;
+  riskScore: number;
+  riskZone: 'GREEN' | 'YELLOW' | 'RED';
+  riskZoneLabelZh: string;
+  defenseTipZh: string;
+  summary: string;
+  lang?: Lang;
+}
+
+const {
+  slug,
+  title,
+  session,
+  publishedAtHkt,
+  riskScore,
+  riskZone,
+  riskZoneLabelZh,
+  defenseTipZh,
+  summary,
+  lang = 'zh-hk',
+} = Astro.props;
+
+const t = COPY[lang];
+const homeHref = localizedPath(lang, '/');
+const briefsHref = localizedPath(lang, '/briefs');
+const currentPath = `${briefsHref}/${slug}`;
+
+const sessionLabel = session === 'pre_hk' ? t.brief.sessionHk : t.brief.sessionUs;
+const zoneLabel = lang === 'zh-hk' ? riskZoneLabelZh : t.risk.zones[riskZone];
+const defensePrefix = lang === 'en' ? 'Defense Tip: ' : lang === 'zh-cn' ? '风控提示：' : '風控提示：';
+const backToBriefsLabel =
+  lang === 'en' ? 'All Pre-Market Watchlists' : lang === 'zh-cn' ? '返回全部盘前清单' : '返回全部盤前清單';
+const backToHomeLabel =
+  lang === 'en'
+    ? 'Home & Cross-Asset Summary'
+    : lang === 'zh-cn'
+      ? '返回首页与跨资产数据一览'
+      : '返回首頁與跨資產數據一覽';
+
+const zoneClass = {
+  GREEN: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  YELLOW: 'bg-amber-50 text-amber-800 border-amber-200',
+  RED: 'bg-rose-50 text-rose-800 border-rose-200',
+}[riskZone];
+---
+
+<BaseLayout
+  title={title}
+  description={summary}
+  ogType="article"
+  publishedTime={publishedAtHkt}
+  currentPath={currentPath}
+  lang={lang}
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <nav class="text-xs text-sand-600 mb-6 flex items-center gap-2">
+      <a href={homeHref} class="hover:text-gold-600 transition-colors">{t.nav.home}</a>
+      <span>/</span>
+      <a href={briefsHref} class="hover:text-gold-600 transition-colors">{t.brief.sectionTitle}</a>
+    </nav>
+
+    <!-- Top Risk Indicator Summary Card -->
+    <div class="bg-surface border border-sand-200 rounded-lg p-5 mb-8 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="px-2.5 py-0.5 rounded bg-espresso-900 text-gold-300 text-xs font-semibold">
+          {sessionLabel}
+        </span>
+        <span class="text-xs text-sand-600 font-mono tabular-nums">{publishedAtHkt} HKT</span>
+      </div>
+
+      <h1 class="font-serif font-bold text-2xl sm:text-3xl text-ink leading-snug">
+        {title}
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <span class:list={['inline-flex items-center px-3 py-1 rounded-full border text-xs font-semibold font-mono tabular-nums', zoneClass]}>
+          {t.brief.riskScorePrefix}：{riskScore} / 100（{zoneLabel}）
+        </span>
+      </div>
+
+      <div class="text-sm text-espresso-800 bg-sand-50 border-l-4 border-gold-500 px-3.5 py-2.5 rounded-r">
+        <span class="font-semibold text-ink">{defensePrefix}</span>{defenseTipZh}
+      </div>
+    </div>
+
+    <div class="prose max-w-none prose-headings:font-serif prose-p:leading-relaxed prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r">
+      <slot />
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-sand-200 space-y-6">
+      <DisclaimerBox variant="light" lang={lang} />
+      <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
+        <a href={briefsHref} class="font-medium text-gold-600 hover:text-espresso-900 transition-colors">
+          &larr; {backToBriefsLabel}
+        </a>
+        <a href={homeHref} class="font-medium text-sand-700 hover:text-espresso-900 transition-colors">
+          {backToHomeLabel} &rarr;
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

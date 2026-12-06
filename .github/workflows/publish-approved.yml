@@ -9,6 +9,8 @@ on:
       - "drafts/pending/articles/zh-cn/*.md"
       - "drafts/pending/articles/en/*.md"
       - "drafts/pending/briefs/*.md"
+      - "drafts/pending/briefs/zh-cn/*.md"
+      - "drafts/pending/briefs/en/*.md"
       - "drafts/pending/fb/*.md"
 
 permissions:
@@ -26,7 +28,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          mkdir -p content/articles content/articles/zh-cn content/articles/en content/briefs drafts/published
+          mkdir -p content/articles content/articles/zh-cn content/articles/en content/briefs content/briefs/zh-cn content/briefs/en drafts/published
 
           shopt -s nullglob
           for f in drafts/pending/articles/*.md; do
@@ -40,6 +42,12 @@ jobs:
           done
           for f in drafts/pending/briefs/*.md; do
             git mv -f "$f" "content/briefs/$(basename "$f")"
+          done
+          for f in drafts/pending/briefs/zh-cn/*.md; do
+            git mv -f "$f" "content/briefs/zh-cn/$(basename "$f")"
+          done
+          for f in drafts/pending/briefs/en/*.md; do
+            git mv -f "$f" "content/briefs/en/$(basename "$f")"
           done
           for f in drafts/pending/fb/*.md; do
             git mv -f "$f" "drafts/published/$(basename "$f")"

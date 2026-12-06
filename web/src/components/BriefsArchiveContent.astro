@@ -11,7 +11,7 @@ const { lang = 'zh-hk' } = Astro.props;
 const t = COPY[lang].brief;
 const zones = COPY[lang].risk.zones;
 const currentPath = localizedPath(lang, '/briefs');
-const showOriginalBadge = Boolean(t.originalLangBadge);
+const briefsBase = currentPath;
 
 const zoneBadgeMap: Record<'GREEN' | 'YELLOW' | 'RED', string> = {
   GREEN: 'bg-emerald-50 text-emerald-800 border-emerald-200',
@@ -19,10 +19,14 @@ const zoneBadgeMap: Record<'GREEN' | 'YELLOW' | 'RED', string> = {
   RED: 'bg-rose-50 text-rose-800 border-rose-200',
 };
 
-const allBriefs = (await getCollection('briefs'))
+const briefCollection =
+  lang === 'zh-cn' ? 'briefsZhCn' : lang === 'en' ? 'briefsEn' : 'briefs';
+
+const allBriefs = (await getCollection(briefCollection))
   .sort((a, b) => b.data.publishedAtHkt.localeCompare(a.data.publishedAtHkt))
   .map((entry) => ({
     id: entry.id,
+    href: `${briefsBase}/${entry.id}`,
     title: entry.data.title,
     date: entry.data.date,
     session: entry.data.session,
@@ -51,14 +55,7 @@ const hasUs = usBriefs.length > 0;
       <div class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-2">
         {t.archiveEyebrow}
       </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <h1 class="font-serif font-bold text-2xl sm:text-3xl text-ink">{t.archiveTitle}</h1>
-        {showOriginalBadge && (
-          <span class="px-2.5 py-0.5 rounded bg-sand-100 text-sand-700 text-xs">
-            {t.originalLangBadge}
-          </span>
-        )}
-      </div>
+      <h1 class="font-serif font-bold text-2xl sm:text-3xl text-ink">{t.archiveTitle}</h1>
       <p class="text-sm text-sand-700 mt-2 max-w-2xl leading-relaxed">
         {t.archiveDescription}
       </p>
@@ -87,12 +84,12 @@ const hasUs = usBriefs.length > 0;
                 <span class="text-xs text-sand-600 font-mono tabular-nums">{item.publishedAtHkt} HKT</span>
               </div>
               <h3 class="font-serif font-bold text-lg text-ink leading-snug mb-1.5">
-                <a href={`/briefs/${item.id}`} class="hover:text-gold-600 transition-colors">
+                <a href={item.href} class="hover:text-gold-600 transition-colors">
                   {item.title}
                 </a>
               </h3>
               <p class="text-sm text-sand-700 leading-relaxed mb-3">{item.summary}</p>
-              <a href={`/briefs/${item.id}`} class="text-xs font-semibold text-gold-600 hover:text-espresso-900 transition-colors">
+              <a href={item.href} class="text-xs font-semibold text-gold-600 hover:text-espresso-900 transition-colors">
                 {t.readMore} &rarr;
               </a>
             </article>
@@ -128,12 +125,12 @@ const hasUs = usBriefs.length > 0;
                 <span class="text-xs text-sand-600 font-mono tabular-nums">{item.publishedAtHkt} HKT</span>
               </div>
               <h3 class="font-serif font-bold text-lg text-ink leading-snug mb-1.5">
-                <a href={`/briefs/${item.id}`} class="hover:text-gold-600 transition-colors">
+                <a href={item.href} class="hover:text-gold-600 transition-colors">
                   {item.title}
                 </a>
               </h3>
               <p class="text-sm text-sand-700 leading-relaxed mb-3">{item.summary}</p>
-              <a href={`/briefs/${item.id}`} class="text-xs font-semibold text-gold-600 hover:text-espresso-900 transition-colors">
+              <a href={item.href} class="text-xs font-semibold text-gold-600 hover:text-espresso-900 transition-colors">
                 {t.readMore} &rarr;
               </a>
             </article>

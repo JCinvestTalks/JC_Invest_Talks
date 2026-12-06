@@ -194,16 +194,19 @@ class PipelineOrchestrator:
             checker_results=last_results,
         )
 
-    def translate_article_locales(
+    def _translate_content_locales(
         self,
         zh_hk_outcome: GenerationOutcome,
         market_snapshot: dict[str, Any],
         risk_indicator: dict[str, Any],
         *,
+        content_type: ContentType,
+        subdir_name: str,
+        translate_fn: Callable[..., str],
         target_langs: tuple[str, ...] = ("zh-cn", "en"),
         dry_run: bool = False,
     ) -> list[GenerationOutcome]:
-        """Translate a passing zh-hk article into zh-cn and en, verifying Data Stage B + Compliance blocklist/disclaimer."""
+        """Translate a passing zh-hk article or premarket_brief into zh-cn and en, verifying Data Stage B + Compliance."""
         slug_filename = zh_hk_outcome.output_path.name
         translation_outcomes: list[GenerationOutcome] = []
 
@@ -215,9 +218,9 @@ class PipelineOrchestrator:
             passed = False
 
             for attempt in range(1, self.max_retries + 1):
-                translated_text = self.writer.translate_article(
+                translated_text = translate_fn(
                     zh_hk_outcome.draft_text,
-                    lang,  # type: ignore[arg-type]
+                    lang,
                     market_snapshot,
                     risk_indicator,
                     revision_feedback=revision_feedback or None,
@@ -229,7 +232,7 @@ class PipelineOrchestrator:
 
                 gate_summary = ", ".join(f"{r.checker_name}={r.status}" for r in last_results)
                 print(
-                    f"[ATTEMPT {attempt}/{self.max_retries}] article ({lang}): {gate_summary}",
+                    f"[ATTEMPT {attempt}/{self.max_retries}] {content_type} ({lang}): {gate_summary}",
                     flush=True,
                 )
                 for r in last_results:
@@ -238,13 +241,13 @@ class PipelineOrchestrator:
                             print(f"  - [{r.checker_name}] {err}", flush=True)
 
                 if all(r.passed for r in last_results):
-                    out_dir = settings.DRAFTS_PENDING_DIR / "articles" / lang
+                    out_dir = settings.DRAFTS_PENDING_DIR / subdir_name / lang
                     out_dir.mkdir(parents=True, exist_ok=True)
                     out_path = out_dir / slug_filename
                     out_path.write_text(translated_text + "\n", encoding="utf-8")
                     translation_outcomes.append(
                         GenerationOutcome(
-                            content_type="article",
+                            content_type=content_type,
                             passed=True,
                             attempts=attempt,
                             draft_text=translated_text,
@@ -268,7 +271,7 @@ class PipelineOrchestrator:
             if not passed:
                 settings.DRAFTS_REJECTED_DIR.mkdir(parents=True, exist_ok=True)
                 stamp = datetime.now(HKT).strftime("%Y%m%d-%H%M%S")
-                rejected_path = settings.DRAFTS_REJECTED_DIR / f"{stamp}-article-{lang}-rejected.md"
+                rejected_path = settings.DRAFTS_REJECTED_DIR / f"{stamp}-{content_type}-{lang}-rejected.md"
                 audit_dump = json.dumps([r.model_dump() for r in last_results], ensure_ascii=False, indent=2)
                 rejected_path.write_text(
                     f"{translated_text}\n\n<!-- REJECTED_AUDIT_LOG\n{audit_dump}\n-->\n",
@@ -277,7 +280,7 @@ class PipelineOrchestrator:
                 all_errors = [err for r in last_results if not r.passed for err in r.errors]
                 try:
                     notify_pipeline_failure(
-                        content_type=f"article ({lang})",
+                        content_type=f"{content_type} ({lang})",
                         errors=all_errors,
                         rejected_path=str(rejected_path.relative_to(settings.REPO_ROOT)),
                         dry_run=dry_run,
@@ -286,7 +289,7 @@ class PipelineOrchestrator:
                     print(f"[WARN] Telegram translation failure alert could not be sent: {exc}", file=sys.stderr)
                 translation_outcomes.append(
                     GenerationOutcome(
-                        content_type="article",
+                        content_type=content_type,
                         passed=False,
                         attempts=self.max_retries,
                         draft_text=translated_text,
@@ -297,6 +300,48 @@ class PipelineOrchestrator:
                 )
 
         return translation_outcomes
+
+    def translate_article_locales(
+        self,
+        zh_hk_outcome: GenerationOutcome,
+        market_snapshot: dict[str, Any],
+        risk_indicator: dict[str, Any],
+        *,
+        target_langs: tuple[str, ...] = ("zh-cn", "en"),
+        dry_run: bool = False,
+    ) -> list[GenerationOutcome]:
+        """Translate a passing zh-hk article into zh-cn and en, verifying Data Stage B + Compliance blocklist/disclaimer."""
+        return self._translate_content_locales(
+            zh_hk_outcome,
+            market_snapshot,
+            risk_indicator,
+            content_type="article",
+            subdir_name="articles",
+            translate_fn=self.writer.translate_article,
+            target_langs=target_langs,
+            dry_run=dry_run,
+        )
+
+    def translate_brief_locales(
+        self,
+        zh_hk_outcome: GenerationOutcome,
+        market_snapshot: dict[str, Any],
+        risk_indicator: dict[str, Any],
+        *,
+        target_langs: tuple[str, ...] = ("zh-cn", "en"),
+        dry_run: bool = False,
+    ) -> list[GenerationOutcome]:
+        """Translate a passing zh-hk Pre-Market Brief into zh-cn and en, verifying Data Stage B + Compliance."""
+        return self._translate_content_locales(
+            zh_hk_outcome,
+            market_snapshot,
+            risk_indicator,
+            content_type="premarket_brief",
+            subdir_name="briefs",
+            translate_fn=self.writer.translate_brief,
+            target_langs=target_langs,
+            dry_run=dry_run,
+        )
 
     def run_mode(
         self,
@@ -364,6 +409,15 @@ class PipelineOrchestrator:
             if ctype == "article" and outcome.passed:
                 outcomes.extend(
                     self.translate_article_locales(
+                        outcome,
+                        market_snapshot,
+                        risk_indicator,
+                        dry_run=dry_run,
+                    )
+                )
+            elif ctype == "premarket_brief" and outcome.passed:
+                outcomes.extend(
+                    self.translate_brief_locales(
                         outcome,
                         market_snapshot,
                         risk_indicator,

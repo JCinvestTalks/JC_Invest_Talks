@@ -22,7 +22,9 @@ const articlesHref = localizedPath(lang, '/articles');
 const snapshot = loadMarketSnapshot();
 const risk = loadRiskIndicator();
 
-const allBriefs: BriefSummaryItem[] = (await getCollection('briefs'))
+const briefCollection =
+  lang === 'zh-cn' ? 'briefsZhCn' : lang === 'en' ? 'briefsEn' : 'briefs';
+const allBriefs: BriefSummaryItem[] = (await getCollection(briefCollection))
   .sort((a, b) => b.data.publishedAtHkt.localeCompare(a.data.publishedAtHkt))
   .map((entry) => ({
     id: entry.id,

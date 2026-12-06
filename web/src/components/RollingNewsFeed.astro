@@ -1,6 +1,6 @@
 ---
 import { COPY, type Lang } from '../lib/i18n';
-import { RSS2JSON_ENDPOINT, RSS_FEED_URL } from '../lib/siteFeatures';
+import { RSS2JSON_ENDPOINT, getRssFeedUrl } from '../lib/siteFeatures';
 
 interface Props {
   lang?: Lang;
@@ -9,12 +9,13 @@ interface Props {
 const { lang = 'zh-hk' } = Astro.props;
 const t = COPY[lang].features.newsFeed;
 const fallbackItems = t.fallbackItems;
+const rssUrl = getRssFeedUrl(lang);
 ---
 
 <div
   class="bg-espresso-950 border-b border-gold-500/25 text-sand-100 overflow-hidden"
   data-rss-ticker
-  data-rss-url={RSS_FEED_URL}
+  data-rss-url={rssUrl}
   data-rss2json-endpoint={RSS2JSON_ENDPOINT}
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center gap-3.5">

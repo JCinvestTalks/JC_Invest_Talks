@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import BriefDetailContent from '../../../components/BriefDetailContent.astro';
+
+export async function getStaticPaths() {
+  const briefs = await getCollection('briefsZhCn');
+  return briefs.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BriefDetailContent
+  slug={entry.id}
+  title={entry.data.title}
+  session={entry.data.session}
+  publishedAtHkt={entry.data.publishedAtHkt}
+  riskScore={entry.data.riskScore}
+  riskZone={entry.data.riskZone}
+  riskZoneLabelZh={entry.data.riskZoneLabelZh}
+  defenseTipZh={entry.data.defenseTipZh}
+  summary={entry.data.summary}
+  lang="zh-cn"
+>
+  <Content />
+</BriefDetailContent>

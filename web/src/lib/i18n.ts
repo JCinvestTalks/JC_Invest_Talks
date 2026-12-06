@@ -27,6 +27,15 @@ export function getSwitchTargets(currentPath: string): Record<Lang, string> {
       en: `/en/articles/${slug}`,
     };
   }
+  const briefMatch = clean.match(/^\/briefs\/([^/]+)\/?$/);
+  if (briefMatch) {
+    const slug = briefMatch[1];
+    return {
+      'zh-hk': `/briefs/${slug}`,
+      'zh-cn': `/zh-cn/briefs/${slug}`,
+      en: `/en/briefs/${slug}`,
+    };
+  }
   const normalized =
     clean.startsWith('/about')
       ? '/about'

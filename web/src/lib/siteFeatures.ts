@@ -1,6 +1,25 @@
-export const RSS_FEED_URL =
+import type { Lang } from './i18n';
+
+export const RSS_FEED_URL_ZH_HK =
+  import.meta.env.PUBLIC_RSS_FEED_URL_ZH_HK ||
+  'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=zh-HK&gl=HK&ceid=HK:zh-Hant';
+
+export const RSS_FEED_URL_ZH_CN =
+  import.meta.env.PUBLIC_RSS_FEED_URL_ZH_CN ||
+  'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=zh-CN&gl=CN&ceid=CN:zh-Hans';
+
+export const RSS_FEED_URL_EN =
+  import.meta.env.PUBLIC_RSS_FEED_URL_EN ||
   import.meta.env.PUBLIC_RSS_FEED_URL ||
   'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664';
+
+export const RSS_FEED_URL = RSS_FEED_URL_EN;
+
+export function getRssFeedUrl(lang: Lang): string {
+  if (lang === 'zh-hk') return RSS_FEED_URL_ZH_HK;
+  if (lang === 'zh-cn') return RSS_FEED_URL_ZH_CN;
+  return RSS_FEED_URL_EN;
+}
 
 export const RSS2JSON_ENDPOINT = 'https://api.rss2json.com/v1/api.json';
 

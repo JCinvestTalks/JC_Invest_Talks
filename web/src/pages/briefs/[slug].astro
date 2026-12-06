@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import DisclaimerBox from '../../components/DisclaimerBox.astro';
+import BriefDetailContent from '../../components/BriefDetailContent.astro';
 
 export async function getStaticPaths() {
   const briefs = await getCollection('briefs');
@@ -13,66 +12,19 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, session, publishedAtHkt, riskScore, riskZone, riskZoneLabelZh, defenseTipZh, summary } = entry.data;
-
-const sessionLabel = session === 'pre_hk' ? '港股盤前必看 (HKT 08:30)' : '美股盤前必看 (HKT 20:30)';
-
-const zoneClass = {
-  GREEN: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  YELLOW: 'bg-amber-50 text-amber-800 border-amber-200',
-  RED: 'bg-rose-50 text-rose-800 border-rose-200',
-}[riskZone];
 ---
 
-<BaseLayout
-  title={title}
-  description={summary}
-  ogType="article"
-  publishedTime={publishedAtHkt}
-  currentPath="/briefs"
+<BriefDetailContent
+  slug={entry.id}
+  title={entry.data.title}
+  session={entry.data.session}
+  publishedAtHkt={entry.data.publishedAtHkt}
+  riskScore={entry.data.riskScore}
+  riskZone={entry.data.riskZone}
+  riskZoneLabelZh={entry.data.riskZoneLabelZh}
+  defenseTipZh={entry.data.defenseTipZh}
+  summary={entry.data.summary}
+  lang="zh-hk"
 >
-  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <nav class="text-xs text-sand-600 mb-6 flex items-center gap-2">
-      <a href="/" class="hover:text-gold-600 transition-colors">首頁</a>
-      <span>/</span>
-      <a href="/briefs" class="hover:text-gold-600 transition-colors">盤前必看清單</a>
-    </nav>
-
-    <!-- Top Risk Indicator Summary Card -->
-    <div class="bg-surface border border-sand-200 rounded-lg p-5 mb-8 shadow-sm space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="px-2.5 py-0.5 rounded bg-espresso-900 text-gold-300 text-xs font-semibold">
-          {sessionLabel}
-        </span>
-        <span class="text-xs text-sand-600 font-mono tabular-nums">{publishedAtHkt} HKT</span>
-      </div>
-
-      <h1 class="font-serif font-bold text-2xl sm:text-3xl text-ink leading-snug">
-        {title}
-      </h1>
-
-      <div class="flex flex-wrap items-center gap-3 pt-1">
-        <span class:list={['inline-flex items-center px-3 py-1 rounded-full border text-xs font-semibold font-mono tabular-nums', zoneClass]}>
-          市場風險溫度計：{riskScore} / 100（{riskZoneLabelZh}）
-        </span>
-      </div>
-
-      <div class="text-sm text-espresso-800 bg-sand-50 border-l-4 border-gold-500 px-3.5 py-2.5 rounded-r">
-        <span class="font-semibold text-ink">風控提示：</span>{defenseTipZh}
-      </div>
-    </div>
-
-    <div class="prose max-w-none prose-headings:font-serif prose-p:leading-relaxed prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r">
-      <Content />
-    </div>
-
-    <div class="mt-10 pt-6 border-t border-sand-200 space-y-6">
-      <DisclaimerBox variant="light" />
-      <div>
-        <a href="/" class="text-sm font-medium text-gold-600 hover:text-espresso-900 transition-colors">
-          &larr; 返回首頁與跨資產數據一覽
-        </a>
-      </div>
-    </div>
-  </article>
-</BaseLayout>
+  <Content />
+</BriefDetailContent>

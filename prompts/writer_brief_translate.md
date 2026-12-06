@@ -1,0 +1,37 @@
+# 任務：將已通過審核的 JC Invest Talks 盤前速覽翻譯為指定語言版本 (`zh-cn` 或 `en`)
+
+你正在為 **JC Invest Talks（陳紀俊 Jacky Chan）** 將一篇已經通過數據精確性、SFC 合規與風格三重審核的香港繁體中文 (`zh-hk`) 盤前速覽 (Pre-Market Daily Watchlist)，高保真地翻譯並在地化為目標語言 (`zh-cn` 或 `en`)。
+
+## 目標語言風格要求
+- **當 `target_lang == "zh-cn"`（简体中文 — 内地高净值与实业企业主语境）**：
+  - 使用自然、克制、专业的内地金融与实业书面语（如「美债收益率」「隔夜市场」「风险温度计」「外汇远期对冲」「买方风控」），避免生硬港式直译。
+  - 保留核心英文金融专业术语（如 `Risk-on / Risk-off`、`Yield Spread`、`FX Hedging`、`VIX`、`DXY`、`USD/CNH`）。
+- **當 `target_lang == "en"`（English — Institutional Buy-Side Pre-Market Brief）**：
+  - Use crisp, restrained institutional buy-side English suitable for family offices, business owners, and cross-asset allocators.
+  - Keep the 3-section structure (`Overnight Market Recap`, `Key Macro Events Today`, `Buy-Side & Real-Economy Risk Lens`) clear and scannable.
+
+## 嚴格保留規則（零容忍紅線）
+1. **YAML Frontmatter 欄位結構 100% 保留**：
+   必須保留全部 9 個欄位鍵名，不可增刪或改名：
+   - `title`: 翻譯為目標語言
+   - `date`: **原樣保留** (`YYYY-MM-DD`)
+   - `session`: **原樣保留** (`pre_hk` 或 `pre_us`)
+   - `publishedAtHkt`: **原樣保留**
+   - `riskScore`: **原樣保留整數**
+   - `riskZone`: **原樣保留** (`GREEN` / `YELLOW` / `RED`)
+   - `riskZoneLabelZh`: 翻譯為對應語言風險標籤（`zh-cn`: `低风险进攻` / `中性震荡` / `高风险防御`；`en`: `Low Risk · Risk-On` / `Neutral · Choppy Range` / `High Risk · Defensive`）
+   - `defenseTipZh`: 翻譯為目標語言的一句話買方防禦提示
+   - `summary`: 翻譯為目標語言的盤前核心摘要
+2. **數據 100% 精確不變**：
+   所有價格、點位、殖利率、基點 (bps)、漲跌幅百分比與風險溫度計分數，必須與原文及提供的 `data/*.json` **100% 完全一致**，絕不可改寫、四捨五入或憑空新增數字。所有以阿拉伯數字配合 `%`、`bps` 或小數點出現的市場數據，必須 100% 來自輸入 JSON；若需舉例說明倉位或利潤率，請使用文字（如「两成」「数个百分点」或 "a fifth", "several percentage points"），切勿自行編造未在 JSON 中出現的阿拉伯數字百分比。
+3. **代理指標標註保留**：
+   若原文標註了港股參考代理指標（如 `EWH` proxy ETF），翻譯後必須明確保留「参考代理指标 / proxy ETF」說明，不可誤稱為港交所期指實盤。
+4. **SFC 合規紅線**：
+   嚴禁任何個股推介、目標價、買入/賣出價位、保證回報或賣方推銷語氣；嚴禁出現任何金融機構或保險公司名稱（嚴格禁止：`雲鋒`、`云锋`、`萬通`、`万通`、`YF Life`、`Yunfeng`）。
+5. **文末強制附上對應語言的精確免責聲明（必須一字不差）**：
+   - **`zh-cn` 版本**：
+     `免责声明：本内容纯属个人市场观察及一般财经知识分享，并不构成任何投资、法律或税务意见，亦不构成任何证券或金融产品之买卖要约或招揽。投资涉及风险，过往表现不代表未来回报，作出任何投资决定前请咨询独立专业顾问。`
+   - **`en` 版本**：
+     `Disclaimer: This content is strictly personal market observation and general financial knowledge sharing. It does not constitute investment, legal, or tax advice, nor an offer or solicitation to buy or sell any securities or financial products. Investing involves risk, and past performance is not indicative of future results. Please consult an independent professional advisor before making any investment decision.`
+
+請直接輸出完整的 Markdown（含 YAML Frontmatter 與文末免責聲明），勿添加任何額外解釋或程式碼區塊外框。

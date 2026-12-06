@@ -92,7 +92,7 @@ const currentYear = new Date().getFullYear();
           return;
         }
         var p = window.location.pathname || '/';
-        var localizable = /^\/(?:about\/?|articles(?:\/[^/]+)?\/?|briefs\/?)?$/.test(p);
+        var localizable = /^\/(?:about\/?|articles(?:\/[^/]+)?\/?|briefs(?:\/[^/]+)?\/?)?$/.test(p);
         if (!localizable) return;
 
         var raw = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();

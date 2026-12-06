@@ -14,6 +14,18 @@ const articleSchema = z.object({
   readingTimeMin: z.number().default(4),
 });
 
+const briefSchema = z.object({
+  title: z.string(),
+  date: z.string(),
+  session: z.enum(['pre_hk', 'pre_us']),
+  publishedAtHkt: z.string(),
+  riskScore: z.number(),
+  riskZone: z.enum(['GREEN', 'YELLOW', 'RED']),
+  riskZoneLabelZh: z.string(),
+  defenseTipZh: z.string(),
+  summary: z.string(),
+});
+
 const articles = defineCollection({
   loader: glob({ pattern: '*.md', base: '../content/articles' }),
   schema: articleSchema,
@@ -30,18 +42,18 @@ const articlesEn = defineCollection({
 });
 
 const briefs = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: '../content/briefs' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.string(),
-    session: z.enum(['pre_hk', 'pre_us']),
-    publishedAtHkt: z.string(),
-    riskScore: z.number(),
-    riskZone: z.enum(['GREEN', 'YELLOW', 'RED']),
-    riskZoneLabelZh: z.string(),
-    defenseTipZh: z.string(),
-    summary: z.string(),
-  }),
+  loader: glob({ pattern: '*.md', base: '../content/briefs' }),
+  schema: briefSchema,
+});
+
+const briefsZhCn = defineCollection({
+  loader: glob({ pattern: '*.md', base: '../content/briefs/zh-cn' }),
+  schema: briefSchema,
+});
+
+const briefsEn = defineCollection({
+  loader: glob({ pattern: '*.md', base: '../content/briefs/en' }),
+  schema: briefSchema,
 });
 
 export const collections = {
@@ -49,4 +61,6 @@ export const collections = {
   articlesZhCn,
   articlesEn,
   briefs,
+  briefsZhCn,
+  briefsEn,
 };

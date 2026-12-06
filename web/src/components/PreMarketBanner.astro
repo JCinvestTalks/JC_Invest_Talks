@@ -1,5 +1,5 @@
 ---
-import { COPY, type Lang } from '../lib/i18n';
+import { COPY, localizedPath, type Lang } from '../lib/i18n';
 
 export interface BriefSummaryItem {
   id: string;
@@ -22,9 +22,9 @@ interface Props {
 const { session, briefs, lang = 'zh-hk' } = Astro.props;
 const t = COPY[lang].brief;
 const zones = COPY[lang].risk.zones;
+const briefsBase = localizedPath(lang, '/briefs');
 
 const sessionLabel = session === 'pre_hk' ? t.sessionHk : t.sessionUs;
-const showOriginalBadge = Boolean(t.originalLangBadge);
 
 const zoneBadgeMap: Record<'GREEN' | 'YELLOW' | 'RED', string> = {
   GREEN: 'bg-emerald-50 text-emerald-800 border-emerald-200',
@@ -36,6 +36,7 @@ const latestRaw = briefs[0] || null;
 const latest = latestRaw
   ? {
       ...latestRaw,
+      href: `${briefsBase}/${latestRaw.id}`,
       zoneLabel: lang === 'zh-hk' ? latestRaw.riskZoneLabelZh : zones[latestRaw.riskZone],
       badgeClass: zoneBadgeMap[latestRaw.riskZone],
     }
@@ -43,6 +44,7 @@ const latest = latestRaw
 
 const olderItems = briefs.slice(1, 6).map((b) => ({
   ...b,
+  href: `${briefsBase}/${b.id}`,
   badgeClass: zoneBadgeMap[b.riskZone],
 }));
 const hasOlder = olderItems.length > 0;
@@ -54,11 +56,6 @@ const hasOlder = olderItems.length > 0;
     <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-espresso-900 text-gold-300 text-xs font-semibold tracking-wide">
       {sessionLabel}
     </span>
-    {showOriginalBadge && (
-      <span class="inline-flex items-center px-2 py-0.5 rounded bg-sand-100 text-sand-700 text-[11px]">
-        {t.originalLangBadge}
-      </span>
-    )}
   </div>
 
   <!-- Latest Brief Card -->
@@ -73,7 +70,7 @@ const hasOlder = olderItems.length > 0;
         </div>
 
         <h3 class="font-serif font-bold text-base sm:text-lg text-ink leading-snug">
-          <a href={`/briefs/${latest.id}`} class="hover:text-gold-600 transition-colors">
+          <a href={latest.href} class="hover:text-gold-600 transition-colors">
             {latest.title}
           </a>
         </h3>
@@ -84,7 +81,7 @@ const hasOlder = olderItems.length > 0;
 
         <div class="pt-1">
           <a
-            href={`/briefs/${latest.id}`}
+            href={latest.href}
             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-espresso-900 hover:bg-espresso-800 text-gold-300 border border-gold-500/40 text-xs font-medium transition-colors"
           >
             {t.readMore} &rarr;
@@ -109,7 +106,7 @@ const hasOlder = olderItems.length > 0;
               <div class="min-w-0 flex items-center gap-2">
                 <span class="text-xs font-mono tabular-nums text-sand-600 shrink-0">{item.date}</span>
                 <a
-                  href={`/briefs/${item.id}`}
+                  href={item.href}
                   class="text-xs sm:text-sm text-espresso-800 hover:text-gold-600 truncate transition-colors"
                   title={item.title}
                 >

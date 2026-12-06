@@ -121,22 +121,22 @@ class WriterAgent:
             api_key=self.api_key,
         )
 
-    def translate_article(
+    def _translate_markdown(
         self,
         zh_hk_content: str,
         target_lang: Literal["zh-cn", "en"],
         snapshot: dict[str, Any],
         risk: dict[str, Any],
         *,
+        prompt_filename: str,
         revision_feedback: list[str] | None = None,
         previous_draft: str | None = None,
     ) -> str:
-        """Translate an approved zh-hk deep-dive article into zh-cn or en preserving all numbers and frontmatter."""
         if target_lang not in ("zh-cn", "en"):
             raise ValueError(f"Unsupported target_lang: {target_lang}")
 
         persona = settings.load_prompt("persona_jacky.md")
-        translate_prompt = settings.load_prompt("writer_article_translate.md")
+        translate_prompt = settings.load_prompt(prompt_filename)
         system_instruction = f"{persona}\n\n---\n\n{translate_prompt}"
 
         ground_truth = {
@@ -172,4 +172,46 @@ class WriterAgent:
             provider=self.provider,
             client=self._client,
             api_key=self.api_key,
+        )
+
+    def translate_article(
+        self,
+        zh_hk_content: str,
+        target_lang: Literal["zh-cn", "en"],
+        snapshot: dict[str, Any],
+        risk: dict[str, Any],
+        *,
+        revision_feedback: list[str] | None = None,
+        previous_draft: str | None = None,
+    ) -> str:
+        """Translate an approved zh-hk deep-dive article into zh-cn or en preserving all numbers and frontmatter."""
+        return self._translate_markdown(
+            zh_hk_content,
+            target_lang,
+            snapshot,
+            risk,
+            prompt_filename="writer_article_translate.md",
+            revision_feedback=revision_feedback,
+            previous_draft=previous_draft,
+        )
+
+    def translate_brief(
+        self,
+        zh_hk_content: str,
+        target_lang: Literal["zh-cn", "en"],
+        snapshot: dict[str, Any],
+        risk: dict[str, Any],
+        *,
+        revision_feedback: list[str] | None = None,
+        previous_draft: str | None = None,
+    ) -> str:
+        """Translate an approved zh-hk Pre-Market Brief into zh-cn or en preserving all numbers and frontmatter."""
+        return self._translate_markdown(
+            zh_hk_content,
+            target_lang,
+            snapshot,
+            risk,
+            prompt_filename="writer_brief_translate.md",
+            revision_feedback=revision_feedback,
+            previous_draft=previous_draft,
         )
