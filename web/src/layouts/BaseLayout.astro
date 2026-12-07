@@ -11,6 +11,7 @@ interface Props {
   publishedTime?: string;
   currentPath?: string;
   lang?: Lang;
+  faqItems?: Array<{ question: string; answer: string }>;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   publishedTime,
   currentPath = '/',
   lang = 'zh-hk',
+  faqItems = [],
 } = Astro.props;
 
 const t = COPY[lang];
@@ -28,7 +30,9 @@ const resolvedDescription = description || t.defaultDescription;
 const siteName = t.brandName;
 const isHomeTitle = title === '首頁' || title === '首页' || title === 'Home';
 const fullTitle = isHomeTitle ? `${siteName}｜${t.brandTagline}` : `${title}｜${siteName}`;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://jc-invest-talks-eight.vercel.app').toString();
+const siteOrigin = 'https://jcitalks.com';
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = `${siteOrigin}/JC-Invest-Talks-FB-Cover-1640x624-HD.png`;
 
 const homeHref = localizedPath(lang, '/');
 const briefsHref = localizedPath(lang, '/briefs');
@@ -53,7 +57,11 @@ const langSwitchItems: Array<{ code: Lang; label: string; href: string; active: 
 
 const currentYear = new Date().getFullYear();
 
-const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://jc-invest-talks-eight.vercel.app').replace(/\/$/, '');
+const alternateUrls = {
+  'zh-HK': new URL(switchTargets['zh-hk'], siteOrigin).toString(),
+  'zh-CN': new URL(switchTargets['zh-cn'], siteOrigin).toString(),
+  en: new URL(switchTargets.en, siteOrigin).toString(),
+};
 const schemaInLanguage = lang === 'zh-cn' ? 'zh-CN' : lang === 'en' ? 'en' : 'zh-HK';
 const normalizedPublishedIso = publishedTime
   ? publishedTime.includes('T')
@@ -63,7 +71,60 @@ const normalizedPublishedIso = publishedTime
       : `${publishedTime.replace(' ', 'T')}:00+08:00`
   : undefined;
 
+const breadcrumbItems: Array<Record<string, unknown>> = [
+  {
+    '@type': 'ListItem',
+    position: 1,
+    name: t.nav.home,
+    item: new URL(homeHref, siteOrigin).toString(),
+  },
+];
+if (currentPath !== homeHref) {
+  if (currentPath.startsWith(`${articlesHref}/`)) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: t.nav.articles,
+      item: new URL(articlesHref, siteOrigin).toString(),
+    });
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: title,
+      item: canonicalUrl,
+    });
+  } else if (currentPath.startsWith(`${briefsHref}/`)) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: t.nav.briefs,
+      item: new URL(briefsHref, siteOrigin).toString(),
+    });
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: title,
+      item: canonicalUrl,
+    });
+  } else {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: title,
+      item: canonicalUrl,
+    });
+  }
+}
+
 const schemaGraph: Record<string, unknown>[] = [
+  {
+    '@type': 'WebSite',
+    '@id': `${siteOrigin}/#website`,
+    name: 'JC 財策室 | JC Invest Talks',
+    url: `${siteOrigin}/`,
+    inLanguage: ['zh-HK', 'zh-CN', 'en'],
+    publisher: { '@id': `${siteOrigin}/#organization` },
+  },
   {
     '@type': 'Organization',
     '@id': `${siteOrigin}/#organization`,
@@ -111,6 +172,11 @@ const schemaGraph: Record<string, unknown>[] = [
       'https://www.youtube.com/@InvestTalksJC',
     ],
   },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbItems,
+  },
 ];
 
 if (ogType === 'article') {
@@ -119,14 +185,33 @@ if (ogType === 'article') {
     '@id': `${canonicalUrl}#article`,
     headline: title,
     description: resolvedDescription,
+    image: ogImageUrl,
     inLanguage: schemaInLanguage,
     ...(normalizedPublishedIso ? { datePublished: normalizedPublishedIso, dateModified: normalizedPublishedIso } : {}),
     author: { '@id': `${siteOrigin}/#author-jc` },
     publisher: { '@id': `${siteOrigin}/#organization` },
+    isPartOf: { '@id': `${siteOrigin}/#website` },
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': canonicalUrl,
     },
+  });
+}
+
+if (faqItems.length > 0) {
+  schemaGraph.push({
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
+    url: canonicalUrl,
+    inLanguage: schemaInLanguage,
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
   });
 }
 
@@ -144,6 +229,10 @@ const jsonLdString = JSON.stringify({
     <title>{fullTitle}</title>
     <meta name="description" content={resolvedDescription} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="zh-HK" href={alternateUrls['zh-HK']} />
+    <link rel="alternate" hreflang="zh-CN" href={alternateUrls['zh-CN']} />
+    <link rel="alternate" hreflang="en" href={alternateUrls.en} />
+    <link rel="alternate" hreflang="x-default" href={alternateUrls['zh-HK']} />
 
     <!-- OpenGraph / Facebook -->
     <meta property="og:type" content={ogType} />
@@ -152,12 +241,17 @@ const jsonLdString = JSON.stringify({
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={resolvedDescription} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1640" />
+    <meta property="og:image:height" content="624" />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={resolvedDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Schema.org JSON-LD (SEO & AI Search Entity Graph) -->
     <script type="application/ld+json" set:html={jsonLdString} />

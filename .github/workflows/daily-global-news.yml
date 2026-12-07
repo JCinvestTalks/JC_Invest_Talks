@@ -46,6 +46,6 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://jc-invest-talks-eight.vercel.app' }}
+          SITE_URL: 'https://jcitalks.com'
         run: |
           python -m pipeline.orchestrator --mode global_news_brief --collect

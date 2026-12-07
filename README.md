@@ -44,7 +44,7 @@
   - `FRED_API_KEY`：（選填）FRED API 金鑰
   - `GEMINI_API_KEY`：（選填，僅在切換 `LLM_PROVIDER=gemini` 時需要）
 - **Repository Variables**：
-  - `SITE_URL`：你的 Vercel 網站網址（例如 `https://jc-invest-talks.vercel.app`）
+  - `SITE_URL`：正式網站網址（`https://jcitalks.com`）
 
 ### 步驟 3：連接 Vercel 部署靜態網站
 1. 登入 [Vercel](https://vercel.com/) → **Add New Project** → 匯入此 GitHub Repo。

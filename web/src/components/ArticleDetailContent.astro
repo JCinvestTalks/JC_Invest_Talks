@@ -17,6 +17,7 @@ interface Props {
   riskScoreAtPublish?: number;
   riskZoneAtPublish?: 'GREEN' | 'YELLOW' | 'RED';
   summary: string;
+  rawBody?: string;
   lang?: Lang;
 }
 
@@ -32,8 +33,32 @@ const {
   riskScoreAtPublish,
   riskZoneAtPublish,
   summary,
+  rawBody = '',
   lang = 'zh-hk',
 } = Astro.props;
+
+function extractFaqItems(markdown: string): Array<{ question: string; answer: string }> {
+  if (!markdown) return [];
+  const faqHeaderMatch = markdown.match(/^##\s+(?:常見問題（FAQ）|常见问题（FAQ）|Frequently Asked Questions \(FAQ\))\s*$/m);
+  if (!faqHeaderMatch || faqHeaderMatch.index === undefined) return [];
+  const afterFaq = markdown.slice(faqHeaderMatch.index + faqHeaderMatch[0].length);
+  const stopIdx = afterFaq.search(/^(?:---|\*作者：|\*Author:|\*\*關於作者\*\*|\*\*关于作者\*\*|\*\*About the Author\*\*|免責聲明：|免责声明：|Disclaimer:)/m);
+  const faqSection = stopIdx >= 0 ? afterFaq.slice(0, stopIdx) : afterFaq;
+
+  const items: Array<{ question: string; answer: string }> = [];
+  const blockRegex = /(?:^###\s+(?:Q\d+[：:]\s*)?(.+)$|^\*\*\d+\.\s+(.+?)\*\*$)\s*\n+([\s\S]*?)(?=(?:^###\s+|^\*\*\d+\.\s+|$))/gm;
+  let m: RegExpExecArray | null;
+  while ((m = blockRegex.exec(faqSection)) !== null) {
+    const q = (m[1] || m[2] || '').trim();
+    const a = (m[3] || '').replace(/\s+/g, ' ').trim();
+    if (q && a) {
+      items.push({ question: q, answer: a });
+    }
+  }
+  return items;
+}
+
+const faqItems = extractFaqItems(rawBody);
 
 const t = COPY[lang];
 const homeHref = localizedPath(lang, '/');
@@ -60,6 +85,7 @@ const gaugeLabel =
   publishedTime={publishedAtHkt || date}
   currentPath={currentPath}
   lang={lang}
+  faqItems={faqItems}
 >
   <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <nav class="text-xs text-sand-600 mb-6 flex items-center gap-2">

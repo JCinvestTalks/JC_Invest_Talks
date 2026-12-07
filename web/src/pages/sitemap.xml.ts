@@ -18,7 +18,7 @@ function escapeXml(str: string): string {
 }
 
 export const GET: APIRoute = async () => {
-  const site = (import.meta.env.SITE_URL || 'https://jc-invest-talks-eight.vercel.app').replace(/\/$/, '');
+  const site = 'https://jcitalks.com';
   const today = new Date().toISOString().slice(0, 10);
 
   const staticRoutes: Array<{ path: string; changefreq: 'daily' | 'weekly' | 'monthly'; priority: string }> = [

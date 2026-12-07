@@ -27,4 +27,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 
-Sitemap: https://jc-invest-talks-eight.vercel.app/sitemap.xml
+Sitemap: https://jcitalks.com/sitemap.xml

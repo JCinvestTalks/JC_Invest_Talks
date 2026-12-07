@@ -11,7 +11,7 @@
 【買方筆記】做實業講應收賬期，做買方講存續期——兩者都是時間換現金流的遊戲，息口高企時，寧願少賺一格，也不要讓資產負債表的期限錯配拖住手腳。
 
 全文盤前速覽：
-https://jc-invest-talks-eight.vercel.app/briefs/2026-12-07-us
+https://jcitalks.com/briefs/2026-12-07-us
 
 #JC財策室 #JCInvestTalks #買方風控 #市場風險指標 #美股盤前 #美債息率 #跨資產配置 #黃金避險
 

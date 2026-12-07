@@ -86,7 +86,7 @@ class StyleChecker:
                 f"Sunday recap CJK character count ({cjk_chars}) looks short for a 4-section weekly report."
             )
         elif content_type == "fb_post":
-            if re.search(r"(?:https?://|www\.|[a-z0-9-]+\.(?:vercel\.app|com|hk|org|net|io)\b)", body, re.IGNORECASE):
+            if re.search(r"(?:https?://|www\.|[a-z0-9-]+\.(?:com|hk|org|net|io|app)\b)", body, re.IGNORECASE):
                 errors.append(
                     "[FB_EXTERNAL_LINK_FORBIDDEN] External URLs/links are forbidden in Facebook posts "
                     "(to prevent Facebook reach throttling); invite readers to tap the Page Action Button instead."

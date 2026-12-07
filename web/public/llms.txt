@@ -3,19 +3,19 @@
 > 專注於宏觀經濟週期、跨資產防守配置、企業現金流管理與量化市場風險指標的香港獨立財經知識平台。由擁有 20 年買方投資及實業管理經驗的陳紀俊（Jacky Chan，證監會中央編號：BXR415）以個人名義主理，內容僅供一般金融教育與市場分析參考，不構成任何投資要約或個別投資建議。
 
 ## 核心數據與每日追蹤（Daily Market Intelligence）
-- [每日市場風險指標 (0–100)](https://jc-invest-talks-eight.vercel.app/#risk-gauge): 結合 Yahoo Finance 與 FRED 宏觀數據計算的每日市場情緒與風險量化評分（波動偏低／中性震盪／波動偏高）。
-- [每日盤前觀察名單 (Watchlist)](https://jc-invest-talks-eight.vercel.app/briefs): 逢香港時間 08:30（港股）及 20:30（美股）更新的跨資產關鍵價位、宏觀焦點與買方風控視角解讀（支援繁中／簡中／英文）。
-- [跨資產市場數據摘要](https://jc-invest-talks-eight.vercel.app/#cross-asset): 涵蓋美港A股、美債息、匯率、黃金、原油、加密貨幣與 VIX 的 14 項每日結構化對比表。
+- [每日市場風險指標 (0–100)](https://jcitalks.com/#risk-gauge): 結合 Yahoo Finance 與 FRED 宏觀數據計算的每日市場情緒與風險量化評分（波動偏低／中性震盪／波動偏高）。
+- [每日盤前觀察名單 (Watchlist)](https://jcitalks.com/briefs): 涵蓋港股盤前（08:30）、美股盤前（20:30）、每日市場晨報（08:15）及全球動態晨報（08:25）的跨資產關鍵價位與買方風控視角解讀（支援繁中／簡中／英文）。
+- [跨資產市場數據摘要](https://jcitalks.com/#cross-asset): 涵蓋美港A股、美債息、匯率、黃金、原油、加密貨幣與 VIX 的 14 項每日結構化對比表。
 
 ## 長青深度指南（Evergreen Guides）
-- [JC 市場風險指標方法論（0–100 量化評分拆解）](https://jc-invest-talks-eight.vercel.app/articles/2026-12-06-jc-market-risk-indicator-methodology): 拆解 Yahoo Finance 波動率與 FRED 宏觀流動性五維模型，建立系統性買方風控紀律。
-- [企業現金流與外匯對沖框架](https://jc-invest-talks-eight.vercel.app/articles/2026-12-03-fx-forward-treasury-hedging-framework): 針對香港出入口企業主的實戰 FX Forward 貨幣風險管理邏輯。
-- [高息週期下的多資產防禦配置邏輯](https://jc-invest-talks-eight.vercel.app/articles/2026-12-02-high-rate-multi-asset-defense-logic): 買方視角下的利率週期應對與三層槓鈴流動性管理。
-- [實體物業、REITs 與美債的跨週期定價](https://jc-invest-talks-eight.vercel.app/articles/2026-12-01-real-estate-reits-vs-bonds-yield-spread): 從 Yield Spread 解讀實物資產、REITs 與主權債的資金輪動。
-- [《4大核心投資理念 × 8大買方檢視清單》三語 A4 實戰表](https://jc-invest-talks-eight.vercel.app/guide): 宏觀趨勢、資本結構、週期佈局與買方風控自我檢視清單（繁中／簡中／英文）。
-- [全部深度筆記（繁體中文 / 简体中文 / English）](https://jc-invest-talks-eight.vercel.app/articles): 完整三語宏觀研究與買方筆記歸檔（[简体中文](https://jc-invest-talks-eight.vercel.app/zh-cn/articles)｜[English](https://jc-invest-talks-eight.vercel.app/en/articles)）。
+- [JC 市場風險指標方法論（0–100 量化評分拆解）](https://jcitalks.com/articles/2026-12-06-jc-market-risk-indicator-methodology): 拆解 Yahoo Finance 波動率與 FRED 宏觀流動性五維模型，建立系統性買方風控紀律。
+- [香港中小企外匯對沖實戰框架](https://jcitalks.com/articles/2026-12-03-fx-forward-treasury-hedging-framework): 針對香港出入口企業主的實戰 FX Forward 與自然對沖貨幣風險管理邏輯。
+- [跨資產防守配置架構（股債同跌緩衝工具）](https://jcitalks.com/articles/2026-12-02-high-rate-multi-asset-defense-logic): 買方視角下的 60/40 回撤應對、黃金／商品／現金分工與低相關性再平衡。
+- [實體物業、REITs 與美債的跨週期定價](https://jcitalks.com/articles/2026-12-01-real-estate-reits-vs-bonds-yield-spread): 從 Yield Spread 解讀實物資產、REITs 與主權債的資金輪動。
+- [《投資理念: 4核、8大 - 買方檢視清單》三語 A4 實戰表](https://jcitalks.com/guide): 宏觀趨勢、資本結構、週期佈局與買方風控自我檢視清單（繁中／簡中／英文）。
+- [全部深度筆記（繁體中文 / 简体中文 / English）](https://jcitalks.com/articles): 完整三語宏觀研究與買方筆記歸檔（[简体中文](https://jcitalks.com/zh-cn/articles)｜[English](https://jcitalks.com/en/articles)）。
 
 ## 關於主理人與合規聲明（Author & Compliance）
-- [關於陳紀俊 (Jacky Chan)](https://jc-invest-talks-eight.vercel.app/about): 上市集團家辦-聯席董事、波士頓大學金融學士、20+ 年金融投資經驗，香港證監會（SFC）持牌人士（證監會中央編號: BXR415）。
-- [個人資料收集聲明與合規邊界](https://jc-invest-talks-eight.vercel.app/privacy): 根據香港《個人資料（私隱）條例》（PDPO，第 486 章）之個人資料收集聲明及網站聯絡電郵（jcinvesttalks@gmail.com）。
+- [關於陳紀俊 (Jacky Chan)](https://jcitalks.com/about): 上市集團家辦-聯席董事、波士頓大學金融學士、20+ 年金融投資經驗，香港證監會（SFC）持牌人士（證監會中央編號: BXR415）。
+- [個人資料收集聲明與合規邊界](https://jcitalks.com/privacy): 根據香港《個人資料（私隱）條例》（PDPO，第 486 章）之個人資料收集聲明及網站聯絡電郵（jcinvesttalks@gmail.com）。
 - **免責聲明**：本網站上之資訊僅供一般參考及市場教育用途。其並不構成任何法律、稅務或投資意見，亦不構成對任何人士發出進行當中所述之任何證券購入、購買或認購之邀請、要約、建議或招攬。過往表現並非未來業績之指標，作出任何投資或財務決定前，請諮詢獨立持牌專業顧問。

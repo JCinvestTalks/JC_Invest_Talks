@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://jc-invest-talks-eight.vercel.app',
+  site: 'https://jcitalks.com',
   output: 'static',
   integrations: [
     tailwind({

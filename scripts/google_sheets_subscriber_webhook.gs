@@ -13,7 +13,7 @@
 var HEADERS = ['Timestamp (HKT)', 'Email', 'Language', 'Source', 'Page URL', 'Name', 'Interest'];
 var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 var SEND_WELCOME_EMAIL = false;
-var SITE_BASE_URL = 'https://jc-invest-talks-eight.vercel.app';
+var SITE_BASE_URL = 'https://jcitalks.com';
 
 function jsonResponse(payload) {
   return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(

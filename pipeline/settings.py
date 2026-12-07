@@ -79,7 +79,7 @@ STYLE_MODEL = os.getenv("GEMINI_STYLE_MODEL", "gemini-2.5-flash")
 
 # Pipeline orchestration rules
 MAX_RETRIES = int(os.getenv("MAX_RETRIES", "3"))
-SITE_URL = (os.getenv("SITE_URL") or "https://jc-invest-talks-eight.vercel.app").rstrip("/")
+SITE_URL = (os.getenv("SITE_URL") or "https://jcitalks.com").rstrip("/")
 
 # Telegram Bot notification settings (Draft Queue alerts)
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")

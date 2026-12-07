@@ -148,7 +148,7 @@ def test_style_blocks_clickbait_and_external_fb_link() -> None:
     assert not res_cb.passed
     assert any("[CLICKBAIT]" in e for e in res_cb.errors)
 
-    fb_with_link = f"{CLEAN_FB_POST}\nhttps://jc-invest-talks-eight.vercel.app\n{DISCLAIMER}"
+    fb_with_link = f"{CLEAN_FB_POST}\nhttps://jcitalks.com\n{DISCLAIMER}"
     res_fb = checker.check(fb_with_link, content_type="fb_post")
     assert not res_fb.passed
     assert any("[FB_EXTERNAL_LINK_FORBIDDEN]" in e for e in res_fb.errors)
