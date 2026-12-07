@@ -108,11 +108,17 @@ def collect_cross_assets(
 
         prec = int(spec.get("precision", 2))
         unit = spec.get("unit", "")
+        item_name_zh = spec["name_zh"]
+        item_name_en = spec["name_en"]
+        if spec["id"] == "hstech" and source.startswith("yfinance_fallback:") and fallback:
+            item_name_zh = f"恒生科技ETF代理 ({fallback})"
+            item_name_en = f"Hang Seng Tech ETF Proxy ({fallback})"
+            unit = "HKD"
         items.append(
             CrossAssetItem(
                 id=spec["id"],
-                name_zh=spec["name_zh"],
-                name_en=spec["name_en"],
+                name_zh=item_name_zh,
+                name_en=item_name_en,
                 ticker=ticker,
                 source=source,
                 asset_class=spec["asset_class"],
