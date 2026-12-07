@@ -273,7 +273,7 @@ def generate_fb_card_png(
     # Footer bar
     draw.text(
         (62 * scale, h - 58 * scale),
-        "jc-invest-talks-eight.vercel.app  ·  20 年買方視角 · 宏觀週期 × 量化風險指標 × 企業現金流",
+        "點擊專頁行動按鈕（瀏覽網站）查閱全文  ·  20 年買方視角 · 宏觀週期 × 量化風險指標 × 企業現金流",
         font=font_footer,
         fill=(214, 178, 112, 220),
     )

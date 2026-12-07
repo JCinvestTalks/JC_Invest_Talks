@@ -108,16 +108,14 @@ def _extract_frontmatter_title(draft_text: str, fallback: str) -> str:
 
 
 def _extract_fb_topic_hint(primary_outcome: GenerationOutcome, mode: str) -> str:
-    """Build a concise topic hint pointing the companion FB post at the exact primary brief/article."""
-    slug = primary_outcome.output_path.stem
-    section = "briefs" if primary_outcome.content_type == "premarket_brief" else "articles"
-    article_url = f"{settings.SITE_URL}/{section}/{slug}"
-
+    """Pass the approved primary draft title, summary, and body excerpt so the FB post summarizes its exact highlights (with ZERO external URLs)."""
     title = ""
     summary = ""
-    fm_match = re.match(r"^---\s*\n(.*?)\n---", primary_outcome.draft_text, re.DOTALL)
+    body_text = primary_outcome.draft_text
+    fm_match = re.match(r"^---\s*\n(.*?)\n---\s*\n?", primary_outcome.draft_text, re.DOTALL)
     if fm_match:
         fm_block = fm_match.group(1)
+        body_text = primary_outcome.draft_text[fm_match.end():]
         t_match = re.search(r'^title:\s*["\']?(.+?)["\']?\s*$', fm_block, re.MULTILINE)
         s_match = re.search(r'^summary:\s*["\']?(.+?)["\']?\s*$', fm_block, re.MULTILINE)
         if t_match:
@@ -125,11 +123,20 @@ def _extract_fb_topic_hint(primary_outcome: GenerationOutcome, mode: str) -> str
         if s_match:
             summary = s_match.group(1).strip()
 
-    parts = [f"為剛發佈的《{title or mode}》撰寫配套 Facebook 專頁貼文。"]
+    disclaimer = settings.load_disclaimer()
+    clean_body = body_text.replace(disclaimer, "").strip()
+    if len(clean_body) > 2400:
+        clean_body = clean_body[:2400].rstrip() + "..."
+
+    parts = [
+        f"請直接根據以下剛審核通過的主草稿《{title or mode}》提煉精華重點摘要 Facebook 貼文，吸引讀者點擊 Facebook 專頁頂部的「行動按鈕（瀏覽網站）」進入網站閱讀完整全文與數據圖表。",
+        "【重要規則】：1) 嚴禁在貼文內出現任何 http/https 或外部網址連結（避免 Facebook 限流）；2) 不要寫【買方筆記】段落；3) 貼文內的 3 大亮點必須忠實濃縮下方主草稿的核心內容，且所有數字與 JSON 100% 一致。",
+    ]
     if summary:
-        parts.append(f"文章核心摘要：{summary}")
-    parts.append(f"請務必在貼文中附上此專屬全文連結：{article_url}")
-    return " ".join(parts)
+        parts.append(f"主草稿摘要：{summary}")
+    if clean_body:
+        parts.append(f"主草稿正文節錄：\n{clean_body}")
+    return "\n\n".join(parts)
 
 
 def _verify_focus_stocks_draft(draft_text: str, focus_stocks: dict[str, Any] | None) -> CheckerResult:

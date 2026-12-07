@@ -85,8 +85,16 @@ class StyleChecker:
             warnings.append(
                 f"Sunday recap CJK character count ({cjk_chars}) looks short for a 4-section weekly report."
             )
-        elif content_type == "fb_post" and "http" not in text:
-            errors.append("[FB_LINK_MISSING] Daily FB post must include the website link.")
+        elif content_type == "fb_post":
+            if re.search(r"(?:https?://|www\.|[a-z0-9-]+\.(?:vercel\.app|com|hk|org|net|io)\b)", body, re.IGNORECASE):
+                errors.append(
+                    "[FB_EXTERNAL_LINK_FORBIDDEN] External URLs/links are forbidden in Facebook posts "
+                    "(to prevent Facebook reach throttling); invite readers to tap the Page Action Button instead."
+                )
+            if "【買方筆記】" in body:
+                errors.append(
+                    "[FB_BUY_SIDE_NOTE_REMOVED] Remove the '【買方筆記】' section; keep the FB post focused on draft highlights and the Page Action Button CTA."
+                )
 
         return errors, warnings, details
 
@@ -115,7 +123,9 @@ class StyleChecker:
         feedback_parts: list[str] = []
 
         if errors:
-            feedback_parts.append("請移除所有標題黨誇張字眼與過度表情符號，並補齊必要結構（如 FB 貼文網站連結）。")
+            feedback_parts.append(
+                "請移除所有標題黨誇張字眼與過度表情符號；若為 FB 貼文，嚴禁包含任何 http/https 外部網址連結及【買方筆記】段落，請改為引導讀者點擊專頁頂部行動按鈕（瀏覽網站）閱讀全文。"
+            )
 
         has_creds = self._client is not None or bool(self.api_key) or settings.has_llm_credentials(self.provider)
         if self.enable_llm and has_creds:

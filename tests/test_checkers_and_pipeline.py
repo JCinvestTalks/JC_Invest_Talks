@@ -30,15 +30,15 @@ risk_zone: "中性震盪"
 {DISCLAIMER}
 """
 
-CLEAN_FB_POST = f"""🟡 【市場風險溫度計】今日 47/100（中性震盪）
+CLEAN_FB_POST = f"""🟡 【市場風險溫度計】今日 47/100（中性震盪（訊號分化區間））
 
 1️⃣ 美國 10 年期國債孳息率報 4.38%，反映資金成本仍處高位。
-2️⃣ 美元指數 (DXY) 報 106.45，離岸人民幣 (USD/CNH) 報 7.2685，出口企業需留意 FX Hedging 節奏。
+2️⃣ 美元指數 (DXY) 報 106.45，離岸人民幣 (USD/CNH) 報 7.2685，跨境企業正留意 FX Hedging 節奏。
 3️⃣ 黃金報 2,668.40，避險配置需求平穩。
 
-【買方筆記】順周期看增長，逆周期看現金流與紀律，防守永遠比預測更有價值。
+👉 完整報告拆解、跨資產數據對照表及即時風險溫度計，請點擊本專頁頂部行動按鈕（瀏覽網站）進入「JC 財策室」查閱全文。
 
-完整數據與盤前速覽：https://jacky-macro-ip.vercel.app
+#JC財策室 #JCInvestTalks #買方風控 #市場風險指標 #宏觀週期 #跨資產配置
 
 {DISCLAIMER}
 """
@@ -140,7 +140,7 @@ def test_compliance_llm_audit_blocks_subtle_violation() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_style_blocks_clickbait_and_missing_fb_link() -> None:
+def test_style_blocks_clickbait_and_external_fb_link() -> None:
     checker = StyleChecker(enable_llm=False)
 
     clickbait = f"震驚！！！市場全面崩盤倒數 🚀🚀🚀\n{DISCLAIMER}"
@@ -148,10 +148,15 @@ def test_style_blocks_clickbait_and_missing_fb_link() -> None:
     assert not res_cb.passed
     assert any("[CLICKBAIT]" in e for e in res_cb.errors)
 
-    fb_no_link = CLEAN_FB_POST.replace("https://jacky-macro-ip.vercel.app", "（稍後補上）")
-    res_fb = checker.check(fb_no_link, content_type="fb_post")
+    fb_with_link = f"{CLEAN_FB_POST}\nhttps://jc-invest-talks-eight.vercel.app\n{DISCLAIMER}"
+    res_fb = checker.check(fb_with_link, content_type="fb_post")
     assert not res_fb.passed
-    assert any("[FB_LINK_MISSING]" in e for e in res_fb.errors)
+    assert any("[FB_EXTERNAL_LINK_FORBIDDEN]" in e for e in res_fb.errors)
+
+    fb_with_buyside_note = f"{CLEAN_FB_POST}\n【買方筆記】防守比預測重要。\n{DISCLAIMER}"
+    res_note = checker.check(fb_with_buyside_note, content_type="fb_post")
+    assert not res_note.passed
+    assert any("[FB_BUY_SIDE_NOTE_REMOVED]" in e for e in res_note.errors)
 
     res_clean_fb = checker.check(CLEAN_FB_POST, content_type="fb_post")
     assert res_clean_fb.passed
