@@ -663,7 +663,8 @@ def main(argv: list[str] | None = None) -> int:
         topic=args.topic,
         dry_run=args.dry_run,
     )
-    return 0 if all(o.passed for o in outcomes) else 1
+    primary_ok = any(o.passed and o.lang == "zh-hk" and o.content_type != "fb_post" for o in outcomes)
+    return 0 if primary_ok else 1
 
 
 if __name__ == "__main__":

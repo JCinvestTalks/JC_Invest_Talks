@@ -2,11 +2,8 @@ name: US Pre-Market Watchlist Draft (HKT 20:30)
 
 on:
   schedule:
-    # Mon-Fri HKT 20:30 = UTC 12:30
-    # US DST Note:
-    #   - US EDT (Mar-Nov): US market opens at HKT 21:30 -> HKT 20:30 is T-60 min.
-    #   - US EST (Nov-Mar): US market opens at HKT 22:30 -> HKT 20:30 is T-120 min.
-    - cron: "30 12 * * 1-5"
+    # Mon-Fri HKT 20:17 = UTC 12:17 (off-minute avoids :30 queue delay so Telegram arrives by ~20:30 HKT)
+    - cron: "17 12 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -49,6 +46,6 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://jc-invest-talks.vercel.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://jc-invest-talks-eight.vercel.app' }}
         run: |
           python -m pipeline.orchestrator --mode premarket_us --collect

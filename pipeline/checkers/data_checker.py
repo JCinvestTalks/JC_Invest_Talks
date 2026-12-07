@@ -487,7 +487,7 @@ def _infer_entity(prefix_text: str, aliases: List[Tuple[str, str]]) -> Optional[
     """Find the closest asset entity mentioned in the same clause immediately before a number."""
     # Look only after the last sentence/clause delimiter (preserving dots inside tickers like 0700.HK)
     clause = re.split(
-        r"(?:\.(?=\s|$)|[，,。；;：:、！!？?\n|]|\b(?:while|whereas)\b)",
+        r"(?:\.(?=\s|$)|[，,。；;：:、！!？?（）()—–\n|]|--|\b(?:while|whereas|and|as|amid|versus|vs\.?|with)\b)",
         prefix_text,
         flags=re.IGNORECASE,
     )[-1]

@@ -2,8 +2,8 @@ name: Daily Global Financial News Briefing (HKT 08:25)
 
 on:
   schedule:
-    # Mon-Fri HKT 08:25 = UTC 00:25 (Hong Kong has no DST)
-    - cron: "25 0 * * 1-5"
+    # Sun-Thu UTC 23:41 = Mon-Fri HKT 07:41 (avoids 00:xx UTC GitHub Actions cron congestion so Telegram arrives before 08:25 HKT)
+    - cron: "41 23 * * 0-4"
   workflow_dispatch:
 
 permissions:
@@ -46,6 +46,6 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://jc-invest-talks.vercel.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://jc-invest-talks-eight.vercel.app' }}
         run: |
           python -m pipeline.orchestrator --mode global_news_brief --collect

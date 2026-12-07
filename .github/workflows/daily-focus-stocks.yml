@@ -2,8 +2,8 @@ name: Daily Global 20 Focus Stocks Briefing (HKT 08:15)
 
 on:
   schedule:
-    # Mon-Fri HKT 08:15 = UTC 00:15 (Hong Kong has no DST)
-    - cron: "15 0 * * 1-5"
+    # Sun-Thu UTC 23:33 = Mon-Fri HKT 07:33 (avoids 00:xx UTC GitHub Actions cron congestion so Telegram arrives before 08:15 HKT)
+    - cron: "33 23 * * 0-4"
   workflow_dispatch:
 
 permissions:
@@ -46,6 +46,6 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://jc-invest-talks.vercel.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://jc-invest-talks-eight.vercel.app' }}
         run: |
           python -m pipeline.orchestrator --mode daily_focus_stocks --collect
