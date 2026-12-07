@@ -198,7 +198,7 @@ _ZONE_RANGE_RE = re.compile(r"\b(?:0\s*[-–—~]\s*35|36\s*[-–—~]\s*65|66\s
 _PCT_RE = re.compile(r"(?P<sign>[+-]?)(?P<num>\d+(?:\.\d+)?)%")
 _BPS_RE = re.compile(r"(?P<sign>[+-]?)(?P<num>\d+(?:\.\d+)?)\s*(?:bps|基點|點子)", re.IGNORECASE)
 _RISK_SCORE_RE = re.compile(
-    r"(?:風險(?:指數|溫度計|指標|評分)|Risk\s*(?:Indicator|Score))[^。\n]{0,20}?(?P<score>\d{1,3})\s*(?:分|/\s*100)",
+    r"(?:風險(?:指數|溫度計|指標|評分)|Risk\s*(?:Indicator|Score))[^。\n]{0,20}?(?<![.\d])(?P<score>\d{1,3})\s*(?:分|/\s*100)",
     re.IGNORECASE,
 )
 _PRICE_OR_DECIMAL_RE = re.compile(

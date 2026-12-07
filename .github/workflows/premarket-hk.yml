@@ -2,8 +2,8 @@ name: HK Pre-Market Watchlist & Daily FB Draft (HKT 08:30)
 
 on:
   schedule:
-    # Sun-Thu UTC 23:49 = Mon-Fri HKT 07:49 (avoids 00:xx UTC GitHub Actions cron congestion so Telegram arrives by ~08:00-08:30 HKT)
-    - cron: "49 23 * * 0-4"
+    # Sun-Thu UTC 23:12 = Mon-Fri HKT 07:12 (absorbs GitHub Actions ~60-80m free-tier cron queue lag so Telegram arrives before 08:30 HKT)
+    - cron: "12 23 * * 0-4"
   workflow_dispatch:
 
 permissions:

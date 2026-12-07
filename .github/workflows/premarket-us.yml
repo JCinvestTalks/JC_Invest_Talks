@@ -2,8 +2,8 @@ name: US Pre-Market Watchlist Draft (HKT 20:30)
 
 on:
   schedule:
-    # Mon-Fri HKT 20:17 = UTC 12:17 (off-minute avoids :30 queue delay so Telegram arrives by ~20:30 HKT)
-    - cron: "17 12 * * 1-5"
+    # Mon-Fri UTC 11:07 = HKT 19:07 (absorbs GitHub Actions ~60-80m free-tier cron queue lag so Telegram arrives by ~20:15-20:30 HKT)
+    - cron: "7 11 * * 1-5"
   workflow_dispatch:
 
 permissions:

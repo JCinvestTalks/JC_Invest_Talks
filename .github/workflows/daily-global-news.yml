@@ -2,8 +2,8 @@ name: Daily Global Financial News Briefing (HKT 08:25)
 
 on:
   schedule:
-    # Sun-Thu UTC 23:41 = Mon-Fri HKT 07:41 (avoids 00:xx UTC GitHub Actions cron congestion so Telegram arrives before 08:25 HKT)
-    - cron: "41 23 * * 0-4"
+    # Sun-Thu UTC 23:02 = Mon-Fri HKT 07:02 (absorbs GitHub Actions ~60-80m free-tier cron queue lag so Telegram arrives before 08:25 HKT)
+    - cron: "2 23 * * 0-4"
   workflow_dispatch:
 
 permissions:

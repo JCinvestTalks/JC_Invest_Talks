@@ -2,8 +2,8 @@ name: Daily Global 20 Focus Stocks Briefing (HKT 08:15)
 
 on:
   schedule:
-    # Sun-Thu UTC 23:33 = Mon-Fri HKT 07:33 (avoids 00:xx UTC GitHub Actions cron congestion so Telegram arrives before 08:15 HKT)
-    - cron: "33 23 * * 0-4"
+    # Sun-Thu UTC 22:52 = Mon-Fri HKT 06:52 (absorbs GitHub Actions ~60-80m free-tier cron queue lag so Telegram arrives before 08:15 HKT)
+    - cron: "52 22 * * 0-4"
   workflow_dispatch:
 
 permissions:
