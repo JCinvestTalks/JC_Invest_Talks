@@ -40,6 +40,8 @@ const allBriefs: BriefSummaryItem[] = (await getCollection(briefCollection))
 
 const hkBriefs = allBriefs.filter((b) => b.session === 'pre_hk');
 const usBriefs = allBriefs.filter((b) => b.session === 'pre_us');
+const focusStocksBriefs = allBriefs.filter((b) => b.session === 'focus_stocks');
+const globalNewsBriefs = allBriefs.filter((b) => b.session === 'global_news');
 
 const articleCollection =
   lang === 'zh-cn' ? 'articlesZhCn' : lang === 'en' ? 'articlesEn' : 'articles';
@@ -73,6 +75,8 @@ const articles = (await getCollection(articleCollection))
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <PreMarketBanner session="pre_hk" briefs={hkBriefs} lang={lang} />
         <PreMarketBanner session="pre_us" briefs={usBriefs} lang={lang} />
+        <PreMarketBanner session="focus_stocks" briefs={focusStocksBriefs} lang={lang} />
+        <PreMarketBanner session="global_news" briefs={globalNewsBriefs} lang={lang} />
       </div>
     </section>
 

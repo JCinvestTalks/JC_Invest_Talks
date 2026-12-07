@@ -2,19 +2,18 @@
 
 請嚴格遵守 `persona_jacky.md`（郭思治「郭Sir」式資深冷靜港股與資金流口吻、圖表數據與資金流視角、零容忍 SFC 合規紅線），並 **100% 僅依據提供的 `focus_stocks` JSON 數據** 撰寫今日晨報。
 
-## 輸出格式要求（Markdown，含 Astro `articleSchema` YAML Frontmatter）
-1. **YAML Frontmatter**（必須完全符合 `web/src/content.config.ts` Zod 結構）：
+## 輸出格式要求（Markdown，含 Astro `briefSchema` YAML Frontmatter，歸類於「盤前必看清單」）
+1. **YAML Frontmatter**（必須完全符合 `web/src/content.config.ts` `briefSchema` Zod 結構）：
    ```yaml
    ---
    title: "【每日市場晨報】全球 20 大焦點股票價格變動與原因速覽（<YYYY-MM-DD>）"
-   subtitle: "按板塊追蹤美港核心龍頭收市表現、成交動能與機構資金部署"
    date: "<YYYY-MM-DD>"
+   session: "focus_stocks"
    publishedAtHkt: "<generated_at_hkt>"
-   category: "每日焦點股"
-   tags: ["每日市場晨報", "焦點股票", "資金流分析", "板塊輪動"]
-   riskScoreAtPublish: <整數 composite_score>
-   riskZoneAtPublish: "<GREEN 或 YELLOW 或 RED>"
-   readingTimeMin: 6
+   riskScore: <整數 composite_score>
+   riskZone: "<GREEN 或 YELLOW 或 RED>"
+   riskZoneLabelZh: "<zone_label_zh>"
+   defenseTipZh: "<defense_tip_zh>"
    summary: "<45-70字摘要，概括今日全球 20 大焦點股板塊強弱與資金輪動方向>"
    ---
    ```

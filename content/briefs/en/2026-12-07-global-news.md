@@ -2,6 +2,7 @@
 title: "Global Financial Markets Morning Briefing (2026-12-07)"
 subtitle: "Twenty Key Developments Across Global Politics, Macro Policy, Equities, Bonds, Property, Commodities, Energy and Crypto in the Past 24 Hours"
 date: "2026-12-07"
+session: "global_news"
 publishedAtHkt: "2026-12-07T08:58:33+08:00"
 category: "Global Morning Briefing"
 tags: ["Global Morning Briefing", "Macro & Politics", "Fund Flow Analysis", "Cross-Asset Watch"]

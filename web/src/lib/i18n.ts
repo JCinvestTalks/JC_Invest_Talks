@@ -92,8 +92,12 @@ export interface SiteCopy {
     viewAll: string;
     hkTitle: string;
     usTitle: string;
+    focusStocksTitle: string;
+    globalNewsTitle: string;
     sessionHk: string;
     sessionUs: string;
+    sessionFocusStocks: string;
+    sessionGlobalNews: string;
     riskScorePrefix: string;
     readMore: string;
     recentArchive: string;
@@ -295,19 +299,23 @@ export const COPY: Record<Lang, SiteCopy> = {
     brief: {
       sectionTitle: '盤前必看清單',
       sectionSubtitle: 'Pre-Market Watchlist',
-      sectionDescription: '每日港股 08:30 及美股 20:30 HKT 盤前速覽與過往紀錄存檔',
+      sectionDescription: '每日港股 08:30、美股 20:30、每日市場晨報 (08:15) 及全球動態晨報 (08:25) 速覽與過往存檔',
       viewAll: '查看全部歷史清單',
       hkTitle: '港股盤前必看',
       usTitle: '美股盤前必看',
+      focusStocksTitle: '每日市場晨報',
+      globalNewsTitle: '全球動態晨報',
       sessionHk: '港股盤前必看 (HKT 08:30)',
       sessionUs: '美股盤前必看 (HKT 20:30)',
+      sessionFocusStocks: '每日市場晨報：20 大焦點股 (HKT 08:15)',
+      sessionGlobalNews: '全球動態晨報：20 條核心新聞 (HKT 08:25)',
       riskScorePrefix: '風險溫度計',
       readMore: '閱讀完整盤前清單',
       recentArchive: '過往紀錄',
       emptySession: '暫無最新清單，待下一個交易時段自動更新。',
       archiveEyebrow: 'Pre-Market Watchlist Archive',
       archiveTitle: '盤前必看清單歷史存檔',
-      archiveDescription: '完整保留歷次港股 (HKT 08:30) 與美股 (HKT 20:30) 盤前速覽及當日風險溫度計讀數。',
+      archiveDescription: '完整保留歷次港股 (08:30)、美股 (20:30)、每日市場晨報 (08:15) 與全球動態晨報 (08:25) 及當日風險溫度計讀數。',
       countUnit: '篇',
       originalLangBadge: '',
     },
@@ -598,19 +606,23 @@ export const COPY: Record<Lang, SiteCopy> = {
     brief: {
       sectionTitle: '盘前必看清单',
       sectionSubtitle: 'Pre-Market Watchlist',
-      sectionDescription: '每日港股 08:30 及美股 20:30 HKT 盘前速览与过往记录存档',
+      sectionDescription: '每日港股 08:30、美股 20:30、每日市场晨报 (08:15) 及全球动态晨报 (08:25) 速览与过往存档',
       viewAll: '查看全部历史清单',
       hkTitle: '港股盘前必看',
       usTitle: '美股盘前必看',
+      focusStocksTitle: '每日市场晨报',
+      globalNewsTitle: '全球动态晨报',
       sessionHk: '港股盘前必看 (HKT 08:30)',
       sessionUs: '美股盘前必看 (HKT 20:30)',
+      sessionFocusStocks: '每日市场晨报：20 大焦点股 (HKT 08:15)',
+      sessionGlobalNews: '全球动态晨报：20 条核心新闻 (HKT 08:25)',
       riskScorePrefix: '风险温度计',
       readMore: '阅读完整盘前清单',
       recentArchive: '过往记录',
       emptySession: '暂无最新清单，待下一个交易时段自动更新。',
       archiveEyebrow: 'Pre-Market Watchlist Archive',
       archiveTitle: '盘前必看清单历史存档',
-      archiveDescription: '完整保留历次港股 (HKT 08:30) 与美股 (HKT 20:30) 盘前速览及当日风险温度计读数。',
+      archiveDescription: '完整保留历次港股 (08:30)、美股 (20:30)、每日市场晨报 (08:15) 与全球动态晨报 (08:25) 及当日风险温度计读数。',
       countUnit: '篇',
       originalLangBadge: '繁体中文原文',
     },
@@ -901,20 +913,24 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     brief: {
       sectionTitle: 'Pre-Market Daily Watchlist',
-      sectionSubtitle: 'HK & US Sessions',
-      sectionDescription: 'Daily HK (08:30 HKT) & US (20:30 HKT) briefings with historical archive',
+      sectionSubtitle: 'Daily Briefings',
+      sectionDescription: 'Daily HK (08:30), US (20:30), Market Morning Brief (08:15) & Global News Brief (08:25) with archives',
       viewAll: 'View All Watchlists',
       hkTitle: 'HK Pre-Market Watchlist',
       usTitle: 'US Pre-Market Watchlist',
+      focusStocksTitle: 'Daily Market Morning Brief',
+      globalNewsTitle: 'Global Macro News Brief',
       sessionHk: 'HK Pre-Market Watchlist (HKT 08:30)',
       sessionUs: 'US Pre-Market Watchlist (HKT 20:30)',
+      sessionFocusStocks: 'Daily Market Morning Brief: 20 Focus Stocks (HKT 08:15)',
+      sessionGlobalNews: 'Global Macro News Brief: 20 Key Headlines (HKT 08:25)',
       riskScorePrefix: 'Risk Indicator',
       readMore: 'Read Full Watchlist',
       recentArchive: 'Recent Archive',
       emptySession: 'No briefing yet—auto-updates at the next session.',
       archiveEyebrow: 'Pre-Market Watchlist Archive',
       archiveTitle: 'Pre-Market Watchlist Archive',
-      archiveDescription: 'Complete historical record of HK (08:30 HKT) and US (20:30 HKT) pre-market watchlists with daily Risk Indicator readings.',
+      archiveDescription: 'Complete historical record of HK (08:30), US (20:30), Daily Market Morning Brief (08:15), and Global Macro News Brief (08:25) with Risk Indicator readings.',
       countUnit: 'briefs',
       originalLangBadge: 'Published in Traditional Chinese',
     },

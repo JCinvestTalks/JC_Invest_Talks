@@ -1,11 +1,13 @@
 ---
 import { COPY, localizedPath, type Lang } from '../lib/i18n';
 
+export type BriefSession = 'pre_hk' | 'pre_us' | 'focus_stocks' | 'global_news';
+
 export interface BriefSummaryItem {
   id: string;
   title: string;
   date: string;
-  session: 'pre_hk' | 'pre_us';
+  session: BriefSession;
   publishedAtHkt: string;
   riskScore: number;
   riskZone: 'GREEN' | 'YELLOW' | 'RED';
@@ -14,7 +16,7 @@ export interface BriefSummaryItem {
 }
 
 interface Props {
-  session: 'pre_hk' | 'pre_us';
+  session: BriefSession;
   briefs: BriefSummaryItem[];
   lang?: Lang;
 }
@@ -24,7 +26,13 @@ const t = COPY[lang].brief;
 const zones = COPY[lang].risk.zones;
 const briefsBase = localizedPath(lang, '/briefs');
 
-const sessionLabel = session === 'pre_hk' ? t.sessionHk : t.sessionUs;
+const sessionLabelMap: Record<BriefSession, string> = {
+  pre_hk: t.sessionHk,
+  pre_us: t.sessionUs,
+  focus_stocks: t.sessionFocusStocks,
+  global_news: t.sessionGlobalNews,
+};
+const sessionLabel = sessionLabelMap[session];
 
 const zoneBadgeMap: Record<'GREEN' | 'YELLOW' | 'RED', string> = {
   GREEN: 'bg-emerald-50 text-emerald-800 border-emerald-200',

@@ -2,6 +2,7 @@
 title: "Daily Market Briefing: A Quick Scan of Price Moves and Drivers Across 20 Global Bellwethers (2026-12-07)"
 subtitle: "Tracking US and Hong Kong bellwethers by sector — closing performance, trading momentum and institutional positioning"
 date: "2026-12-07"
+session: "focus_stocks"
 publishedAtHkt: "2026-12-07T08:59:55+08:00"
 category: "Daily Focus Stocks"
 tags: ["Daily Market Briefing", "Focus Stocks", "Fund Flow Analysis", "Sector Rotation"]

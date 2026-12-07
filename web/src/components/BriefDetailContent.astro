@@ -6,7 +6,7 @@ import { COPY, localizedPath, type Lang } from '../lib/i18n';
 interface Props {
   slug: string;
   title: string;
-  session: 'pre_hk' | 'pre_us';
+  session: 'pre_hk' | 'pre_us' | 'focus_stocks' | 'global_news';
   publishedAtHkt: string;
   riskScore: number;
   riskZone: 'GREEN' | 'YELLOW' | 'RED';
@@ -34,7 +34,13 @@ const homeHref = localizedPath(lang, '/');
 const briefsHref = localizedPath(lang, '/briefs');
 const currentPath = `${briefsHref}/${slug}`;
 
-const sessionLabel = session === 'pre_hk' ? t.brief.sessionHk : t.brief.sessionUs;
+const sessionLabelMap: Record<Props['session'], string> = {
+  pre_hk: t.brief.sessionHk,
+  pre_us: t.brief.sessionUs,
+  focus_stocks: t.brief.sessionFocusStocks,
+  global_news: t.brief.sessionGlobalNews,
+};
+const sessionLabel = sessionLabelMap[session];
 const zoneLabel = lang === 'zh-hk' ? riskZoneLabelZh : t.risk.zones[riskZone];
 const defensePrefix = lang === 'en' ? 'Defense Tip: ' : lang === 'zh-cn' ? '风控提示：' : '風控提示：';
 const backToBriefsLabel =

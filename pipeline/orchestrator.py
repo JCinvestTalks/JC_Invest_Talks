@@ -64,10 +64,10 @@ def _load_json(path: Path) -> Any:
 def _pending_subdir(content_type: ContentType) -> Path:
     mapping = {
         "premarket_brief": settings.DRAFTS_PENDING_DIR / "briefs",
+        "daily_focus_stocks": settings.DRAFTS_PENDING_DIR / "briefs",
+        "global_news_brief": settings.DRAFTS_PENDING_DIR / "briefs",
         "fb_post": settings.DRAFTS_PENDING_DIR / "fb",
         "article": settings.DRAFTS_PENDING_DIR / "articles",
-        "daily_focus_stocks": settings.DRAFTS_PENDING_DIR / "articles",
-        "global_news_brief": settings.DRAFTS_PENDING_DIR / "articles",
         "sunday_recap": settings.DRAFTS_PENDING_DIR / "articles",
     }
     target = mapping[content_type]
@@ -571,7 +571,7 @@ class PipelineOrchestrator:
             outcomes.append(outcome)
             if outcome.passed:
                 primary_passed_outcome = outcome
-            if ctype in ("article", "daily_focus_stocks", "global_news_brief", "sunday_recap") and outcome.passed:
+            if ctype in ("article", "sunday_recap") and outcome.passed:
                 outcomes.extend(
                     self._translate_content_locales(
                         outcome,
@@ -580,6 +580,18 @@ class PipelineOrchestrator:
                         content_type=ctype,
                         subdir_name="articles",
                         translate_fn=self.writer.translate_article,
+                        dry_run=dry_run,
+                    )
+                )
+            elif ctype in ("daily_focus_stocks", "global_news_brief") and outcome.passed:
+                outcomes.extend(
+                    self._translate_content_locales(
+                        outcome,
+                        market_snapshot,
+                        risk_indicator,
+                        content_type=ctype,
+                        subdir_name="briefs",
+                        translate_fn=self.writer.translate_brief,
                         focus_stocks=focus_stocks if ctype == "daily_focus_stocks" else None,
                         dry_run=dry_run,
                     )

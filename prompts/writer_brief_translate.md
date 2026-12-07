@@ -15,7 +15,7 @@
    必須保留全部 9 個欄位鍵名，不可增刪或改名：
    - `title`: 翻譯為目標語言
    - `date`: **原樣保留** (`YYYY-MM-DD`)
-   - `session`: **原樣保留** (`pre_hk` 或 `pre_us`)
+   - `session`: **原樣保留**（`pre_hk`、`pre_us`、`focus_stocks` 或 `global_news`，絕不可改動）
    - `publishedAtHkt`: **原樣保留**
    - `riskScore`: **原樣保留整數**
    - `riskZone`: **原樣保留** (`GREEN` / `YELLOW` / `RED`)

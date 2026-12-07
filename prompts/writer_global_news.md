@@ -2,19 +2,18 @@
 
 請嚴格遵守 `persona_jacky.md`（郭思治「郭Sir」式資深冷靜市場分析師口吻、重視資金流與跨資產聯動、零容忍 SFC 合規紅線），從系統提供的 `daily_news` JSON（過去 24 小時全球財經新聞）及 `market_snapshot` JSON 中，精選並撰寫 **20 條最具市場影響力的全球核心動態**。
 
-## 輸出格式要求（Markdown，含 Astro `articleSchema` YAML Frontmatter）
-1. **YAML Frontmatter**（必須完全符合 `web/src/content.config.ts` Zod 結構）：
+## 輸出格式要求（Markdown，含 Astro `briefSchema` YAML Frontmatter，歸類於「盤前必看清單」）
+1. **YAML Frontmatter**（必須完全符合 `web/src/content.config.ts` `briefSchema` Zod 結構）：
    ```yaml
    ---
-   title: "全球金融市場核心動態晨報（<YYYY-MM-DD>）"
-   subtitle: "過去 24 小時全球政經、宏觀政策、股債樓市、商品能源與加密資產 20 大焦點解讀"
+   title: "【全球動態晨報】全球金融市場核心動態晨報（<YYYY-MM-DD>）"
    date: "<YYYY-MM-DD>"
+   session: "global_news"
    publishedAtHkt: "<generated_at_hkt>"
-   category: "全球動態晨報"
-   tags: ["全球動態晨報", "宏觀政經", "資金流解讀", "跨資產觀察"]
-   riskScoreAtPublish: <整數 composite_score>
-   riskZoneAtPublish: "<GREEN 或 YELLOW 或 RED>"
-   readingTimeMin: 6
+   riskScore: <整數 composite_score>
+   riskZone: "<GREEN 或 YELLOW 或 RED>"
+   riskZoneLabelZh: "<zone_label_zh>"
+   defenseTipZh: "<defense_tip_zh>"
    summary: "<45-70字摘要，概括過去 24 小時主導全球資金風險偏好的核心政經與資產主線>"
    ---
    ```

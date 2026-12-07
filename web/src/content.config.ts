@@ -14,17 +14,42 @@ const articleSchema = z.object({
   readingTimeMin: z.number().default(4),
 });
 
-const briefSchema = z.object({
-  title: z.string(),
-  date: z.string(),
-  session: z.enum(['pre_hk', 'pre_us']),
-  publishedAtHkt: z.string(),
-  riskScore: z.number(),
-  riskZone: z.enum(['GREEN', 'YELLOW', 'RED']),
-  riskZoneLabelZh: z.string(),
-  defenseTipZh: z.string(),
-  summary: z.string(),
-});
+const briefSchema = z
+  .object({
+    title: z.string(),
+    subtitle: z.string().optional(),
+    date: z.string(),
+    session: z.enum(['pre_hk', 'pre_us', 'focus_stocks', 'global_news']).default('pre_hk'),
+    publishedAtHkt: z.string(),
+    riskScore: z.number().optional(),
+    riskScoreAtPublish: z.number().optional(),
+    riskZone: z.enum(['GREEN', 'YELLOW', 'RED']).optional(),
+    riskZoneAtPublish: z.enum(['GREEN', 'YELLOW', 'RED']).optional(),
+    riskZoneLabelZh: z.string().optional(),
+    defenseTipZh: z.string().optional(),
+    summary: z.string(),
+  })
+  .transform((d) => {
+    const zone = d.riskZone ?? d.riskZoneAtPublish ?? 'YELLOW';
+    const defaultZoneLabels: Record<'GREEN' | 'YELLOW' | 'RED', string> = {
+      GREEN: '波動偏低（低壓力區間）',
+      YELLOW: '中性震盪（訊號分化區間）',
+      RED: '波動偏高（高壓力警戒區）',
+    };
+    return {
+      title: d.title,
+      date: d.date,
+      session: d.session,
+      publishedAtHkt: d.publishedAtHkt,
+      riskScore: d.riskScore ?? d.riskScoreAtPublish ?? 50,
+      riskZone: zone,
+      riskZoneLabelZh: d.riskZoneLabelZh ?? defaultZoneLabels[zone],
+      defenseTipZh:
+        d.defenseTipZh ??
+        '買方研究視角：跨資產訊號分化與區間震盪期間，機構買方一般較著重檢視倉位槓桿水平及匯率、利率對沖紀律。',
+      summary: d.summary,
+    };
+  });
 
 const articles = defineCollection({
   loader: glob({ pattern: '*.md', base: '../content/articles' }),
