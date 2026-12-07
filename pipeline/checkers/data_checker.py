@@ -188,6 +188,7 @@ def validate_stage_a(
 
 _FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 _URL_RE = re.compile(r"https?://\S+")
+_HASHTAG_RE = re.compile(r"(?<!\S)#[^\s#]+")
 _MD_LINK_TARGET_RE = re.compile(r"\]\([^)]+\)")
 _DATE_OR_TIME_RE = re.compile(
     r"\b\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?\b|\b\d{1,2}月\d{1,2}日\b|\b\d{1,2}:\d{2}\b"
@@ -564,6 +565,7 @@ def validate_stage_b(
     for line_no, raw_line in enumerate(lines, start=1):
         excerpt = raw_line.strip()[:80]
         line = _URL_RE.sub(" ", raw_line)
+        line = _HASHTAG_RE.sub(" ", line)
         line = _MD_LINK_TARGET_RE.sub("]()", line)
         line = _DATE_OR_TIME_RE.sub(" ", line)
         line = _ZONE_RANGE_RE.sub(" ", line)
