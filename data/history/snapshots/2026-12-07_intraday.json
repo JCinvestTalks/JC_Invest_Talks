@@ -1,0 +1,733 @@
+{
+  "snapshot": {
+    "schema_version": "1.0",
+    "run_id": "2026-12-07T1754_HKT",
+    "generated_at_utc": "2026-12-07T09:54:14Z",
+    "generated_at_hkt": "2026-12-07T17:54:14+08:00",
+    "session": "intraday",
+    "validation_status": "PASS",
+    "cross_asset": [
+      {
+        "id": "sp500",
+        "name_zh": "標普500指數",
+        "name_en": "S&P 500",
+        "ticker": "^GSPC",
+        "source": "yfinance",
+        "asset_class": "equity_us",
+        "as_of_date": "2026-12-04",
+        "latest_close": 7297.07,
+        "prev_close": 7405.98,
+        "week_ago_close": 7297.49,
+        "daily_chg_pct": -1.47,
+        "weekly_chg_pct": -0.01,
+        "daily_chg_bps": null,
+        "unit": "pts",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "7,297.07",
+          "daily": "-1.47%",
+          "weekly": "-0.01%",
+          "daily_bps": null
+        }
+      },
+      {
+        "id": "dow",
+        "name_zh": "道瓊斯工業指數",
+        "name_en": "Dow Jones",
+        "ticker": "^DJI",
+        "source": "yfinance",
+        "asset_class": "equity_us",
+        "as_of_date": "2026-12-04",
+        "latest_close": 50760.79,
+        "prev_close": 51156.87,
+        "week_ago_close": 50774.94,
+        "daily_chg_pct": -0.77,
+        "weekly_chg_pct": -0.03,
+        "daily_chg_bps": null,
+        "unit": "pts",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "50,760.79",
+          "daily": "-0.77%",
+          "weekly": "-0.03%",
+          "daily_bps": null
+        }
+      },
+      {
+        "id": "nasdaq",
+        "name_zh": "納斯達克綜合指數",
+        "name_en": "Nasdaq Composite",
+        "ticker": "^IXIC",
+        "source": "yfinance",
+        "asset_class": "equity_us",
+        "as_of_date": "2026-12-04",
+        "latest_close": 24186.78,
+        "prev_close": 24773.02,
+        "week_ago_close": 24129.5,
+        "daily_chg_pct": -2.37,
+        "weekly_chg_pct": 0.24,
+        "daily_chg_bps": null,
+        "unit": "pts",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "24,186.78",
+          "daily": "-2.37%",
+          "weekly": "+0.24%",
+          "daily_bps": null
+        }
+      },
+      {
+        "id": "hsi",
+        "name_zh": "恒生指數",
+        "name_en": "Hang Seng Index",
+        "ticker": "^HSI",
+        "source": "yfinance",
+        "asset_class": "equity_hk",
+        "as_of_date": "2026-12-07",
+        "latest_close": 22351.86,
+        "prev_close": 22272.52,
+        "week_ago_close": 22902.43,
+        "daily_chg_pct": 0.36,
+        "weekly_chg_pct": -2.4,
+        "daily_chg_bps": null,
+        "unit": "pts",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "22,351.86",
+          "daily": "+0.36%",
+          "weekly": "-2.40%",
+          "daily_bps": null
+        }
+      },
+      {
+        "id": "hstech",
+        "name_zh": "恒生科技指數",
+        "name_en": "Hang Seng Tech",
+        "ticker": "HSTECH.HK",
+        "source": "yfinance_fallback:3032.HK",
+        "asset_class": "equity_hk",
+        "as_of_date": "2026-12-07",
+        "latest_close": 3.5,
+        "prev_close": 3.44,
+        "week_ago_close": 3.66,
+        "daily_chg_pct": 1.74,
+        "weekly_chg_pct": -4.32,
+        "daily_chg_bps": null,
+        "unit": "pts",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "3.50",
+          "daily": "+1.74%",
+          "weekly": "-4.32%",
+          "daily_bps": null
+        }
+      },
+      {
+        "id": "shanghai",
+        "name_zh": "上證綜合指數",
+        "name_en": "Shanghai Composite",
+        "ticker": "000001.SS",
+        "source": "yfinance",
+        "asset_class": "equity_cn",
+        "as_of_date": "2026-12-07",
+        "latest_close": 3600.62,
+        "prev_close": 3618.69,
+        "week_ago_close": 3674.49,
+        "daily_chg_pct": -0.5,
+        "weekly_chg_pct": -2.01,
+        "daily_chg_bps": null,
+        "unit": "pts",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "3,600.62",
+          "daily": "-0.50%",
+          "weekly": "-2.01%",
+          "daily_bps": null
+        }
+      },
+      {
+        "id": "shenzhen",
+        "name_zh": "深證成分指數",
+        "name_en": "Shenzhen Component",
+        "ticker": "399001.SZ",
+        "source": "yfinance",
+        "asset_class": "equity_cn",
+        "as_of_date": "2026-12-07",
+        "latest_close": 10599.24,
+        "prev_close": 10701.06,
+        "week_ago_close": 11153.74,
+        "daily_chg_pct": -0.95,
+        "weekly_chg_pct": -4.97,
+        "daily_chg_bps": null,
+        "unit": "pts",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "10,599.24",
+          "daily": "-0.95%",
+          "weekly": "-4.97%",
+          "daily_bps": null
+        }
+      },
+      {
+        "id": "us10y",
+        "name_zh": "美國10年期國債息率",
+        "name_en": "US 10Y Treasury Yield",
+        "ticker": "^TNX",
+        "source": "yfinance",
+        "asset_class": "bond_yield",
+        "as_of_date": "2026-12-04",
+        "latest_close": 5.02,
+        "prev_close": 5.08,
+        "week_ago_close": 4.94,
+        "daily_chg_pct": -1.06,
+        "weekly_chg_pct": 1.74,
+        "daily_chg_bps": -5.4,
+        "unit": "%",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "5.02%",
+          "daily": "-1.06%",
+          "weekly": "+1.74%",
+          "daily_bps": "-5.4 bps"
+        }
+      },
+      {
+        "id": "dxy",
+        "name_zh": "美元指數 (DXY)",
+        "name_en": "US Dollar Index",
+        "ticker": "DX-Y.NYB",
+        "source": "yfinance",
+        "asset_class": "fx",
+        "as_of_date": "2026-12-07",
+        "latest_close": 104.74,
+        "prev_close": 104.9,
+        "week_ago_close": 104.39,
+        "daily_chg_pct": -0.15,
+        "weekly_chg_pct": 0.34,
+        "daily_chg_bps": null,
+        "unit": "index",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "104.74",
+          "daily": "-0.15%",
+          "weekly": "+0.34%",
+          "daily_bps": null
+        }
+      },
+      {
+        "id": "usdcnh",
+        "name_zh": "美元兌離岸人民幣",
+        "name_en": "USD/CNH",
+        "ticker": "CNH=X",
+        "source": "yfinance_fallback:CNY=X",
+        "asset_class": "fx",
+        "as_of_date": "2026-12-07",
+        "latest_close": 6.654,
+        "prev_close": 6.66,
+        "week_ago_close": 6.664,
+        "daily_chg_pct": -0.09,
+        "weekly_chg_pct": -0.15,
+        "daily_chg_bps": null,
+        "unit": "rate",
+        "precision": 4,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "6.6540",
+          "daily": "-0.09%",
+          "weekly": "-0.15%",
+          "daily_bps": null
+        }
+      },
+      {
+        "id": "gold",
+        "name_zh": "現貨/期貨黃金",
+        "name_en": "Gold",
+        "ticker": "GC=F",
+        "source": "yfinance",
+        "asset_class": "commodity",
+        "as_of_date": "2026-12-07",
+        "latest_close": 3806.1,
+        "prev_close": 3783.3,
+        "week_ago_close": 3665.8,
+        "daily_chg_pct": 0.6,
+        "weekly_chg_pct": 3.83,
+        "daily_chg_bps": null,
+        "unit": "USD/oz",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "3,806.10",
+          "daily": "+0.60%",
+          "weekly": "+3.83%",
+          "daily_bps": null
+        }
+      },
+      {
+        "id": "wti_oil",
+        "name_zh": "WTI 原油期貨",
+        "name_en": "WTI Crude Oil",
+        "ticker": "CL=F",
+        "source": "yfinance",
+        "asset_class": "commodity",
+        "as_of_date": "2026-12-07",
+        "latest_close": 83.75,
+        "prev_close": 83.15,
+        "week_ago_close": 82.4,
+        "daily_chg_pct": 0.72,
+        "weekly_chg_pct": 1.64,
+        "daily_chg_bps": null,
+        "unit": "USD/bbl",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "83.75",
+          "daily": "+0.72%",
+          "weekly": "+1.64%",
+          "daily_bps": null
+        }
+      },
+      {
+        "id": "btc",
+        "name_zh": "比特幣",
+        "name_en": "Bitcoin",
+        "ticker": "BTC-USD",
+        "source": "yfinance",
+        "asset_class": "crypto",
+        "as_of_date": "2026-12-07",
+        "latest_close": 48134.32,
+        "prev_close": 46408.95,
+        "week_ago_close": 58867.99,
+        "daily_chg_pct": 3.72,
+        "weekly_chg_pct": -18.23,
+        "daily_chg_bps": null,
+        "unit": "USD",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "48,134.32",
+          "daily": "+3.72%",
+          "weekly": "-18.23%",
+          "daily_bps": null
+        }
+      },
+      {
+        "id": "vix",
+        "name_zh": "VIX恐慌指數",
+        "name_en": "VIX Volatility Index",
+        "ticker": "^VIX",
+        "source": "yfinance",
+        "asset_class": "volatility",
+        "as_of_date": "2026-12-07",
+        "latest_close": 21.4,
+        "prev_close": 21.67,
+        "week_ago_close": 21.96,
+        "daily_chg_pct": -1.25,
+        "weekly_chg_pct": -2.55,
+        "daily_chg_bps": null,
+        "unit": "index",
+        "precision": 2,
+        "is_holiday_carry": false,
+        "formatted": {
+          "close": "21.40",
+          "daily": "-1.25%",
+          "weekly": "-2.55%",
+          "daily_bps": null
+        }
+      }
+    ],
+    "premarket_overnight": {
+      "us_indices": [
+        {
+          "id": "sp500",
+          "name_zh": "標普500",
+          "name_en": "S&P 500",
+          "ticker": "^GSPC",
+          "source": "yfinance",
+          "source_type": "direct",
+          "proxy_note": null,
+          "as_of_date": "2026-12-04",
+          "latest_close": 7297.07,
+          "daily_chg_pct": -1.47,
+          "formatted_close": "7,297.07",
+          "formatted_daily": "-1.47%"
+        },
+        {
+          "id": "nasdaq",
+          "name_zh": "納斯達克",
+          "name_en": "Nasdaq",
+          "ticker": "^IXIC",
+          "source": "yfinance",
+          "source_type": "direct",
+          "proxy_note": null,
+          "as_of_date": "2026-12-04",
+          "latest_close": 24186.78,
+          "daily_chg_pct": -2.37,
+          "formatted_close": "24,186.78",
+          "formatted_daily": "-2.37%"
+        },
+        {
+          "id": "dow",
+          "name_zh": "道瓊斯工業平均指數",
+          "name_en": "Dow Jones",
+          "ticker": "^DJI",
+          "source": "yfinance",
+          "source_type": "direct",
+          "proxy_note": null,
+          "as_of_date": "2026-12-04",
+          "latest_close": 50760.79,
+          "daily_chg_pct": -0.77,
+          "formatted_close": "50,760.79",
+          "formatted_daily": "-0.77%"
+        }
+      ],
+      "us_futures": [
+        {
+          "id": "es_f",
+          "name_zh": "標普500期貨",
+          "name_en": "E-mini S&P 500 Futures",
+          "ticker": "ES=F",
+          "source": "yfinance",
+          "source_type": "direct",
+          "proxy_note": null,
+          "as_of_date": "2026-12-07",
+          "latest_close": 7310.25,
+          "daily_chg_pct": 0.07,
+          "formatted_close": "7,310.25",
+          "formatted_daily": "+0.07%"
+        },
+        {
+          "id": "nq_f",
+          "name_zh": "納指100期貨",
+          "name_en": "E-mini Nasdaq 100 Futures",
+          "ticker": "NQ=F",
+          "source": "yfinance",
+          "source_type": "direct",
+          "proxy_note": null,
+          "as_of_date": "2026-12-07",
+          "latest_close": 26876.75,
+          "daily_chg_pct": -0.23,
+          "formatted_close": "26,876.75",
+          "formatted_daily": "-0.23%"
+        },
+        {
+          "id": "ym_f",
+          "name_zh": "道指期貨",
+          "name_en": "Mini Dow Futures",
+          "ticker": "YM=F",
+          "source": "yfinance",
+          "source_type": "direct",
+          "proxy_note": null,
+          "as_of_date": "2026-12-07",
+          "latest_close": 50917.0,
+          "daily_chg_pct": 0.21,
+          "formatted_close": "50,917.00",
+          "formatted_daily": "+0.21%"
+        }
+      ],
+      "china_adr": [
+        {
+          "id": "kweb",
+          "name_zh": "中概互聯ETF (KWEB)",
+          "name_en": "KraneShares CSI China Internet ETF",
+          "ticker": "KWEB",
+          "source": "yfinance",
+          "source_type": "direct",
+          "proxy_note": null,
+          "as_of_date": "2026-12-04",
+          "latest_close": 21.05,
+          "daily_chg_pct": -1.5,
+          "formatted_close": "21.05",
+          "formatted_daily": "-1.50%"
+        },
+        {
+          "id": "pgj",
+          "name_zh": "金龍中國ETF (PGJ)",
+          "name_en": "Invesco Golden Dragon China ETF",
+          "ticker": "PGJ",
+          "source": "yfinance",
+          "source_type": "direct",
+          "proxy_note": null,
+          "as_of_date": "2026-12-04",
+          "latest_close": 20.28,
+          "daily_chg_pct": -0.98,
+          "formatted_close": "20.28",
+          "formatted_daily": "-0.98%"
+        }
+      ],
+      "hk_proxy": [
+        {
+          "id": "ewh",
+          "name_zh": "港股隔夜代理 (EWH ETF)",
+          "name_en": "iShares MSCI Hong Kong ETF",
+          "ticker": "EWH",
+          "source": "yfinance",
+          "source_type": "proxy",
+          "proxy_note": "US-hours liquid ETF proxy for Hong Kong equities; not HKEX night futures",
+          "as_of_date": "2026-12-04",
+          "latest_close": 22.6,
+          "daily_chg_pct": 0.27,
+          "formatted_close": "22.60",
+          "formatted_daily": "+0.27%"
+        }
+      ],
+      "usd_cnh": {
+        "id": "usdcnh",
+        "name_zh": "美元兌離岸人民幣",
+        "name_en": "USD/CNH",
+        "ticker": "CNH=X",
+        "source": "yfinance_fallback:CNY=X",
+        "source_type": "direct",
+        "proxy_note": null,
+        "as_of_date": "2026-12-07",
+        "latest_close": 6.654,
+        "daily_chg_pct": -0.09,
+        "formatted_close": "6.6540",
+        "formatted_daily": "-0.09%"
+      }
+    },
+    "economic_calendar": {
+      "next_48h": [
+        {
+          "event": "ECB President-Designate Hernandez de Cos Speaks",
+          "country": "EUR",
+          "date_hkt": "2026-12-07",
+          "time_hkt": "21:30",
+          "impact": "High",
+          "forecast": null,
+          "previous": null,
+          "actual": null,
+          "source": "forexfactory"
+        }
+      ],
+      "this_week_key": [
+        {
+          "event": "ECB President-Designate Hernandez de Cos Speaks",
+          "country": "EUR",
+          "date_hkt": "2026-12-07",
+          "time_hkt": "21:30",
+          "impact": "High",
+          "forecast": null,
+          "previous": null,
+          "actual": null,
+          "source": "forexfactory"
+        },
+        {
+          "event": "Federal Funds Rate",
+          "country": "USD",
+          "date_hkt": "2026-12-10",
+          "time_hkt": "03:00",
+          "impact": "High",
+          "forecast": "4.25%",
+          "previous": "4.00%",
+          "actual": null,
+          "source": "forexfactory"
+        },
+        {
+          "event": "FOMC Economic Projections",
+          "country": "USD",
+          "date_hkt": "2026-12-10",
+          "time_hkt": "03:00",
+          "impact": "High",
+          "forecast": null,
+          "previous": null,
+          "actual": null,
+          "source": "forexfactory"
+        },
+        {
+          "event": "FOMC Statement",
+          "country": "USD",
+          "date_hkt": "2026-12-10",
+          "time_hkt": "03:00",
+          "impact": "High",
+          "forecast": null,
+          "previous": null,
+          "actual": null,
+          "source": "forexfactory"
+        },
+        {
+          "event": "FOMC Press Conference",
+          "country": "USD",
+          "date_hkt": "2026-12-10",
+          "time_hkt": "03:30",
+          "impact": "High",
+          "forecast": null,
+          "previous": null,
+          "actual": null,
+          "source": "forexfactory"
+        },
+        {
+          "event": "ECB Monetary Policy Rate Decision",
+          "country": "EUR",
+          "date_hkt": "2026-12-10",
+          "time_hkt": "21:15",
+          "impact": "High",
+          "forecast": "2.75%",
+          "previous": "3.00%",
+          "actual": null,
+          "source": "central_bank_fallback"
+        },
+        {
+          "event": "Core CPI m/m",
+          "country": "USD",
+          "date_hkt": "2026-12-10",
+          "time_hkt": "21:30",
+          "impact": "High",
+          "forecast": "0.2%",
+          "previous": "0.3%",
+          "actual": null,
+          "source": "forexfactory"
+        },
+        {
+          "event": "Core CPI y/y",
+          "country": "USD",
+          "date_hkt": "2026-12-10",
+          "time_hkt": "21:30",
+          "impact": "High",
+          "forecast": "2.9%",
+          "previous": "2.6%",
+          "actual": null,
+          "source": "forexfactory"
+        },
+        {
+          "event": "CPI m/m",
+          "country": "USD",
+          "date_hkt": "2026-12-10",
+          "time_hkt": "21:30",
+          "impact": "High",
+          "forecast": "-0.1%",
+          "previous": "0.4%",
+          "actual": null,
+          "source": "forexfactory"
+        },
+        {
+          "event": "CPI y/y",
+          "country": "USD",
+          "date_hkt": "2026-12-10",
+          "time_hkt": "21:30",
+          "impact": "High",
+          "forecast": "3.7%",
+          "previous": "3.7%",
+          "actual": null,
+          "source": "forexfactory"
+        },
+        {
+          "event": "US CPI (YoY) Release",
+          "country": "USD",
+          "date_hkt": "2026-12-10",
+          "time_hkt": "21:30",
+          "impact": "High",
+          "forecast": "2.6%",
+          "previous": "2.6%",
+          "actual": null,
+          "source": "central_bank_fallback"
+        }
+      ]
+    }
+  },
+  "risk": {
+    "schema_version": "1.0",
+    "run_id": "2026-12-07T1754_HKT",
+    "generated_at_utc": "2026-12-07T09:54:14Z",
+    "generated_at_hkt": "2026-12-07T17:54:14+08:00",
+    "validation_status": "PASS",
+    "composite_score": 58,
+    "composite_score_raw": 58.49,
+    "prev_score": 58,
+    "score_delta_1d": 0,
+    "zone": "YELLOW",
+    "zone_label_zh": "中性震盪（訊號分化區間）",
+    "color_hex": "#D97706",
+    "defense_tip_zh": "買方研究視角：跨資產訊號分化與區間震盪期間，機構買方一般較著重檢視倉位槓桿水平及匯率、利率對沖紀律。",
+    "pillars": [
+      {
+        "id": "volatility",
+        "name_zh": "波動率壓力",
+        "name_en": "Volatility (VIX)",
+        "weight": 0.25,
+        "sub_score": 45.89,
+        "weighted_contribution": 11.47,
+        "as_of_date": "2026-12-07",
+        "source": "yfinance:^VIX",
+        "metrics": {
+          "vix_level": 21.4,
+          "vix_5d_chg_pct": -2.55
+        },
+        "summary_zh": "VIX 報 21.40（5日變動 -2.55%）"
+      },
+      {
+        "id": "bond_stress",
+        "name_zh": "債市壓力",
+        "name_en": "Bond Market Stress",
+        "weight": 0.2,
+        "sub_score": 71.4,
+        "weighted_contribution": 14.28,
+        "as_of_date": "2026-12-04",
+        "source": "yfinance:^TNX(spread_fallback_0)",
+        "metrics": {
+          "us10y_yield_pct": 5.02,
+          "us10y_5d_chg_bps": 8.6,
+          "spread_10y2y_pct": 0.0
+        },
+        "summary_zh": "美債10年息報 5.02%，10Y-2Y利差 +0.00%"
+      },
+      {
+        "id": "credit_risk",
+        "name_zh": "信用風險",
+        "name_en": "Credit Risk (HYG/LQD)",
+        "weight": 0.2,
+        "sub_score": 40.21,
+        "weighted_contribution": 8.04,
+        "as_of_date": "2026-12-04",
+        "source": "yfinance:HYG/LQD",
+        "metrics": {
+          "hyg_lqd_ratio": 0.7395,
+          "hyg_lqd_5d_chg_pct": 0.39,
+          "hyg_lqd_20d_chg_pct": 0.16
+        },
+        "summary_zh": "HYG/LQD 比率5日變動 +0.39%，20日變動 +0.16%"
+      },
+      {
+        "id": "safe_haven",
+        "name_zh": "避險資金流",
+        "name_en": "Safe-Haven Flows (DXY & Gold)",
+        "weight": 0.15,
+        "sub_score": 71.26,
+        "weighted_contribution": 10.69,
+        "as_of_date": "2026-12-07",
+        "source": "yfinance:DX-Y.NYB+GC=F",
+        "metrics": {
+          "dxy_5d_chg_pct": 0.34,
+          "gold_5d_chg_pct": 3.83
+        },
+        "summary_zh": "DXY 5日 +0.34%，黃金5日 +3.83%"
+      },
+      {
+        "id": "equity_trend",
+        "name_zh": "股市趨勢",
+        "name_en": "Equity Trend (S&P 500 MA50/200)",
+        "weight": 0.2,
+        "sub_score": 70.03,
+        "weighted_contribution": 14.01,
+        "as_of_date": "2026-12-04",
+        "source": "yfinance:^GSPC",
+        "metrics": {
+          "sp500_close": 7297.07,
+          "ma50": 7560.99,
+          "ma200": 7367.26,
+          "dev_vs_ma50_pct": -3.49,
+          "dev_vs_ma200_pct": -0.95
+        },
+        "summary_zh": "標普500較50天線 -3.49%，較200天線 -0.95%"
+      }
+    ]
+  }
+}

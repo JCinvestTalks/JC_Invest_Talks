@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "run_id": "2026-12-05T0621_HKT",
-  "generated_at_utc": "2026-12-04T22:21:47Z",
-  "generated_at_hkt": "2026-12-05T06:21:47+08:00",
+  "run_id": "2026-12-07T1754_HKT",
+  "generated_at_utc": "2026-12-07T09:54:14Z",
+  "generated_at_hkt": "2026-12-07T17:54:14+08:00",
   "validation_status": "PASS",
-  "composite_score": 59,
-  "composite_score_raw": 59.36,
-  "prev_score": 57,
-  "score_delta_1d": 2,
+  "composite_score": 58,
+  "composite_score_raw": 58.49,
+  "prev_score": 58,
+  "score_delta_1d": 0,
   "zone": "YELLOW",
   "zone_label_zh": "中性震盪（訊號分化區間）",
   "color_hex": "#D97706",
@@ -18,15 +18,15 @@
       "name_zh": "波動率壓力",
       "name_en": "Volatility (VIX)",
       "weight": 0.25,
-      "sub_score": 42.78,
-      "weighted_contribution": 10.7,
-      "as_of_date": "2026-12-04",
+      "sub_score": 45.89,
+      "weighted_contribution": 11.47,
+      "as_of_date": "2026-12-07",
       "source": "yfinance:^VIX",
       "metrics": {
-        "vix_level": 21.67,
-        "vix_5d_chg_pct": -8.99
+        "vix_level": 21.4,
+        "vix_5d_chg_pct": -2.55
       },
-      "summary_zh": "VIX 報 21.67（5日變動 -8.99%）"
+      "summary_zh": "VIX 報 21.40（5日變動 -2.55%）"
     },
     {
       "id": "bond_stress",
@@ -65,15 +65,15 @@
       "name_zh": "避險資金流",
       "name_en": "Safe-Haven Flows (DXY & Gold)",
       "weight": 0.15,
-      "sub_score": 82.26,
-      "weighted_contribution": 12.34,
-      "as_of_date": "2026-12-04",
+      "sub_score": 71.26,
+      "weighted_contribution": 10.69,
+      "as_of_date": "2026-12-07",
       "source": "yfinance:DX-Y.NYB+GC=F",
       "metrics": {
-        "dxy_5d_chg_pct": 0.9,
-        "gold_5d_chg_pct": 4.96
+        "dxy_5d_chg_pct": 0.34,
+        "gold_5d_chg_pct": 3.83
       },
-      "summary_zh": "DXY 5日 +0.90%，黃金5日 +4.96%"
+      "summary_zh": "DXY 5日 +0.34%，黃金5日 +3.83%"
     },
     {
       "id": "equity_trend",
