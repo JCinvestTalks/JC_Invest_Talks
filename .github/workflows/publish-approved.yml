@@ -12,6 +12,7 @@ on:
       - "drafts/pending/briefs/zh-cn/*.md"
       - "drafts/pending/briefs/en/*.md"
       - "drafts/pending/fb/*.md"
+      - "drafts/pending/fb/*.png"
 
 permissions:
   contents: write
@@ -50,6 +51,9 @@ jobs:
             git mv -f "$f" "content/briefs/en/$(basename "$f")"
           done
           for f in drafts/pending/fb/*.md; do
+            git mv -f "$f" "drafts/published/$(basename "$f")"
+          done
+          for f in drafts/pending/fb/*.png; do
             git mv -f "$f" "drafts/published/$(basename "$f")"
           done
 

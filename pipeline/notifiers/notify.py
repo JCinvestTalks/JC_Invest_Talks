@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 import logging
 import re
 
@@ -144,6 +145,47 @@ def send_telegram_message(text: str, *, dry_run: bool = False) -> bool:
     return True
 
 
+def send_telegram_photo(
+    photo_path: Path,
+    *,
+    caption: str = "",
+    dry_run: bool = False,
+) -> bool:
+    """Send a PNG/JPG image directly to Jacky's Telegram chat via sendPhoto."""
+    if dry_run:
+        return True
+    if not photo_path or not photo_path.exists():
+        return False
+    chat_id = normalize_telegram_chat_id(settings.TELEGRAM_CHAT_ID)
+    if not settings.TELEGRAM_BOT_TOKEN or not chat_id:
+        return False
+
+    url = f"https://api.telegram.org/bot{settings.TELEGRAM_BOT_TOKEN}/sendPhoto"
+    safe_caption = caption.strip()[:950]
+
+    def _post_photo(target_chat: str) -> requests.Response:
+        with photo_path.open("rb") as fh:
+            return requests.post(
+                url,
+                data={"chat_id": target_chat, "caption": safe_caption},
+                files={"photo": (photo_path.name, fh, "image/png")},
+                timeout=25,
+            )
+
+    resp = _post_photo(chat_id)
+    if resp.status_code == 400 and "chat not found" in (resp.text or "").lower():
+        discovered = _discover_telegram_chat_id(settings.TELEGRAM_BOT_TOKEN)
+        if discovered and discovered != chat_id:
+            retry_resp = _post_photo(discovered)
+            if retry_resp.status_code < 400:
+                return True
+            resp = retry_resp
+    if resp.status_code >= 400:
+        logger.warning("Telegram sendPhoto failed (HTTP %s): %s", resp.status_code, (resp.text or "")[:240])
+        return False
+    return True
+
+
 def notify_draft_ready(
     *,
     title: str,
@@ -151,12 +193,14 @@ def notify_draft_ready(
     risk_zone_zh: str,
     pr_url: str | None,
     fb_post_text: str | None = None,
+    fb_image_path: Path | None = None,
     file_list: list[str] | None = None,
     dry_run: bool = False,
 ) -> bool:
-    """Send 2 clean Telegram messages:
+    """Send Telegram notifications:
     1) Concise Draft PR approval summary (mode, Risk Score, 3-Gate PASS badge, clickable PR URL, file list).
-    2) Pure ready-to-copy Facebook Post text ONLY (zero wrapper/header lines) for 1-tap mobile copy-paste.
+    2) Branded 1200x630 Facebook Card Image (sendPhoto) ready to save on mobile.
+    3) Pure ready-to-copy Facebook Post text + Hashtags + Disclaimer ONLY for 1-tap mobile copy-paste.
     """
     lines = [
         f"📋 【待審批草稿已就緒】{title}",
@@ -170,9 +214,18 @@ def notify_draft_ready(
         for fpath in file_list:
             lines.append(f"• {fpath}")
     if fb_post_text:
-        lines.append("👇 下一則訊息為純 Facebook 貼文，長按即可一鍵複製貼上。")
+        lines.append("👇 下方已附上 Facebook 配圖及純文字貼文（含 Hashtags），手機可直接儲存圖片並一鍵複製貼上。")
 
     ok_summary = send_telegram_message("\n".join(lines), dry_run=dry_run)
+    if fb_image_path and fb_image_path.exists():
+        try:
+            send_telegram_photo(
+                fb_image_path,
+                caption="🖼️ Facebook 貼文配圖（長按或點擊右上角即可儲存至手機相簿）",
+                dry_run=dry_run,
+            )
+        except Exception as exc:
+            logger.warning("Telegram sendPhoto encountered non-fatal error: %s", exc)
     if fb_post_text and fb_post_text.strip():
         ok_fb = send_telegram_message(fb_post_text.strip(), dry_run=dry_run)
         return ok_summary and ok_fb

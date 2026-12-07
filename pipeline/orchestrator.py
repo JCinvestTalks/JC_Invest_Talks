@@ -17,6 +17,7 @@ from pipeline.agents.writer import ContentType, WriterAgent
 from pipeline.checkers.compliance_checker import ComplianceChecker
 from pipeline.checkers.schemas import CheckerResult
 from pipeline.checkers.style_checker import StyleChecker
+from pipeline.notifiers.fb_card import generate_fb_card_png
 from pipeline.notifiers.github_pr import open_draft_pr
 from pipeline.notifiers.notify import notify_draft_ready, notify_pipeline_failure
 
@@ -95,6 +96,15 @@ def _build_filename(
     if content_type == "sunday_recap":
         return f"{date_str}-sunday-recap.md"
     return f"{date_str}-weekly-macro.md"
+
+
+def _extract_frontmatter_title(draft_text: str, fallback: str) -> str:
+    fm_match = re.match(r"^---\s*\n(.*?)\n---", draft_text, re.DOTALL)
+    if fm_match:
+        t_match = re.search(r'^title:\s*["\']?(.+?)["\']?\s*$', fm_match.group(1), re.MULTILINE)
+        if t_match:
+            return t_match.group(1).strip()
+    return fallback
 
 
 def _extract_fb_topic_hint(primary_outcome: GenerationOutcome, mode: str) -> str:
@@ -577,7 +587,8 @@ class PipelineOrchestrator:
                     )
                 )
 
-        # Generate a companion ready-to-copy Facebook Post for EVERY mode once primary content passes
+        # Generate a companion ready-to-copy Facebook Post + 1200x630 Card PNG for EVERY mode once primary content passes
+        fb_card_path: Path | None = None
         if primary_passed_outcome is not None:
             fb_hint = _extract_fb_topic_hint(primary_passed_outcome, mode)
             fb_outcome = self.run_single_item(
@@ -593,6 +604,19 @@ class PipelineOrchestrator:
                 dry_run=dry_run,
             )
             outcomes.append(fb_outcome)
+            try:
+                card_headline = _extract_frontmatter_title(primary_passed_outcome.draft_text, mode)
+                card_target = _pending_subdir("fb_post") / f"{today_hkt}-{mode}-card.png"
+                fb_card_path = generate_fb_card_png(
+                    output_path=card_target,
+                    headline=card_headline,
+                    mode=mode,
+                    date_str=today_hkt,
+                    risk_indicator=risk_indicator,
+                    market_snapshot=market_snapshot,
+                )
+            except Exception as exc:
+                print(f"[WARN] FB card image generation skipped: {exc}", file=sys.stderr)
 
         passed_outcomes = [o for o in outcomes if o.passed]
         if passed_outcomes:
@@ -608,14 +632,19 @@ class PipelineOrchestrator:
                 "Merge this PR to promote approved website content into `content/` and archive FB drafts.",
             ]
             rel_files: list[str] = []
+            pr_files: list[Path] = [o.output_path for o in passed_outcomes]
+            if fb_card_path and fb_card_path.exists():
+                pr_files.append(fb_card_path)
             for o in passed_outcomes:
                 rel = str(o.output_path.relative_to(settings.REPO_ROOT))
                 rel_files.append(rel)
                 body_lines.extend([f"\n---\n#### `{rel}` (attempts: {o.attempts})\n", o.draft_text])
+            if fb_card_path and fb_card_path.exists():
+                rel_files.append(str(fb_card_path.relative_to(settings.REPO_ROOT)))
 
             pr_url = open_draft_pr(
                 branch_name=branch,
-                draft_files=[o.output_path for o in passed_outcomes],
+                draft_files=pr_files,
                 title=title,
                 body="\n".join(body_lines),
                 dry_run=dry_run,
@@ -628,6 +657,7 @@ class PipelineOrchestrator:
                     risk_zone_zh=str(risk_indicator["zone_label_zh"]),
                     pr_url=pr_url,
                     fb_post_text=fb_text,
+                    fb_image_path=fb_card_path,
                     file_list=rel_files,
                     dry_run=dry_run,
                 )
