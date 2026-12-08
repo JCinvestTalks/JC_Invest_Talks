@@ -13,6 +13,81 @@
 var HEADERS = ['Timestamp (HKT)', 'Email', 'Language', 'Source', 'Page URL', 'Name', 'Interest'];
 var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 var SEND_WELCOME_EMAIL = false;
+var OWNER_NOTIFY_EMAIL = 'contact.jc@gmail.com';
+
+/**
+ * Instant owner alert for every new website subscriber (called from doPost).
+ * Needed because installable onChange/onEdit triggers do NOT fire for rows appended by scripts.
+ */
+function notifyOwnerNewSubscriber(row, rowNumber, totalSubscribers) {
+  try {
+    var ssUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl();
+    MailApp.sendEmail({
+      to: OWNER_NOTIFY_EMAIL,
+      subject: '🔔 JC iTalks 新訂閱者：' + row[1] + '（累計 ' + totalSubscribers + ' 位）',
+      body:
+        'JC iTalks 網站有新訂閱者登記：\n\n' +
+        '時間 (HKT)：' + row[0] + '\n' +
+        '電郵：' + row[1] + '\n' +
+        '稱呼：' + (row[5] || '（未填）') + '\n' +
+        '關注領域：' + (row[6] || '（未填）') + '\n' +
+        '語言：' + row[2] + '\n' +
+        '來源頁面：' + (row[4] || row[3]) + '\n' +
+        '試算表列號：' + rowNumber + '\n\n' +
+        '開啟訂閱者名單：' + ssUrl,
+    });
+  } catch (_) {}
+}
+
+/**
+ * Installable onChange handler: emails the owner whenever the sheet is edited manually
+ * (row inserted/removed, cells edited, sheet structure changed, etc.).
+ */
+function onSheetChangeNotify(e) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getActiveSheet();
+    var hktTime = Utilities.formatDate(new Date(), 'Asia/Hong_Kong', 'yyyy-MM-dd HH:mm:ss');
+    var changeType = (e && e.changeType) ? e.changeType : 'UNKNOWN';
+    var who = '';
+    try {
+      who = (e && e.user && e.user.getEmail && e.user.getEmail()) || Session.getActiveUser().getEmail() || '';
+    } catch (_) {}
+    var total = Math.max(0, sheet.getLastRow() - 1);
+    MailApp.sendEmail({
+      to: OWNER_NOTIFY_EMAIL,
+      subject: '✏️ JC_Invest_Talks_Subscribers 已被修改（' + changeType + '）',
+      body:
+        '訂閱者試算表內容有變更：\n\n' +
+        '時間 (HKT)：' + hktTime + '\n' +
+        '變更類型：' + changeType + '\n' +
+        '工作表：' + sheet.getName() + '\n' +
+        (who ? '修改者：' + who + '\n' : '') +
+        '目前訂閱者總數：' + total + '\n\n' +
+        '開啟試算表：' + ss.getUrl(),
+    });
+  } catch (_) {}
+}
+
+/**
+ * Run ONCE from the Apps Script editor (select installChangeNotifyTrigger -> Run) to install the onChange trigger.
+ * Safe to re-run: removes any duplicate trigger first.
+ */
+function installChangeNotifyTrigger() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var triggers = ScriptApp.getProjectTriggers();
+  for (var i = 0; i < triggers.length; i++) {
+    if (triggers[i].getHandlerFunction() === 'onSheetChangeNotify') {
+      ScriptApp.deleteTrigger(triggers[i]);
+    }
+  }
+  ScriptApp.newTrigger('onSheetChangeNotify').forSpreadsheet(ss).onChange().create();
+  MailApp.sendEmail({
+    to: OWNER_NOTIFY_EMAIL,
+    subject: '✅ JC iTalks 訂閱者通知已啟用',
+    body: '已成功啟用：\n1) 網站每有新訂閱者即時電郵通知\n2) 試算表任何手動修改電郵通知\n\n試算表：' + ss.getUrl(),
+  });
+}
 var SITE_BASE_URL = 'https://jcitalks.com';
 
 function jsonResponse(payload) {
@@ -127,7 +202,10 @@ function doPost(e) {
     }
 
     var hktTime = Utilities.formatDate(new Date(), 'Asia/Hong_Kong', 'yyyy-MM-dd HH:mm:ss');
-    sheet.appendRow([hktTime, email, lang, source, pageUrl, name, interest]);
+    var newRow = [hktTime, email, lang, source, pageUrl, name, interest];
+    sheet.appendRow(newRow);
+    var newRowNumber = sheet.getLastRow();
+    notifyOwnerNewSubscriber(newRow, newRowNumber, newRowNumber - 1);
 
     if (SEND_WELCOME_EMAIL) {
       try {
