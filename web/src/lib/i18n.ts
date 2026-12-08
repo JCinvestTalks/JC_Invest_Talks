@@ -521,7 +521,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: '4. 查閱、更正及刪除個人資料之權利',
-          body: '根據香港《個人資料（私隱）條例》（第486章），您有權隨時要求查閱、更正或永久刪除本網站所持有關於您的個人資料，或撤回接收資訊之同意。如有任何查詢或刪除申請，請電郵至 jcinvesttalks@gmail.com。',
+          body: '根據香港《個人資料（私隱）條例》（第486章），您有權隨時要求查閱、更正或永久刪除本網站所持有關於您的個人資料，或撤回接收資訊之同意。如有任何查詢或刪除申請，請電郵至 info@jcitalks.com。',
         },
       ],
     },
@@ -829,7 +829,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: '4. 查阅、更正及删除个人资料之权利',
-          body: '根据香港《个人资料（私隐）条例》（第486章），您有权随时要求查阅、更正或永久删除本网站所持有关您的个人资料，或撤回接收资讯之同意。如有任何查询或删除申请，请电邮至 jcinvesttalks@gmail.com。',
+          body: '根据香港《个人资料（私隐）条例》（第486章），您有权随时要求查阅、更正或永久删除本网站所持有关您的个人资料，或撤回接收资讯之同意。如有任何查询或删除申请，请电邮至 info@jcitalks.com。',
         },
       ],
     },
@@ -1138,7 +1138,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: '4. Rights of Access, Correction & Deletion',
-          body: 'Under the Hong Kong Personal Data (Privacy) Ordinance (Cap. 486), you have the right to request access to, correction of, or permanent deletion of your personal data held by this website, or to withdraw consent to receive emails at any time. Please direct all enquiries or deletion requests to jcinvesttalks@gmail.com.',
+          body: 'Under the Hong Kong Personal Data (Privacy) Ordinance (Cap. 486), you have the right to request access to, correction of, or permanent deletion of your personal data held by this website, or to withdraw consent to receive emails at any time. Please direct all enquiries or deletion requests to info@jcitalks.com.',
         },
       ],
     },
