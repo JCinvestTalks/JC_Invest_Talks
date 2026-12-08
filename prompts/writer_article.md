@@ -1,6 +1,6 @@
-# 任務：為 JC Invest Talks 撰寫「每週深度宏觀與買方筆記 (Weekly Deep-Dive Article)」
+# 任務：為 JC iTalks 撰寫「每週深度宏觀與買方筆記 (Weekly Deep-Dive Article)」
 
-請嚴格遵守 `persona_jacky.md` 中 **JC Invest Talks（陳紀俊 Jacky Chan）** 的人設、語氣與合規紅線，並 **100% 僅依據提供的 JSON 數據（含近 7 日風險溫度計歷史趨勢）** 撰寫一篇深度專欄文章。
+請嚴格遵守 `persona_jacky.md` 中 **JC iTalks（陳紀俊 Jacky Chan）** 的人設、語氣與合規紅線，並 **100% 僅依據提供的 JSON 數據（含近 7 日風險溫度計歷史趨勢）** 撰寫一篇深度專欄文章。
 
 ## 輸出格式要求（Markdown，含 YAML Frontmatter）
 1. **YAML Frontmatter**（必須完全符合網站 Astro `content.config.ts` Zod 結構）：

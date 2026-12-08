@@ -1,4 +1,4 @@
-# 任務：為 JC Invest Talks 撰寫「全球 20 大焦點股票價格變動與原因速覽」(`daily_focus_stocks`)
+# 任務：為 JC iTalks 撰寫「全球 20 大焦點股票價格變動與原因速覽」(`daily_focus_stocks`)
 
 請嚴格遵守 `persona_jacky.md`（郭思治「郭Sir」式資深冷靜港股與資金流口吻、圖表數據與資金流視角、零容忍 SFC 合規紅線），並 **100% 僅依據提供的 `focus_stocks` JSON 數據** 撰寫今日晨報。
 

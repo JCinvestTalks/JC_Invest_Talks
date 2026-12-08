@@ -32,7 +32,7 @@ const isHomeTitle = title === '首頁' || title === '首页' || title === 'Home'
 const fullTitle = isHomeTitle ? `${siteName}｜${t.brandTagline}` : `${title}｜${siteName}`;
 const siteOrigin = 'https://jcitalks.com';
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
-const ogImageUrl = `${siteOrigin}/JC-Invest-Talks-FB-Cover-1640x624-HD.png`;
+const ogImageUrl = `${siteOrigin}/JC-iTalks-FB-Cover-1640x624-HD.png`;
 
 const homeHref = localizedPath(lang, '/');
 const briefsHref = localizedPath(lang, '/briefs');
@@ -120,7 +120,7 @@ const schemaGraph: Record<string, unknown>[] = [
   {
     '@type': 'WebSite',
     '@id': `${siteOrigin}/#website`,
-    name: 'JC 財策室 | JC Invest Talks',
+    name: 'JC iTalks',
     url: `${siteOrigin}/`,
     inLanguage: ['zh-HK', 'zh-CN', 'en'],
     publisher: { '@id': `${siteOrigin}/#organization` },
@@ -128,7 +128,7 @@ const schemaGraph: Record<string, unknown>[] = [
   {
     '@type': 'Organization',
     '@id': `${siteOrigin}/#organization`,
-    name: 'JC 財策室 | JC Invest Talks',
+    name: 'JC iTalks',
     url: `${siteOrigin}/`,
     logo: {
       '@type': 'ImageObject',
@@ -301,7 +301,7 @@ const jsonLdString = JSON.stringify({
           <a href={homeHref} class="flex items-center gap-3 group shrink-0">
             <img
               src="/jacky-portrait.jpg?v=2"
-              alt="JC Invest Talks — Jacky Chan"
+              alt="JC iTalks — Jacky Chan"
               class="w-10 h-10 rounded-full object-cover object-center border-2 border-gold-500/80 shadow-sm shrink-0"
               loading="eager"
             />

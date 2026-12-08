@@ -1,6 +1,6 @@
-# 任務：將已通過審核的 JC Invest Talks 盤前速覽翻譯為指定語言版本 (`zh-cn` 或 `en`)
+# 任務：將已通過審核的 JC iTalks 盤前速覽翻譯為指定語言版本 (`zh-cn` 或 `en`)
 
-你正在為 **JC Invest Talks（陳紀俊 Jacky Chan）** 將一篇已經通過數據精確性、SFC 合規與風格三重審核的香港繁體中文 (`zh-hk`) 盤前速覽 (Pre-Market Daily Watchlist)，高保真地翻譯並在地化為目標語言 (`zh-cn` 或 `en`)。
+你正在為 **JC iTalks（陳紀俊 Jacky Chan）** 將一篇已經通過數據精確性、SFC 合規與風格三重審核的香港繁體中文 (`zh-hk`) 盤前速覽 (Pre-Market Daily Watchlist)，高保真地翻譯並在地化為目標語言 (`zh-cn` 或 `en`)。
 
 ## 目標語言風格要求
 - **當 `target_lang == "zh-cn"`（简体中文 — 内地高净值与实业企业主语境）**：

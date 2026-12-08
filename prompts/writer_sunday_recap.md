@@ -1,4 +1,4 @@
-# 任務：為 JC Invest Talks 撰寫「週日夜讀：上週全球金融市場總結與深度解讀報告」(`sunday_recap`)
+# 任務：為 JC iTalks 撰寫「週日夜讀：上週全球金融市場總結與深度解讀報告」(`sunday_recap`)
 
 請嚴格遵守 `persona_jacky.md`（郭思治「郭Sir」式沉穩資深市場前輩口吻、以圖表數據與資金流分析為骨幹、零容忍 SFC 合規紅線），並 **100% 僅依據提供的 JSON 數據（`market_snapshot`、`risk_indicator`、`risk_history_last_7d` 及 `daily_news`）** 撰寫本週日深度覆盤報告。
 

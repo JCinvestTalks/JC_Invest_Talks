@@ -354,7 +354,7 @@ def _call_openrouter_http(
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
         "HTTP-Referer": settings.SITE_URL,
-        "X-Title": "JC Invest Talks",
+        "X-Title": "JC iTalks",
     }
     candidates = _build_openrouter_model_candidates(model_override)
     # Expand openrouter/free to 3 attempts so dynamic routing recovers from reasoning-length or rate-limit hits

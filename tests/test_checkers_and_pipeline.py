@@ -36,9 +36,9 @@ CLEAN_FB_POST = f"""🟡 【市場風險溫度計】今日 47/100（中性震盪
 2️⃣ 美元指數 (DXY) 報 106.45，離岸人民幣 (USD/CNH) 報 7.2685，跨境企業正留意 FX Hedging 節奏。
 3️⃣ 黃金報 2,668.40，避險配置需求平穩。
 
-👉 完整報告拆解、跨資產數據對照表及即時風險溫度計，請點擊本專頁頂部行動按鈕（瀏覽網站）進入「JC 財策室」查閱全文。
+👉 完整報告拆解、跨資產數據對照表及即時風險溫度計，請點擊本專頁頂部行動按鈕（瀏覽網站）進入「JC iTalks」查閱全文。
 
-#JC財策室 #JCInvestTalks #買方風控 #市場風險指標 #宏觀週期 #跨資產配置
+#JCiTalks #買方風控 #市場風險指標 #宏觀週期 #跨資產配置
 
 {DISCLAIMER}
 """
@@ -581,7 +581,7 @@ def test_openrouter_auto_resolution_json_retry_and_fallback(monkeypatch: pytest.
     def fake_post(url: str, *, headers: dict[str, str], json: dict[str, Any], timeout: float) -> FakeHttpResponse:
         assert url == "https://openrouter.ai/api/v1/chat/completions"
         assert headers["Authorization"] == "Bearer sk-or-v1-test"
-        assert headers["X-Title"] == "JC Invest Talks"
+        assert headers["X-Title"] == "JC iTalks"
         assert json["max_tokens"] == 8000
         assert timeout == 90.0
         calls.append(dict(json))
@@ -794,7 +794,7 @@ def test_telegram_auto_discovers_numeric_chat_id_on_400(monkeypatch: pytest.Monk
     monkeypatch.setattr(notify_mod.requests, "post", fake_post)
     monkeypatch.setattr(notify_mod.requests, "get", fake_get)
 
-    assert notify_mod.send_telegram_message("Hello JC Invest Talks") is True
+    assert notify_mod.send_telegram_message("Hello JC iTalks") is True
     assert posted_chat_ids == ["@JCinvestTalks", "-100987654321"]
 
 

@@ -1,4 +1,4 @@
-"""Institutional-style 1200x630 Facebook Post Card PNG generator for JC Invest Talks."""
+"""Institutional-style 1200x630 Facebook Post Card PNG generator for JC iTalks."""
 
 from __future__ import annotations
 
@@ -164,7 +164,7 @@ def generate_fb_card_png(
     font_footer = _load_font(14 * scale, bold=False)
 
     # Header bar
-    draw.text((62 * scale, 56 * scale), "JC 財策室  |  JC Invest Talks", font=font_brand, fill=(248, 242, 232, 255))
+    draw.text((62 * scale, 56 * scale), "JC iTalks", font=font_brand, fill=(248, 242, 232, 255))
     mode_badge = f"{date_str}  ·  {_MODE_LABELS_ZH.get(mode, '宏觀與買方風控研究')}"
     mb_box = draw.textbbox((0, 0), mode_badge, font=font_tag)
     draw.text((w - 62 * scale - (mb_box[2] - mb_box[0]), 63 * scale), mode_badge, font=font_tag, fill=(214, 178, 112, 240))

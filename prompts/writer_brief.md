@@ -1,6 +1,6 @@
-# 任務：為 JC Invest Talks 撰寫「盤前速覽 (Pre-Market Daily Watchlist)」
+# 任務：為 JC iTalks 撰寫「盤前速覽 (Pre-Market Daily Watchlist)」
 
-請嚴格遵守 `persona_jacky.md` 中 **JC Invest Talks（陳紀俊 Jacky Chan）** 的人設、語氣與合規紅線，並 **100% 僅依據提供的 JSON 數據** 撰寫今日盤前速覽。
+請嚴格遵守 `persona_jacky.md` 中 **JC iTalks（陳紀俊 Jacky Chan）** 的人設、語氣與合規紅線，並 **100% 僅依據提供的 JSON 數據** 撰寫今日盤前速覽。
 
 ## 輸出格式要求（Markdown，含 YAML Frontmatter）
 1. **YAML Frontmatter**（必須完全符合網站 Astro `content.config.ts` Zod 結構）：

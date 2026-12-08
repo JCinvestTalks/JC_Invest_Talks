@@ -11,7 +11,7 @@ summary: "A 20-year buy-side investor breaks down the Yahoo Finance volatility a
 
 Whether operating an industrial enterprise or overseeing a multi-asset buy-side portfolio, the most costly mistake is rarely misreading a single headline—it is allowing short-term market noise to dictate structural decisions. Risk often builds quietly during periods of euphoria, while long-term margins of safety frequently emerge during liquidity-driven sell-offs.
 
-To turn abstract market sentiment into a repeatable, auditable daily discipline, **JC Invest Talks** aggregates cross-asset price volatility and macro liquidity metrics into a single **0–100 Daily Market Risk Indicator**. This methodology guide explains the buy-side logic behind the score.
+To turn abstract market sentiment into a repeatable, auditable daily discipline, **JC iTalks** aggregates cross-asset price volatility and macro liquidity metrics into a single **0–100 Daily Market Risk Indicator**. This methodology guide explains the buy-side logic behind the score.
 
 ## Why Can't Headline Equity Indices Like the HSI or S&P 500 Capture Systemic Risk Alone?
 
@@ -65,6 +65,6 @@ No. The JC Market Risk Indicator measures macro liquidity and cross-asset system
 
 ---
 
-**About the Author**: Jacky Chan (陳紀俊) is the founder of JC Invest Talks, Associate Director at a Hong Kong-listed group's family office, an SFC-licensed professional (CE No.: BXR415), and a Finance graduate of Boston University (Questrom School of Business) with 20+ years of financial market experience. This platform is operated strictly in a personal capacity and is not affiliated with any licensed corporation or employer.
+**About the Author**: Jacky Chan (陳紀俊) is the founder of JC iTalks, Associate Director at a Hong Kong-listed group's family office, an SFC-licensed professional (CE No.: BXR415), and a Finance graduate of Boston University (Questrom School of Business) with 20+ years of financial market experience. This platform is operated strictly in a personal capacity and is not affiliated with any licensed corporation or employer.
 
 Disclaimer: The information on this website is provided for general reference and market education purposes only. It does not constitute legal, tax, or investment advice, nor does it constitute an invitation, offer, recommendation, or solicitation to any person to acquire, purchase, or subscribe for any securities mentioned herein. Past performance is not indicative of future results. Please consult an independent licensed professional advisor before making any investment or financial decisions.

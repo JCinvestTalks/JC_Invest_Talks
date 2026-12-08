@@ -221,10 +221,10 @@ export interface SiteCopy {
 
 export const COPY: Record<Lang, SiteCopy> = {
   'zh-hk': {
-    brandName: 'JC Invest Talks',
+    brandName: 'JC iTalks',
     brandTagline: '宏觀趨勢 ｜ 資本結構 ｜ 週期佈局 ｜ 買方風控',
     defaultDescription:
-      'JC Invest Talks — 宏觀趨勢、資本結構、週期佈局與買方風控的個人財經知識平台與每日市場風險溫度計。',
+      'JC iTalks — 宏觀趨勢、資本結構、週期佈局與買方風控的個人財經知識平台與每日市場風險溫度計。',
     nav: {
       home: '首頁',
       riskGauge: '風險溫度計',
@@ -368,11 +368,11 @@ export const COPY: Record<Lang, SiteCopy> = {
       linkAbout: '關於創辦人與指標方法論',
       linkPrivacy: '《個人資料收集聲明》',
       contactLine: '獨立財經知識與宏觀研究筆記｜聯絡電郵：',
-      copyright: 'JC Invest Talks',
+      copyright: 'JC iTalks',
       dataSource: '數據來源：公開市場數據 (Yahoo Finance / FRED)，僅供教育及研究參考。',
     },
     personalBoundary:
-      'JC Invest Talks 本網站由陳紀俊（Jacky Chan，證監會中央編號: BXR415）以個人名義營運的財經知識與宏觀研究分享平台，專注探討宏觀流動性、資本結構、利率週期與買方風險管理。本平台所有內容純屬個人市場觀察及一般財經教育用途，與其所屬之任何持牌法團或僱主並無關聯，亦不代表任何機構立場。本平台絕不提供任何個股買賣建議、目標價或金融產品推銷。',
+      'JC iTalks 本網站由陳紀俊（Jacky Chan，證監會中央編號: BXR415）以個人名義營運的財經知識與宏觀研究分享平台，專注探討宏觀流動性、資本結構、利率週期與買方風險管理。本平台所有內容純屬個人市場觀察及一般財經教育用途，與其所屬之任何持牌法團或僱主並無關聯，亦不代表任何機構立場。本平台絕不提供任何個股買賣建議、目標價或金融產品推銷。',
     disclaimer: MANDATORY_DISCLAIMER,
     features: {
       newsFeed: {
@@ -406,8 +406,8 @@ export const COPY: Record<Lang, SiteCopy> = {
         privacyNote: '我們尊重您的私隱，絕不發送垃圾訊息。本資料僅供市場教育及架構參考用途。',
         consentRequiredPrefix: '（必選）本人已閱讀並明白',
         consentLinkLabel: '《個人資料收集聲明》',
-        consentRequiredSuffix: '，同意提供上述電郵地址以接收《JC 財策室：4大核心投資理念 × 8大買方檢視清單》PDF 下載連結。',
-        consentMarketing: '（可選）本人同意接收 JC Invest Talks 日後發出的市場研究筆記及財經教育資訊電郵，並明白可隨時透過電郵內的連結取消訂閱。',
+        consentRequiredSuffix: '，同意提供上述電郵地址以接收《投資理念: 4核、8大 - 買方檢視清單》PDF 下載連結。',
+        consentMarketing: '（可選）本人同意接收 JC iTalks 日後發出的市場研究筆記及財經教育資訊電郵，並明白可隨時透過電郵內的連結取消訂閱。',
         consentRequiredError: '請先勾選同意《個人資料收集聲明》以領取 PDF。',
         invalidEmail: '請輸入有效的電子郵箱地址（例如 name@example.com）。',
         successTitle: '已為您準備好《4大核心 × 8大買方檢視清單》！',
@@ -435,10 +435,10 @@ export const COPY: Record<Lang, SiteCopy> = {
     about: {
       pageTitle: '關於我與風險指標方法論',
       pageDescription:
-        'JC Invest Talks 創辦人陳紀俊 (Jacky Chan)：上市集團家辦聯席董事、證監會持牌專業人士、超過 20 年金融投資經驗，畢業於美國波士頓大學金融學。',
+        'JC iTalks 創辦人陳紀俊 (Jacky Chan)：上市集團家辦聯席董事、證監會持牌專業人士、超過 20 年金融投資經驗，畢業於美國波士頓大學金融學。',
       eyebrow: 'About Me・關於我',
       founderHeading: '陳紀俊 (Jacky Chan)',
-      founderSubheading: 'JC Invest Talks 創辦人',
+      founderSubheading: 'JC iTalks 創辦人',
       credentials: [
         { label: '現任職務', value: '擔任上市集團家辦-聯席董事' },
         { label: '專業資格', value: '持有證監會專業牌照（中央編號: BXR415）' },
@@ -502,14 +502,14 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     privacy: {
       pageTitle: '個人資料收集聲明 (PDPO)',
-      pageDescription: 'JC Invest Talks 依據香港《個人資料（私隱）條例》（第486章）訂立之個人資料收集聲明。',
+      pageDescription: 'JC iTalks 依據香港《個人資料（私隱）條例》（第486章）訂立之個人資料收集聲明。',
       eyebrow: 'Personal Information Collection Statement・香港《個人資料（私隱）條例》（第486章）',
       heading: '《個人資料收集聲明》',
-      subtitle: 'JC Invest Talks 尊重您的個人私隱，並嚴格遵守香港特別行政區《個人資料（私隱）條例》（第486章）（PDPO）。',
+      subtitle: 'JC iTalks 尊重您的個人私隱，並嚴格遵守香港特別行政區《個人資料（私隱）條例》（第486章）（PDPO）。',
       clauses: [
         {
           title: '1. 資料收集目的',
-          body: '當您於本網站自願提交稱呼、電子郵箱地址及關注領域時，有關資料僅用於：(a) 向您發送或提供《JC 財策室：4大核心投資理念 × 8大買方檢視清單》PDF 教育資料；以及 (b) 在您明確勾選額外同意選項的情況下，向您發送 JC Invest Talks 日後發佈的市場研究筆記及一般財經教育資訊。',
+          body: '當您於本網站自願提交稱呼、電子郵箱地址及關注領域時，有關資料僅用於：(a) 向您發送或提供《投資理念: 4核、8大 - 買方檢視清單》PDF 教育資料；以及 (b) 在您明確勾選額外同意選項的情況下，向您發送 JC iTalks 日後發佈的市場研究筆記及一般財經教育資訊。',
         },
         {
           title: '2. 個人資料之使用與保密（絕不轉售或移交第三方機構）',
@@ -528,10 +528,10 @@ export const COPY: Record<Lang, SiteCopy> = {
   },
 
   'zh-cn': {
-    brandName: 'JC Invest Talks',
+    brandName: 'JC iTalks',
     brandTagline: '宏观趋势 ｜ 资本结构 ｜ 周期布局 ｜ 买方风控',
     defaultDescription:
-      'JC Invest Talks — 宏观趋势、资本结构、周期布局与买方风控的个人财经知识平台与每日市场风险温度计。',
+      'JC iTalks — 宏观趋势、资本结构、周期布局与买方风控的个人财经知识平台与每日市场风险温度计。',
     nav: {
       home: '首页',
       riskGauge: '风险温度计',
@@ -675,11 +675,11 @@ export const COPY: Record<Lang, SiteCopy> = {
       linkAbout: '关于创始人与指标方法论',
       linkPrivacy: '《个人资料收集声明》',
       contactLine: '独立财经知识与宏观研究笔记｜联系邮箱：',
-      copyright: 'JC Invest Talks',
+      copyright: 'JC iTalks',
       dataSource: '数据来源：公开市场数据 (Yahoo Finance / FRED)，仅供教育及研究参考。',
     },
     personalBoundary:
-      'JC Invest Talks 本网站由陈纪俊（Jacky Chan，证监会中央编号: BXR415）以个人名义运营的财经知识与宏观研究分享平台，专注探讨宏观流动性、资本结构、利率周期与买方风险管理。本平台所有内容纯属个人市场观察及一般财经教育用途，与其所属之任何持牌法团或雇主并无关联，亦不代表任何机构立场。本平台绝不提供任何个股买卖建议、目标价或金融产品推销。',
+      'JC iTalks 本网站由陈纪俊（Jacky Chan，证监会中央编号: BXR415）以个人名义运营的财经知识与宏观研究分享平台，专注探讨宏观流动性、资本结构、利率周期与买方风险管理。本平台所有内容纯属个人市场观察及一般财经教育用途，与其所属之任何持牌法团或雇主并无关联，亦不代表任何机构立场。本平台绝不提供任何个股买卖建议、目标价或金融产品推销。',
     disclaimer:
       '免责声明：本网站上之资讯仅供一般参考及市场教育用途。其并不构成任何法律、税务或投资意见，亦不构成对任何人士发出进行当中所述之任何证券购入、购买或认购之邀请、要约、建议或招揽。过往表现并非未来业绩之指标，作出任何投资或财务决定前，请咨询独立持牌专业顾问。',
     features: {
@@ -714,8 +714,8 @@ export const COPY: Record<Lang, SiteCopy> = {
         privacyNote: '我们尊重您的隐私，绝不发送垃圾信息。本资料仅供市场教育及架构参考用途。',
         consentRequiredPrefix: '（必选）本人已阅读并明白',
         consentLinkLabel: '《个人资料收集声明》',
-        consentRequiredSuffix: '，同意提供上述电子邮箱地址以接收《JC 财策室：4大核心投资理念 × 8大买方检视清单》PDF 下载链接。',
-        consentMarketing: '（可选）本人同意接收 JC Invest Talks 日后发出的市场研究笔记及财经教育资讯电邮，并明白可随时通过电邮内的链接取消订阅。',
+        consentRequiredSuffix: '，同意提供上述电子邮箱地址以接收《投资理念: 4核、8大 - 买方检视清单》PDF 下载链接。',
+        consentMarketing: '（可选）本人同意接收 JC iTalks 日后发出的市场研究笔记及财经教育资讯电邮，并明白可随时通过电邮内的链接取消订阅。',
         consentRequiredError: '请先勾选同意《个人资料收集声明》以领取 PDF。',
         invalidEmail: '请输入有效的电子邮箱地址（例如 name@example.com）。',
         successTitle: '已为您准备好《4大核心 × 8大买方检视清单》！',
@@ -743,10 +743,10 @@ export const COPY: Record<Lang, SiteCopy> = {
     about: {
       pageTitle: '关于我与风险指标方法论',
       pageDescription:
-        'JC Invest Talks 创始人陈纪俊 (Jacky Chan)：上市集团家办联席董事、证监会持牌专业人士、超过 20 年金融投资经验，毕业于美国波士顿大学金融学。',
+        'JC iTalks 创始人陈纪俊 (Jacky Chan)：上市集团家办联席董事、证监会持牌专业人士、超过 20 年金融投资经验，毕业于美国波士顿大学金融学。',
       eyebrow: 'About Me・关于我',
       founderHeading: '陈纪俊 (Jacky Chan)',
-      founderSubheading: 'JC Invest Talks 创始人',
+      founderSubheading: 'JC iTalks 创始人',
       credentials: [
         { label: '现任职务', value: '担任上市集团家办-联席董事' },
         { label: '专业资格', value: '持有证监会专业牌照（中央编号: BXR415）' },
@@ -810,14 +810,14 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     privacy: {
       pageTitle: '个人资料收集声明 (PDPO)',
-      pageDescription: 'JC Invest Talks 依据香港《个人资料（私隐）条例》（第486章）订立之个人资料收集声明。',
+      pageDescription: 'JC iTalks 依据香港《个人资料（私隐）条例》（第486章）订立之个人资料收集声明。',
       eyebrow: 'Personal Information Collection Statement・香港《个人资料（私隐）条例》（第486章）',
       heading: '《个人资料收集声明》',
-      subtitle: 'JC Invest Talks 尊重您的个人隐私，并严格遵守香港特别行政区《个人资料（私隐）条例》（第486章）（PDPO）。',
+      subtitle: 'JC iTalks 尊重您的个人隐私，并严格遵守香港特别行政区《个人资料（私隐）条例》（第486章）（PDPO）。',
       clauses: [
         {
           title: '1. 资料收集目的',
-          body: '当您于本网站自愿提交称呼、电子邮箱地址及关注领域时，有关资料仅用于：(a) 向您发送或提供《JC 财策室：4大核心投资理念 × 8大买方检视清单》PDF 教育资料；以及 (b) 在您明确勾选额外同意选项的情况下，向您发送 JC Invest Talks 日后发布的市场研究笔记及一般财经教育资讯。',
+          body: '当您于本网站自愿提交称呼、电子邮箱地址及关注领域时，有关资料仅用于：(a) 向您发送或提供《投资理念: 4核、8大 - 买方检视清单》PDF 教育资料；以及 (b) 在您明确勾选额外同意选项的情况下，向您发送 JC iTalks 日后发布的市场研究笔记及一般财经教育资讯。',
         },
         {
           title: '2. 个人资料之使用与保密（绝不转售或移交第三方机构）',
@@ -836,10 +836,10 @@ export const COPY: Record<Lang, SiteCopy> = {
   },
 
   en: {
-    brandName: 'JC Invest Talks',
+    brandName: 'JC iTalks',
     brandTagline: 'Macro Trends | Capital Structure | Cycle Positioning | Buy-Side Risk',
     defaultDescription:
-      'JC Invest Talks — Independent financial knowledge platform and Daily Market Risk Indicator focused on Macro Trends, Capital Structure, Cycle Positioning, and Buy-Side Risk.',
+      'JC iTalks — Independent financial knowledge platform and Daily Market Risk Indicator focused on Macro Trends, Capital Structure, Cycle Positioning, and Buy-Side Risk.',
     nav: {
       home: 'Home',
       riskGauge: 'Risk Gauge',
@@ -984,11 +984,11 @@ export const COPY: Record<Lang, SiteCopy> = {
       linkAbout: 'About & Methodology',
       linkPrivacy: 'Personal Information Collection Statement',
       contactLine: 'Independent Financial Knowledge & Macro Research Notes | Contact: ',
-      copyright: 'JC Invest Talks',
+      copyright: 'JC iTalks',
       dataSource: 'Market Data: Public feeds (Yahoo Finance / FRED), for educational and research purposes only.',
     },
     personalBoundary:
-      'JC Invest Talks is a personal financial knowledge and macro research sharing platform independently operated by Jacky Chan (陳紀俊, SFC Central Entity No.: BXR415) in his personal capacity, focusing on macro liquidity, capital structure, interest-rate cycles, and buy-side risk management. All content on this platform represents personal market observations for general financial education only; it is not affiliated with any licensed corporation or employer and does not represent any institutional view. This platform never provides individual stock buy/sell recommendations, target prices, or financial product promotions.',
+      'JC iTalks is a personal financial knowledge and macro research sharing platform independently operated by Jacky Chan (陳紀俊, SFC Central Entity No.: BXR415) in his personal capacity, focusing on macro liquidity, capital structure, interest-rate cycles, and buy-side risk management. All content on this platform represents personal market observations for general financial education only; it is not affiliated with any licensed corporation or employer and does not represent any institutional view. This platform never provides individual stock buy/sell recommendations, target prices, or financial product promotions.',
     disclaimer:
       'Disclaimer: The information on this website is provided for general reference and market education purposes only. It does not constitute legal, tax, or investment advice, nor does it constitute an invitation, offer, recommendation, or solicitation to any person to acquire, purchase, or subscribe for any securities mentioned herein. Past performance is not indicative of future results. Please consult an independent licensed professional advisor before making any investment or financial decisions.',
     features: {
@@ -1023,8 +1023,8 @@ export const COPY: Record<Lang, SiteCopy> = {
         privacyNote: 'We respect your privacy and never spam. Provided strictly for general educational and structural reference.',
         consentRequiredPrefix: '(Required) I have read and understood the ',
         consentLinkLabel: 'Personal Information Collection Statement',
-        consentRequiredSuffix: ', and consent to providing my email address above to receive the JC Invest Talks: 4 Core Pillars × 8 Buy-Side Investment Checklist PDF download link.',
-        consentMarketing: '(Optional) I consent to receiving future market research notes and financial education emails from JC Invest Talks, and understand I may unsubscribe at any time via the link in any email.',
+        consentRequiredSuffix: ', and consent to providing my email address above to receive the JC iTalks: Investment Philosophy — 4 Cores, 8 Disciplines Buy-Side Checklist PDF download link.',
+        consentMarketing: '(Optional) I consent to receiving future market research notes and financial education emails from JC iTalks, and understand I may unsubscribe at any time via the link in any email.',
         consentRequiredError: 'Please check the required Personal Information Collection Statement consent box to download the PDF.',
         invalidEmail: 'Please enter a valid email address (e.g. name@example.com).',
         successTitle: 'Your Executive Checklist PDF Is Ready!',
@@ -1052,10 +1052,10 @@ export const COPY: Record<Lang, SiteCopy> = {
     about: {
       pageTitle: 'About Me & Risk Methodology',
       pageDescription:
-        'Jacky Chan (陳紀俊), founder of JC Invest Talks: Associate Director at a Listed Group Family Office, SFC Licensed Professional, 20+ years of financial market experience, B.S. in Finance from Boston University.',
+        'Jacky Chan (陳紀俊), founder of JC iTalks: Associate Director at a Listed Group Family Office, SFC Licensed Professional, 20+ years of financial market experience, B.S. in Finance from Boston University.',
       eyebrow: 'About Me',
       founderHeading: 'Jacky Chan (陳紀俊)',
-      founderSubheading: 'Founder, JC Invest Talks',
+      founderSubheading: 'Founder, JC iTalks',
       credentials: [
         { label: 'Role', value: 'Associate Director, Listed Group Family Office' },
         { label: 'Credential', value: 'SFC Licensed Professional (CE No.: BXR415)' },
@@ -1119,14 +1119,14 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     privacy: {
       pageTitle: 'Personal Information Collection Statement (PDPO)',
-      pageDescription: 'Personal Information Collection Statement of JC Invest Talks in accordance with the Hong Kong Personal Data (Privacy) Ordinance (Cap. 486).',
+      pageDescription: 'Personal Information Collection Statement of JC iTalks in accordance with the Hong Kong Personal Data (Privacy) Ordinance (Cap. 486).',
       eyebrow: 'Hong Kong Personal Data (Privacy) Ordinance (Cap. 486)',
       heading: 'Personal Information Collection Statement',
-      subtitle: 'JC Invest Talks respects your privacy and complies strictly with the Personal Data (Privacy) Ordinance (Cap. 486) of the Hong Kong Special Administrative Region.',
+      subtitle: 'JC iTalks respects your privacy and complies strictly with the Personal Data (Privacy) Ordinance (Cap. 486) of the Hong Kong Special Administrative Region.',
       clauses: [
         {
           title: '1. Purpose of Collection',
-          body: 'When you voluntarily submit your name/title, email address, and area of interest on this website, such data is collected solely for: (a) delivering the complimentary JC Invest Talks: 4 Core Pillars × 8 Buy-Side Investment Checklist PDF; and (b) where you explicitly check the separate optional consent box, sending future market research notes and general financial education emails from JC Invest Talks.',
+          body: 'When you voluntarily submit your name/title, email address, and area of interest on this website, such data is collected solely for: (a) delivering the complimentary JC iTalks: Investment Philosophy — 4 Cores, 8 Disciplines Buy-Side Checklist PDF; and (b) where you explicitly check the separate optional consent box, sending future market research notes and general financial education emails from JC iTalks.',
         },
         {
           title: '2. Use & Confidentiality (Zero Sale or Third-Party Transfer)',
