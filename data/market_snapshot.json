@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "run_id": "2026-12-10T2200_HKT",
-  "generated_at_utc": "2026-12-10T14:00:42Z",
-  "generated_at_hkt": "2026-12-10T22:00:42+08:00",
+  "run_id": "2026-12-10T2350_HKT",
+  "generated_at_utc": "2026-12-10T15:50:10Z",
+  "generated_at_hkt": "2026-12-10T23:50:10+08:00",
   "session": "intraday",
   "validation_status": "PASS",
   "cross_asset": [
@@ -13,20 +13,20 @@
       "ticker": "^GSPC",
       "source": "yfinance",
       "asset_class": "equity_us",
-      "as_of_date": "2026-12-09",
-      "latest_close": 7258.07,
-      "prev_close": 7257.08,
-      "week_ago_close": 7401.26,
-      "daily_chg_pct": 0.01,
-      "weekly_chg_pct": -1.93,
+      "as_of_date": "2026-12-10",
+      "latest_close": 7161.79,
+      "prev_close": 7258.07,
+      "week_ago_close": 7405.98,
+      "daily_chg_pct": -1.33,
+      "weekly_chg_pct": -3.3,
       "daily_chg_bps": null,
       "unit": "pts",
       "precision": 2,
       "is_holiday_carry": false,
       "formatted": {
-        "close": "7,258.07",
-        "daily": "+0.01%",
-        "weekly": "-1.93%",
+        "close": "7,161.79",
+        "daily": "-1.33%",
+        "weekly": "-3.30%",
         "daily_bps": null
       }
     },
@@ -37,20 +37,20 @@
       "ticker": "^DJI",
       "source": "yfinance",
       "asset_class": "equity_us",
-      "as_of_date": "2026-12-09",
-      "latest_close": 50735.17,
-      "prev_close": 50738.8,
-      "week_ago_close": 51257.32,
-      "daily_chg_pct": -0.01,
-      "weekly_chg_pct": -1.02,
+      "as_of_date": "2026-12-10",
+      "latest_close": 49812.92,
+      "prev_close": 50735.17,
+      "week_ago_close": 51156.87,
+      "daily_chg_pct": -1.82,
+      "weekly_chg_pct": -2.63,
       "daily_chg_bps": null,
       "unit": "pts",
       "precision": 2,
       "is_holiday_carry": false,
       "formatted": {
-        "close": "50,735.17",
-        "daily": "-0.01%",
-        "weekly": "-1.02%",
+        "close": "49,812.92",
+        "daily": "-1.82%",
+        "weekly": "-2.63%",
         "daily_bps": null
       }
     },
@@ -61,20 +61,20 @@
       "ticker": "^IXIC",
       "source": "yfinance",
       "asset_class": "equity_us",
-      "as_of_date": "2026-12-09",
-      "latest_close": 24063.38,
-      "prev_close": 24026.11,
-      "week_ago_close": 24689.01,
-      "daily_chg_pct": 0.16,
-      "weekly_chg_pct": -2.53,
+      "as_of_date": "2026-12-10",
+      "latest_close": 23788.62,
+      "prev_close": 24063.38,
+      "week_ago_close": 24773.02,
+      "daily_chg_pct": -1.14,
+      "weekly_chg_pct": -3.97,
       "daily_chg_bps": null,
       "unit": "pts",
       "precision": 2,
       "is_holiday_carry": false,
       "formatted": {
-        "close": "24,063.38",
-        "daily": "+0.16%",
-        "weekly": "-2.53%",
+        "close": "23,788.62",
+        "daily": "-1.14%",
+        "weekly": "-3.97%",
         "daily_bps": null
       }
     },
@@ -182,20 +182,20 @@
       "source": "yfinance",
       "asset_class": "bond_yield",
       "as_of_date": "2026-12-10",
-      "latest_close": 4.95,
+      "latest_close": 4.94,
       "prev_close": 4.94,
       "week_ago_close": 5.08,
-      "daily_chg_pct": 0.2,
-      "weekly_chg_pct": -2.54,
-      "daily_chg_bps": 1.0,
+      "daily_chg_pct": 0.04,
+      "weekly_chg_pct": -2.7,
+      "daily_chg_bps": 0.2,
       "unit": "%",
       "precision": 2,
       "is_holiday_carry": false,
       "formatted": {
-        "close": "4.95%",
-        "daily": "+0.20%",
-        "weekly": "-2.54%",
-        "daily_bps": "+1.0 bps"
+        "close": "4.94%",
+        "daily": "+0.04%",
+        "weekly": "-2.70%",
+        "daily_bps": "+0.2 bps"
       }
     },
     {
@@ -206,19 +206,19 @@
       "source": "yfinance",
       "asset_class": "fx",
       "as_of_date": "2026-12-10",
-      "latest_close": 104.98,
+      "latest_close": 105.38,
       "prev_close": 104.65,
       "week_ago_close": 105.04,
-      "daily_chg_pct": 0.32,
-      "weekly_chg_pct": -0.06,
+      "daily_chg_pct": 0.7,
+      "weekly_chg_pct": 0.32,
       "daily_chg_bps": null,
       "unit": "index",
       "precision": 2,
       "is_holiday_carry": false,
       "formatted": {
-        "close": "104.98",
-        "daily": "+0.32%",
-        "weekly": "-0.06%",
+        "close": "105.38",
+        "daily": "+0.70%",
+        "weekly": "+0.32%",
         "daily_bps": null
       }
     },
@@ -230,19 +230,19 @@
       "source": "yfinance_fallback:CNY=X",
       "asset_class": "fx",
       "as_of_date": "2026-12-10",
-      "latest_close": 6.6647,
+      "latest_close": 6.6671,
       "prev_close": 6.6743,
       "week_ago_close": 6.6606,
-      "daily_chg_pct": -0.14,
-      "weekly_chg_pct": 0.06,
+      "daily_chg_pct": -0.11,
+      "weekly_chg_pct": 0.1,
       "daily_chg_bps": null,
       "unit": "rate",
       "precision": 4,
       "is_holiday_carry": false,
       "formatted": {
-        "close": "6.6647",
-        "daily": "-0.14%",
-        "weekly": "+0.06%",
+        "close": "6.6671",
+        "daily": "-0.11%",
+        "weekly": "+0.10%",
         "daily_bps": null
       }
     },
@@ -254,19 +254,19 @@
       "source": "yfinance",
       "asset_class": "commodity",
       "as_of_date": "2026-12-10",
-      "latest_close": 3798.0,
+      "latest_close": 3768.6,
       "prev_close": 3801.8,
       "week_ago_close": 3770.9,
-      "daily_chg_pct": -0.1,
-      "weekly_chg_pct": 0.72,
+      "daily_chg_pct": -0.87,
+      "weekly_chg_pct": -0.06,
       "daily_chg_bps": null,
       "unit": "USD/oz",
       "precision": 2,
       "is_holiday_carry": false,
       "formatted": {
-        "close": "3,798.00",
-        "daily": "-0.10%",
-        "weekly": "+0.72%",
+        "close": "3,768.60",
+        "daily": "-0.87%",
+        "weekly": "-0.06%",
         "daily_bps": null
       }
     },
@@ -278,19 +278,19 @@
       "source": "yfinance",
       "asset_class": "commodity",
       "as_of_date": "2026-12-10",
-      "latest_close": 82.53,
+      "latest_close": 81.85,
       "prev_close": 82.01,
       "week_ago_close": 84.36,
-      "daily_chg_pct": 0.63,
-      "weekly_chg_pct": -2.17,
+      "daily_chg_pct": -0.2,
+      "weekly_chg_pct": -2.98,
       "daily_chg_bps": null,
       "unit": "USD/bbl",
       "precision": 2,
       "is_holiday_carry": false,
       "formatted": {
-        "close": "82.53",
-        "daily": "+0.63%",
-        "weekly": "-2.17%",
+        "close": "81.85",
+        "daily": "-0.20%",
+        "weekly": "-2.98%",
         "daily_bps": null
       }
     },
@@ -302,19 +302,19 @@
       "source": "yfinance",
       "asset_class": "crypto",
       "as_of_date": "2026-12-10",
-      "latest_close": 48172.19,
+      "latest_close": 47465.03,
       "prev_close": 50420.13,
       "week_ago_close": 43018.34,
-      "daily_chg_pct": -4.46,
-      "weekly_chg_pct": 11.98,
+      "daily_chg_pct": -5.86,
+      "weekly_chg_pct": 10.34,
       "daily_chg_bps": null,
       "unit": "USD",
       "precision": 2,
       "is_holiday_carry": false,
       "formatted": {
-        "close": "48,172.19",
-        "daily": "-4.46%",
-        "weekly": "+11.98%",
+        "close": "47,465.03",
+        "daily": "-5.86%",
+        "weekly": "+10.34%",
         "daily_bps": null
       }
     },
@@ -326,19 +326,19 @@
       "source": "yfinance",
       "asset_class": "volatility",
       "as_of_date": "2026-12-10",
-      "latest_close": 21.74,
+      "latest_close": 23.26,
       "prev_close": 20.73,
       "week_ago_close": 18.46,
-      "daily_chg_pct": 4.87,
-      "weekly_chg_pct": 17.77,
+      "daily_chg_pct": 12.2,
+      "weekly_chg_pct": 26.0,
       "daily_chg_bps": null,
       "unit": "index",
       "precision": 2,
       "is_holiday_carry": false,
       "formatted": {
-        "close": "21.74",
-        "daily": "+4.87%",
-        "weekly": "+17.77%",
+        "close": "23.26",
+        "daily": "+12.20%",
+        "weekly": "+26.00%",
         "daily_bps": null
       }
     }
@@ -353,11 +353,11 @@
         "source": "yfinance",
         "source_type": "direct",
         "proxy_note": null,
-        "as_of_date": "2026-12-09",
-        "latest_close": 7258.07,
-        "daily_chg_pct": 0.01,
-        "formatted_close": "7,258.07",
-        "formatted_daily": "+0.01%"
+        "as_of_date": "2026-12-10",
+        "latest_close": 7161.48,
+        "daily_chg_pct": -1.33,
+        "formatted_close": "7,161.48",
+        "formatted_daily": "-1.33%"
       },
       {
         "id": "nasdaq",
@@ -367,11 +367,11 @@
         "source": "yfinance",
         "source_type": "direct",
         "proxy_note": null,
-        "as_of_date": "2026-12-09",
-        "latest_close": 24063.38,
-        "daily_chg_pct": 0.16,
-        "formatted_close": "24,063.38",
-        "formatted_daily": "+0.16%"
+        "as_of_date": "2026-12-10",
+        "latest_close": 23788.62,
+        "daily_chg_pct": -1.14,
+        "formatted_close": "23,788.62",
+        "formatted_daily": "-1.14%"
       },
       {
         "id": "dow",
@@ -381,11 +381,11 @@
         "source": "yfinance",
         "source_type": "direct",
         "proxy_note": null,
-        "as_of_date": "2026-12-09",
-        "latest_close": 50735.17,
-        "daily_chg_pct": -0.01,
-        "formatted_close": "50,735.17",
-        "formatted_daily": "-0.01%"
+        "as_of_date": "2026-12-10",
+        "latest_close": 49812.83,
+        "daily_chg_pct": -1.82,
+        "formatted_close": "49,812.83",
+        "formatted_daily": "-1.82%"
       }
     ],
     "us_futures": [
@@ -398,10 +398,10 @@
         "source_type": "direct",
         "proxy_note": null,
         "as_of_date": "2026-12-10",
-        "latest_close": 7193.0,
-        "daily_chg_pct": -0.98,
-        "formatted_close": "7,193.00",
-        "formatted_daily": "-0.98%"
+        "latest_close": 7162.75,
+        "daily_chg_pct": -1.4,
+        "formatted_close": "7,162.75",
+        "formatted_daily": "-1.40%"
       },
       {
         "id": "nq_f",
@@ -412,10 +412,10 @@
         "source_type": "direct",
         "proxy_note": null,
         "as_of_date": "2026-12-10",
-        "latest_close": 26538.75,
-        "daily_chg_pct": -1.29,
-        "formatted_close": "26,538.75",
-        "formatted_daily": "-1.29%"
+        "latest_close": 26510.25,
+        "daily_chg_pct": -1.39,
+        "formatted_close": "26,510.25",
+        "formatted_daily": "-1.39%"
       },
       {
         "id": "ym_f",
@@ -426,10 +426,10 @@
         "source_type": "direct",
         "proxy_note": null,
         "as_of_date": "2026-12-10",
-        "latest_close": 50131.0,
-        "daily_chg_pct": -1.3,
-        "formatted_close": "50,131.00",
-        "formatted_daily": "-1.30%"
+        "latest_close": 49844.0,
+        "daily_chg_pct": -1.87,
+        "formatted_close": "49,844.00",
+        "formatted_daily": "-1.87%"
       }
     ],
     "china_adr": [
@@ -441,11 +441,11 @@
         "source": "yfinance",
         "source_type": "direct",
         "proxy_note": null,
-        "as_of_date": "2026-12-09",
+        "as_of_date": "2026-12-10",
         "latest_close": 21.82,
-        "daily_chg_pct": -0.09,
+        "daily_chg_pct": 0.0,
         "formatted_close": "21.82",
-        "formatted_daily": "-0.09%"
+        "formatted_daily": "+0.00%"
       },
       {
         "id": "pgj",
@@ -455,11 +455,11 @@
         "source": "yfinance",
         "source_type": "direct",
         "proxy_note": null,
-        "as_of_date": "2026-12-09",
-        "latest_close": 20.65,
-        "daily_chg_pct": 0.73,
-        "formatted_close": "20.65",
-        "formatted_daily": "+0.73%"
+        "as_of_date": "2026-12-10",
+        "latest_close": 20.72,
+        "daily_chg_pct": 0.34,
+        "formatted_close": "20.72",
+        "formatted_daily": "+0.34%"
       }
     ],
     "hk_proxy": [
@@ -471,11 +471,11 @@
         "source": "yfinance",
         "source_type": "proxy",
         "proxy_note": "US-hours liquid ETF proxy for Hong Kong equities; not HKEX night futures",
-        "as_of_date": "2026-12-09",
-        "latest_close": 22.74,
-        "daily_chg_pct": 0.31,
-        "formatted_close": "22.74",
-        "formatted_daily": "+0.31%"
+        "as_of_date": "2026-12-10",
+        "latest_close": 22.2,
+        "daily_chg_pct": -2.37,
+        "formatted_close": "22.20",
+        "formatted_daily": "-2.37%"
       }
     ],
     "usd_cnh": {
@@ -487,10 +487,10 @@
       "source_type": "direct",
       "proxy_note": null,
       "as_of_date": "2026-12-10",
-      "latest_close": 6.6647,
-      "daily_chg_pct": -0.14,
-      "formatted_close": "6.6647",
-      "formatted_daily": "-0.14%"
+      "latest_close": 6.6671,
+      "daily_chg_pct": -0.11,
+      "formatted_close": "6.6671",
+      "formatted_daily": "-0.11%"
     }
   },
   "economic_calendar": {
