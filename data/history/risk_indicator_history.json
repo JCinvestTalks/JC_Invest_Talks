@@ -89,5 +89,44 @@
       "safe_haven": 64.16,
       "equity_trend": 73.92
     }
+  },
+  {
+    "date": "2026-12-09",
+    "composite_score": 62,
+    "zone": "YELLOW",
+    "zone_label_zh": "中性震盪（訊號分化區間）",
+    "pillar_scores": {
+      "volatility": 55.79,
+      "bond_stress": 67.54,
+      "credit_risk": 56.65,
+      "safe_haven": 56.23,
+      "equity_trend": 71.92
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "composite_score": 64,
+    "zone": "YELLOW",
+    "zone_label_zh": "中性震盪（訊號分化區間）",
+    "pillar_scores": {
+      "volatility": 65.03,
+      "bond_stress": 66.98,
+      "credit_risk": 64.05,
+      "safe_haven": 39.16,
+      "equity_trend": 79.08
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "composite_score": 69,
+    "zone": "RED",
+    "zone_label_zh": "波動偏高（高壓力警戒區）",
+    "pillar_scores": {
+      "volatility": 78.08,
+      "bond_stress": 66.79,
+      "credit_risk": 69.47,
+      "safe_haven": 33.44,
+      "equity_trend": 87.02
+    }
   }
 ]
