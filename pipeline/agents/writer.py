@@ -183,7 +183,7 @@ class WriterAgent:
                 ]
             )
 
-        return generate_text(
+        raw = generate_text(
             system_instruction,
             "\n".join(parts),
             temperature=0.2,
@@ -192,7 +192,15 @@ class WriterAgent:
             provider=self.provider,
             client=self._client,
             api_key=self.api_key,
-        )
+        ).strip()
+        if raw.startswith("```"):
+            lines = raw.splitlines()
+            if lines and lines[0].startswith("```"):
+                lines = lines[1:]
+            if lines and lines[-1].strip() == "```":
+                lines = lines[:-1]
+            raw = "\n".join(lines).strip()
+        return raw
 
     def translate_article(
         self,
