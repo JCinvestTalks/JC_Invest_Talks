@@ -115,5 +115,18 @@
       "safe_haven": 39.16,
       "equity_trend": 79.08
     }
+  },
+  {
+    "date": "2026-12-11",
+    "composite_score": 69,
+    "zone": "RED",
+    "zone_label_zh": "波動偏高（高壓力警戒區）",
+    "pillar_scores": {
+      "volatility": 78.08,
+      "bond_stress": 66.79,
+      "credit_risk": 69.47,
+      "safe_haven": 33.44,
+      "equity_trend": 87.02
+    }
   }
 ]

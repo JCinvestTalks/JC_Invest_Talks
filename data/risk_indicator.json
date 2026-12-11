@@ -1,97 +1,97 @@
 {
   "schema_version": "1.0",
-  "run_id": "2026-12-10T2350_HKT",
-  "generated_at_utc": "2026-12-10T15:50:10Z",
-  "generated_at_hkt": "2026-12-10T23:50:10+08:00",
+  "run_id": "2026-12-11T0840_HKT",
+  "generated_at_utc": "2026-12-11T00:40:39Z",
+  "generated_at_hkt": "2026-12-11T08:40:39+08:00",
   "validation_status": "PASS",
-  "composite_score": 64,
-  "composite_score_raw": 64.15,
-  "prev_score": 60,
-  "score_delta_1d": 4,
-  "zone": "YELLOW",
-  "zone_label_zh": "中性震盪（訊號分化區間）",
-  "color_hex": "#D97706",
-  "defense_tip_zh": "買方研究視角：跨資產訊號分化與區間震盪期間，機構買方一般較著重檢視倉位槓桿水平及匯率、利率對沖紀律。",
+  "composite_score": 69,
+  "composite_score_raw": 69.19,
+  "prev_score": 64,
+  "score_delta_1d": 5,
+  "zone": "RED",
+  "zone_label_zh": "波動偏高（高壓力警戒區）",
+  "color_hex": "#DC2626",
+  "defense_tip_zh": "買方研究視角：VIX 與信用利差同步走闊，市場進入高壓力區間；在買方資產管理實務中，此階段普遍較關注流動性緩衝與下行保護。",
   "pillars": [
     {
       "id": "volatility",
       "name_zh": "波動率壓力",
       "name_en": "Volatility (VIX)",
       "weight": 0.25,
-      "sub_score": 65.03,
-      "weighted_contribution": 16.26,
+      "sub_score": 78.08,
+      "weighted_contribution": 19.52,
       "as_of_date": "2026-12-10",
       "source": "yfinance:^VIX",
       "metrics": {
-        "vix_level": 23.26,
-        "vix_5d_chg_pct": 26.0
+        "vix_level": 26.23,
+        "vix_5d_chg_pct": 42.09
       },
-      "summary_zh": "VIX 報 23.26（5日變動 +26.00%）"
+      "summary_zh": "VIX 報 26.23（5日變動 +42.09%）"
     },
     {
       "id": "bond_stress",
       "name_zh": "債市壓力",
       "name_en": "Bond Market Stress",
       "weight": 0.2,
-      "sub_score": 66.98,
-      "weighted_contribution": 13.4,
+      "sub_score": 66.79,
+      "weighted_contribution": 13.36,
       "as_of_date": "2026-12-10",
       "source": "yfinance:^TNX(spread_fallback_0)",
       "metrics": {
-        "us10y_yield_pct": 4.94,
-        "us10y_5d_chg_bps": -13.7,
+        "us10y_yield_pct": 4.93,
+        "us10y_5d_chg_bps": -14.7,
         "spread_10y2y_pct": 0.0
       },
-      "summary_zh": "美債10年息報 4.94%，10Y-2Y利差 +0.00%"
+      "summary_zh": "美債10年息報 4.93%，10Y-2Y利差 +0.00%"
     },
     {
       "id": "credit_risk",
       "name_zh": "信用風險",
       "name_en": "Credit Risk (HYG/LQD)",
       "weight": 0.2,
-      "sub_score": 64.05,
-      "weighted_contribution": 12.81,
+      "sub_score": 69.47,
+      "weighted_contribution": 13.89,
       "as_of_date": "2026-12-10",
       "source": "yfinance:HYG/LQD",
       "metrics": {
-        "hyg_lqd_ratio": 0.7344,
-        "hyg_lqd_5d_chg_pct": -0.93,
-        "hyg_lqd_20d_chg_pct": -1.29
+        "hyg_lqd_ratio": 0.732,
+        "hyg_lqd_5d_chg_pct": -1.25,
+        "hyg_lqd_20d_chg_pct": -1.61
       },
-      "summary_zh": "HYG/LQD 比率5日變動 -0.93%，20日變動 -1.29%"
+      "summary_zh": "HYG/LQD 比率5日變動 -1.25%，20日變動 -1.61%"
     },
     {
       "id": "safe_haven",
       "name_zh": "避險資金流",
       "name_en": "Safe-Haven Flows (DXY & Gold)",
       "weight": 0.15,
-      "sub_score": 39.16,
-      "weighted_contribution": 5.87,
+      "sub_score": 33.44,
+      "weighted_contribution": 5.02,
       "as_of_date": "2026-12-10",
       "source": "yfinance:DX-Y.NYB+GC=F",
       "metrics": {
-        "dxy_5d_chg_pct": 0.32,
-        "gold_5d_chg_pct": -0.06
+        "dxy_5d_chg_pct": 0.63,
+        "gold_5d_chg_pct": -2.43
       },
-      "summary_zh": "DXY 5日 +0.32%，黃金5日 -0.06%"
+      "summary_zh": "DXY 5日 +0.63%，黃金5日 -2.43%"
     },
     {
       "id": "equity_trend",
       "name_zh": "股市趨勢",
       "name_en": "Equity Trend (S&P 500 MA50/200)",
       "weight": 0.2,
-      "sub_score": 79.08,
-      "weighted_contribution": 15.82,
+      "sub_score": 87.02,
+      "weighted_contribution": 17.4,
       "as_of_date": "2026-12-10",
       "source": "yfinance:^GSPC",
       "metrics": {
-        "sp500_close": 7161.79,
-        "ma50": 7523.99,
-        "ma200": 7373.84,
-        "dev_vs_ma50_pct": -4.81,
-        "dev_vs_ma200_pct": -2.88
+        "sp500_close": 7046.57,
+        "ma50": 7521.68,
+        "ma200": 7373.26,
+        "dev_vs_ma50_pct": -6.32,
+        "dev_vs_ma200_pct": -4.43
       },
-      "summary_zh": "標普500較50天線 -4.81%，較200天線 -2.88%"
+      "summary_zh": "標普500較50天線 -6.32%，較200天線 -4.43%"
     }
   ]
 }
