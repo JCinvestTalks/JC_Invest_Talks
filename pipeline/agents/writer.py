@@ -200,6 +200,8 @@ class WriterAgent:
             if lines and lines[-1].strip() == "```":
                 lines = lines[:-1]
             raw = "\n".join(lines).strip()
+        if raw.startswith("title:") and "\n---" in raw:
+            raw = f"---\n{raw}"
         return raw
 
     def translate_article(
