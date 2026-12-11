@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "run_id": "2026-12-11T0840_HKT",
-  "generated_at_utc": "2026-12-11T00:40:39Z",
-  "generated_at_hkt": "2026-12-11T08:40:39+08:00",
+  "run_id": "2026-12-11T1402_HKT",
+  "generated_at_utc": "2026-12-11T06:02:37Z",
+  "generated_at_hkt": "2026-12-11T14:02:37+08:00",
   "validation_status": "PASS",
   "composite_score": 69,
-  "composite_score_raw": 69.19,
-  "prev_score": 64,
-  "score_delta_1d": 5,
+  "composite_score_raw": 69.05,
+  "prev_score": 69,
+  "score_delta_1d": 0,
   "zone": "RED",
   "zone_label_zh": "波動偏高（高壓力警戒區）",
   "color_hex": "#DC2626",
@@ -65,15 +65,15 @@
       "name_zh": "避險資金流",
       "name_en": "Safe-Haven Flows (DXY & Gold)",
       "weight": 0.15,
-      "sub_score": 33.44,
-      "weighted_contribution": 5.02,
-      "as_of_date": "2026-12-10",
+      "sub_score": 32.51,
+      "weighted_contribution": 4.88,
+      "as_of_date": "2026-12-11",
       "source": "yfinance:DX-Y.NYB+GC=F",
       "metrics": {
-        "dxy_5d_chg_pct": 0.63,
-        "gold_5d_chg_pct": -2.43
+        "dxy_5d_chg_pct": 0.67,
+        "gold_5d_chg_pct": -2.8
       },
-      "summary_zh": "DXY 5日 +0.63%，黃金5日 -2.43%"
+      "summary_zh": "DXY 5日 +0.67%，黃金5日 -2.80%"
     },
     {
       "id": "equity_trend",
