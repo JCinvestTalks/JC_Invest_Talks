@@ -135,10 +135,10 @@
     "zone": "YELLOW",
     "zone_label_zh": "中性震盪（訊號分化區間）",
     "pillar_scores": {
-      "volatility": 56.1,
+      "volatility": 55.16,
       "bond_stress": 65.93,
       "credit_risk": 68.04,
-      "safe_haven": 39.57,
+      "safe_haven": 38.84,
       "equity_trend": 85.5
     }
   }
