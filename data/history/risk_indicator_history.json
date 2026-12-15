@@ -148,10 +148,10 @@
     "zone": "RED",
     "zone_label_zh": "波動偏高（高壓力警戒區）",
     "pillar_scores": {
-      "volatility": 58.12,
-      "bond_stress": 65.48,
+      "volatility": 57.72,
+      "bond_stress": 65.63,
       "credit_risk": 71.38,
-      "safe_haven": 41.35,
+      "safe_haven": 40.49,
       "equity_trend": 89.66
     }
   }
