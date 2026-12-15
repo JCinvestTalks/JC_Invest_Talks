@@ -631,7 +631,7 @@ def validate_stage_b(
             entity = _infer_entity(prefix, gt["aliases"])
             if entity and entity in gt["asset_pools"]:
                 pool_pct = gt["asset_pools"][entity]["pct"]
-                if pool_pct and (val not in pool_pct) and (sign != "" or mag not in pool_pct):
+                if pool_pct and (val not in pool_pct) and (sign != "" or (mag not in pool_pct and -mag not in pool_pct)):
                     errors.append(
                         f"Line {line_no}: Percentage '{m.group(0)}' does not match asset '{entity}' "
                         f"expected values {sorted(pool_pct)} | excerpt: '{excerpt}'"
