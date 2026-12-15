@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import re
 from typing import Any, Literal
 
 from pipeline import settings
+from pipeline.checkers.compliance_checker import get_expected_disclaimer
 from pipeline.llm_client import generate_text
 
 ContentType = Literal[
@@ -25,6 +27,32 @@ PROMPT_MAP: dict[ContentType, str] = {
     "global_news_brief": "writer_global_news.md",
     "sunday_recap": "writer_sunday_recap.md",
 }
+
+
+def _clean_and_ensure_disclaimer(raw: str, lang: str = "zh-hk") -> str:
+    """Strip accidental code fences, fix missing opening YAML fence, and guarantee exact verbatim SFC disclaimer."""
+    text = raw.strip()
+    if text.startswith("```"):
+        lines = text.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        text = "\n".join(lines).strip()
+    if text.startswith("title:") and "\n---" in text:
+        text = f"---\n{text}"
+
+    disclaimer = get_expected_disclaimer(lang)
+    if disclaimer not in text:
+        # Remove any partially truncated or slightly altered trailing disclaimer line
+        text = re.sub(
+            r"\n+(?:---\s*\n+)?(?:免[責责][聲声]明|Disclaimer)\s*[：:].*$",
+            "",
+            text,
+            flags=re.DOTALL,
+        ).rstrip()
+        text = f"{text}\n\n{disclaimer}"
+    return text
 
 
 class WriterAgent:
@@ -130,7 +158,7 @@ class WriterAgent:
             revision_feedback=revision_feedback,
             previous_draft=previous_draft,
         )
-        return generate_text(
+        raw = generate_text(
             system_instruction,
             user_prompt,
             temperature=0.35,
@@ -140,6 +168,7 @@ class WriterAgent:
             client=self._client,
             api_key=self.api_key,
         )
+        return _clean_and_ensure_disclaimer(raw, lang="zh-hk")
 
     def _translate_markdown(
         self,
@@ -192,17 +221,8 @@ class WriterAgent:
             provider=self.provider,
             client=self._client,
             api_key=self.api_key,
-        ).strip()
-        if raw.startswith("```"):
-            lines = raw.splitlines()
-            if lines and lines[0].startswith("```"):
-                lines = lines[1:]
-            if lines and lines[-1].strip() == "```":
-                lines = lines[:-1]
-            raw = "\n".join(lines).strip()
-        if raw.startswith("title:") and "\n---" in raw:
-            raw = f"---\n{raw}"
-        return raw
+        )
+        return _clean_and_ensure_disclaimer(raw, lang=target_lang)
 
     def translate_article(
         self,
