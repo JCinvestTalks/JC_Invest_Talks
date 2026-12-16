@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "run_id": "2026-12-16T0836_HKT",
-  "generated_at_utc": "2026-12-16T00:36:29Z",
-  "generated_at_hkt": "2026-12-16T08:36:29+08:00",
+  "run_id": "2026-12-16T1303_HKT",
+  "generated_at_utc": "2026-12-16T05:03:51Z",
+  "generated_at_hkt": "2026-12-16T13:03:51+08:00",
   "validation_status": "PASS",
   "composite_score": 68,
-  "composite_score_raw": 68.49,
-  "prev_score": 67,
-  "score_delta_1d": 1,
+  "composite_score_raw": 68.23,
+  "prev_score": 68,
+  "score_delta_1d": 0,
   "zone": "RED",
   "zone_label_zh": "波動偏高（高壓力警戒區）",
   "color_hex": "#DC2626",
@@ -49,49 +49,49 @@
       "name_zh": "信用風險",
       "name_en": "Credit Risk (HYG/LQD)",
       "weight": 0.2,
-      "sub_score": 71.44,
-      "weighted_contribution": 14.29,
-      "as_of_date": "2026-12-15",
+      "sub_score": 71.38,
+      "weighted_contribution": 14.28,
+      "as_of_date": "2026-12-14",
       "source": "yfinance:HYG/LQD",
       "metrics": {
-        "hyg_lqd_ratio": 0.731,
-        "hyg_lqd_5d_chg_pct": -0.99,
-        "hyg_lqd_20d_chg_pct": -2.07
+        "hyg_lqd_ratio": 0.7317,
+        "hyg_lqd_5d_chg_pct": -0.84,
+        "hyg_lqd_20d_chg_pct": -2.22
       },
-      "summary_zh": "HYG/LQD 比率5日變動 -0.99%，20日變動 -2.07%"
+      "summary_zh": "HYG/LQD 比率5日變動 -0.84%，20日變動 -2.22%"
     },
     {
       "id": "safe_haven",
       "name_zh": "避險資金流",
       "name_en": "Safe-Haven Flows (DXY & Gold)",
       "weight": 0.15,
-      "sub_score": 38.51,
-      "weighted_contribution": 5.78,
+      "sub_score": 43.02,
+      "weighted_contribution": 6.45,
       "as_of_date": "2026-12-15",
       "source": "yfinance:DX-Y.NYB+GC=F",
       "metrics": {
-        "dxy_5d_chg_pct": 1.02,
-        "gold_5d_chg_pct": -2.18
+        "dxy_5d_chg_pct": 1.22,
+        "gold_5d_chg_pct": -1.55
       },
-      "summary_zh": "DXY 5日 +1.02%，黃金5日 -2.18%"
+      "summary_zh": "DXY 5日 +1.22%，黃金5日 -1.55%"
     },
     {
       "id": "equity_trend",
       "name_zh": "股市趨勢",
       "name_en": "Equity Trend (S&P 500 MA50/200)",
       "weight": 0.2,
-      "sub_score": 94.26,
-      "weighted_contribution": 18.85,
-      "as_of_date": "2026-12-15",
+      "sub_score": 89.66,
+      "weighted_contribution": 17.93,
+      "as_of_date": "2026-12-14",
       "source": "yfinance:^GSPC",
       "metrics": {
-        "sp500_close": 6893.46,
-        "ma50": 7477.3,
-        "ma200": 7374.64,
-        "dev_vs_ma50_pct": -7.81,
-        "dev_vs_ma200_pct": -6.52
+        "sp500_close": 6984.58,
+        "ma50": 7494.91,
+        "ma200": 7374.58,
+        "dev_vs_ma50_pct": -6.81,
+        "dev_vs_ma200_pct": -5.29
       },
-      "summary_zh": "標普500較50天線 -7.81%，較200天線 -6.52%"
+      "summary_zh": "標普500較50天線 -6.81%，較200天線 -5.29%"
     }
   ]
 }
