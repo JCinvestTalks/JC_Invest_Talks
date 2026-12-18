@@ -187,11 +187,11 @@
     "zone": "YELLOW",
     "zone_label_zh": "中性震盪（訊號分化區間）",
     "pillar_scores": {
-      "volatility": 38.93,
-      "bond_stress": 68.98,
-      "credit_risk": 46.58,
-      "safe_haven": 35.53,
-      "equity_trend": 73.92
+      "volatility": 35.87,
+      "bond_stress": 71.35,
+      "credit_risk": 48.89,
+      "safe_haven": 35.27,
+      "equity_trend": 71.38
     }
   }
 ]
