@@ -5,6 +5,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from pathlib import Path
@@ -143,6 +144,23 @@ def generate_editorial_image(image_prompt: str, out_path: Path) -> bool:
                 return True
         except Exception as exc:
             print(f"OpenAI image fallback failed: {exc}")
+
+    # 3. Guaranteed zero-key fallback via Pollinations.ai (Flux)
+    try:
+        encoded = urllib.parse.quote(image_prompt, safe="")
+        pollinations_url = f"https://image.pollinations.ai/prompt/{encoded}?width=1024&height=1024&nologo=true&model=flux"
+        req = urllib.request.Request(
+            pollinations_url,
+            headers={"User-Agent": "Mozilla/5.0"},
+            method="GET",
+        )
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            img_bytes = resp.read()
+            if len(img_bytes) > 5000:
+                out_path.write_bytes(img_bytes)
+                return True
+    except Exception as exc:
+        print(f"Pollinations image fallback failed: {exc}")
 
     return False
 
