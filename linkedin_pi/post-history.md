@@ -10,3 +10,7 @@
 ## 2026-12-18 — IPO Cornerstone Investing: Discipline Over FOMO
 - **EN:** Everyone wants the IPO pop. Fewer ask what happens after the lock-up expires.
 - **ZH:** 所有人都在追逐IPO首日涨幅，却很少有人追问锁定期结束之后会发生什么。
+
+## 2026-12-21 — Tokenized Gold and RWA: Institutional Discipline
+- **EN:** Tokenization is reshaping how institutions access real-world assets, but the investment case still rests on fundamentals.
+- **ZH:** 代币化正在重塑机构获取实物资产的方式，但投资逻辑仍取决于基本面。
