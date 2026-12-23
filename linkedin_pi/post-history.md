@@ -14,3 +14,7 @@
 ## 2026-12-21 — Tokenized Gold and RWA: Institutional Discipline
 - **EN:** Tokenization is reshaping how institutions access real-world assets, but the investment case still rests on fundamentals.
 - **ZH:** 代币化正在重塑机构获取实物资产的方式，但投资逻辑仍取决于基本面。
+
+## 2026-12-23 — AI Inference Costs and Embodied Intelligence
+- **EN:** AI's next act isn't about training bigger models—it's about what happens when inference costs collapse.
+- **ZH:** AI的下一幕不在于训练更大的模型，而在于推理成本崩塌后会发生什么。
