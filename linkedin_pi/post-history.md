@@ -18,3 +18,7 @@
 ## 2026-12-23 — AI Inference Costs and Embodied Intelligence
 - **EN:** AI's next act isn't about training bigger models—it's about what happens when inference costs collapse.
 - **ZH:** AI的下一幕不在于训练更大的模型，而在于推理成本崩塌后会发生什么。
+
+## 2026-12-25 — CIES Portfolio Structuring: Compliance as an Investment Discipline
+- **EN:** The New Capital Investment Entrant Scheme (CIES) is often framed as a HK$30M ticket to residency. In practice, it is a multi-year portfolio construction and compliance exercise.
+- **ZH:** 新资本投资者入境计划（CIES）常被理解为3000万港元的入场券，但本质上，它是一项跨越数年的投资组合构建与合规管理工程。
