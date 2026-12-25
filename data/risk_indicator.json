@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "run_id": "2026-12-24T2253_HKT",
-  "generated_at_utc": "2026-12-24T14:53:11Z",
-  "generated_at_hkt": "2026-12-24T22:53:11+08:00",
+  "run_id": "2026-12-25T0806_HKT",
+  "generated_at_utc": "2026-12-25T00:06:08Z",
+  "generated_at_hkt": "2026-12-25T08:06:08+08:00",
   "validation_status": "PASS",
-  "composite_score": 39,
-  "composite_score_raw": 38.69,
-  "prev_score": 41,
+  "composite_score": 37,
+  "composite_score_raw": 37.37,
+  "prev_score": 39,
   "score_delta_1d": -2,
   "zone": "YELLOW",
   "zone_label_zh": "中性震盪（訊號分化區間）",
@@ -18,28 +18,28 @@
       "name_zh": "波動率壓力",
       "name_en": "Volatility (VIX)",
       "weight": 0.25,
-      "sub_score": 15.09,
-      "weighted_contribution": 3.77,
+      "sub_score": 13.5,
+      "weighted_contribution": 3.38,
       "as_of_date": "2026-12-24",
       "source": "yfinance:^VIX",
       "metrics": {
-        "vix_level": 15.31,
-        "vix_5d_chg_pct": -24.88
+        "vix_level": 14.82,
+        "vix_5d_chg_pct": -27.28
       },
-      "summary_zh": "VIX 報 15.31（5日變動 -24.88%）"
+      "summary_zh": "VIX 報 14.82（5日變動 -27.28%）"
     },
     {
       "id": "bond_stress",
       "name_zh": "債市壓力",
       "name_en": "Bond Market Stress",
       "weight": 0.2,
-      "sub_score": 70.65,
-      "weighted_contribution": 14.13,
+      "sub_score": 70.55,
+      "weighted_contribution": 14.11,
       "as_of_date": "2026-12-24",
       "source": "yfinance:^TNX(spread_fallback_0)",
       "metrics": {
         "us10y_yield_pct": 5.03,
-        "us10y_5d_chg_bps": 5.9,
+        "us10y_5d_chg_bps": 5.7,
         "spread_10y2y_pct": 0.0
       },
       "summary_zh": "美債10年息報 5.03%，10Y-2Y利差 +0.00%"
@@ -49,49 +49,49 @@
       "name_zh": "信用風險",
       "name_en": "Credit Risk (HYG/LQD)",
       "weight": 0.2,
-      "sub_score": 33.09,
-      "weighted_contribution": 6.62,
+      "sub_score": 30.0,
+      "weighted_contribution": 6.0,
       "as_of_date": "2026-12-24",
       "source": "yfinance:HYG/LQD",
       "metrics": {
-        "hyg_lqd_ratio": 0.7399,
-        "hyg_lqd_5d_chg_pct": 0.38,
-        "hyg_lqd_20d_chg_pct": 0.85
+        "hyg_lqd_ratio": 0.7412,
+        "hyg_lqd_5d_chg_pct": 0.54,
+        "hyg_lqd_20d_chg_pct": 1.01
       },
-      "summary_zh": "HYG/LQD 比率5日變動 +0.38%，20日變動 +0.85%"
+      "summary_zh": "HYG/LQD 比率5日變動 +0.54%，20日變動 +1.01%"
     },
     {
       "id": "safe_haven",
       "name_zh": "避險資金流",
       "name_en": "Safe-Haven Flows (DXY & Gold)",
       "weight": 0.15,
-      "sub_score": 27.61,
-      "weighted_contribution": 4.14,
+      "sub_score": 27.31,
+      "weighted_contribution": 4.1,
       "as_of_date": "2026-12-24",
       "source": "yfinance:DX-Y.NYB+GC=F",
       "metrics": {
-        "dxy_5d_chg_pct": 0.04,
+        "dxy_5d_chg_pct": 0.01,
         "gold_5d_chg_pct": -2.35
       },
-      "summary_zh": "DXY 5日 +0.04%，黃金5日 -2.35%"
+      "summary_zh": "DXY 5日 +0.01%，黃金5日 -2.35%"
     },
     {
       "id": "equity_trend",
       "name_zh": "股市趨勢",
       "name_en": "Equity Trend (S&P 500 MA50/200)",
       "weight": 0.2,
-      "sub_score": 50.15,
-      "weighted_contribution": 10.03,
+      "sub_score": 48.93,
+      "weighted_contribution": 9.79,
       "as_of_date": "2026-12-24",
       "source": "yfinance:^GSPC",
       "metrics": {
-        "sp500_close": 7419.75,
-        "ma50": 7405.47,
-        "ma200": 7391.28,
-        "dev_vs_ma50_pct": 0.19,
-        "dev_vs_ma200_pct": 0.39
+        "sp500_close": 7430.93,
+        "ma50": 7405.69,
+        "ma200": 7391.33,
+        "dev_vs_ma50_pct": 0.34,
+        "dev_vs_ma200_pct": 0.54
       },
-      "summary_zh": "標普500較50天線 +0.19%，較200天線 +0.39%"
+      "summary_zh": "標普500較50天線 +0.34%，較200天線 +0.54%"
     }
   ]
 }
