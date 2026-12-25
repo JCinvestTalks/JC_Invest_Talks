@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "run_id": "2026-12-25T1717_HKT",
-  "generated_at_utc": "2026-12-25T09:17:48Z",
-  "generated_at_hkt": "2026-12-25T17:17:48+08:00",
+  "run_id": "2026-12-25T2100_HKT",
+  "generated_at_utc": "2026-12-25T13:00:14Z",
+  "generated_at_hkt": "2026-12-25T21:00:14+08:00",
   "validation_status": "PASS",
   "composite_score": 37,
   "composite_score_raw": 37.36,
