@@ -22,3 +22,7 @@
 ## 2026-12-25 — CIES Portfolio Structuring: Compliance as an Investment Discipline
 - **EN:** The New Capital Investment Entrant Scheme (CIES) is often framed as a HK$30M ticket to residency. In practice, it is a multi-year portfolio construction and compliance exercise.
 - **ZH:** 新资本投资者入境计划（CIES）常被理解为3000万港元的入场券，但本质上，它是一项跨越数年的投资组合构建与合规管理工程。
+
+## 2026-12-28 — Private Equity Secondaries: Liquidity Without Fire Sales
+- **EN:** Private equity secondaries are no longer a niche exit route—they are becoming a core liquidity tool for institutional portfolios.
+- **ZH:** 私募股权二级市场已不再是边缘退出渠道，而正成为机构投资组合的核心流动性工具。
