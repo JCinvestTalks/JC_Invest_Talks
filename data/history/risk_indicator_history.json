@@ -271,5 +271,18 @@
       "safe_haven": 29.12,
       "equity_trend": 52.85
     }
+  },
+  {
+    "date": "2026-12-29",
+    "composite_score": 41,
+    "zone": "YELLOW",
+    "zone_label_zh": "中性震盪（訊號分化區間）",
+    "pillar_scores": {
+      "volatility": 20.74,
+      "bond_stress": 70.7,
+      "credit_risk": 33.6,
+      "safe_haven": 31.31,
+      "equity_trend": 49.91
+    }
   }
 ]
