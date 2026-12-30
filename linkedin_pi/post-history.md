@@ -26,3 +26,7 @@
 ## 2026-12-28 — Private Equity Secondaries: Liquidity Without Fire Sales
 - **EN:** Private equity secondaries are no longer a niche exit route—they are becoming a core liquidity tool for institutional portfolios.
 - **ZH:** 私募股权二级市场已不再是边缘退出渠道，而正成为机构投资组合的核心流动性工具。
+
+## 2026-12-30 — US IG vs EM HY: Credit Selection in Discretionary Portfolios
+- **EN:** In discretionary portfolios, fixed income is often treated as a single bucket. But the choice between US Investment Grade and Emerging Market High Yield is not just about yield.
+- **ZH:** 在自主管理账户中，固定收益常被当作一个整体。但美国投资级与新兴市场高收益之间的选择，不只是收益率高低的问题。
