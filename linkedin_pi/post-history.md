@@ -30,3 +30,7 @@
 ## 2026-12-30 — US IG vs EM HY: Credit Selection in Discretionary Portfolios
 - **EN:** In discretionary portfolios, fixed income is often treated as a single bucket. But the choice between US Investment Grade and Emerging Market High Yield is not just about yield.
 - **ZH:** 在自主管理账户中，固定收益常被当作一个整体。但美国投资级与新兴市场高收益之间的选择，不只是收益率高低的问题。
+
+## 2027-01-01 — Biotech Licensing: The Real Exit Before IPO
+- **EN:** In biotech, the headline exit is rarely the IPO. It is the licensing deal that happens years earlier.
+- **ZH:** 在生物科技领域，最受关注的退出方式很少是IPO，而是数年前就已发生的授权交易。
