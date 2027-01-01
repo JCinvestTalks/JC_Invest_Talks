@@ -1,9 +1,9 @@
 {
   "snapshot": {
     "schema_version": "1.0",
-    "run_id": "2027-01-01T1322_HKT",
-    "generated_at_utc": "2027-01-01T05:22:07Z",
-    "generated_at_hkt": "2027-01-01T13:22:07+08:00",
+    "run_id": "2027-01-01T1723_HKT",
+    "generated_at_utc": "2027-01-01T09:23:30Z",
+    "generated_at_hkt": "2027-01-01T17:23:30+08:00",
     "session": "intraday",
     "validation_status": "PASS",
     "cross_asset": [
@@ -303,19 +303,19 @@
         "source": "yfinance",
         "asset_class": "crypto",
         "as_of_date": "2027-01-01",
-        "latest_close": 49066.76,
-        "prev_close": 49938.2,
-        "week_ago_close": 49297.64,
-        "daily_chg_pct": -1.75,
-        "weekly_chg_pct": -0.47,
+        "latest_close": 49420.49,
+        "prev_close": 49323.19,
+        "week_ago_close": 49236.99,
+        "daily_chg_pct": 0.2,
+        "weekly_chg_pct": 0.37,
         "daily_chg_bps": null,
         "unit": "USD",
         "precision": 2,
         "is_holiday_carry": false,
         "formatted": {
-          "close": "49,066.76",
-          "daily": "-1.75%",
-          "weekly": "-0.47%",
+          "close": "49,420.49",
+          "daily": "+0.20%",
+          "weekly": "+0.37%",
           "daily_bps": null
         }
       },
@@ -501,9 +501,9 @@
   },
   "risk": {
     "schema_version": "1.0",
-    "run_id": "2027-01-01T1322_HKT",
-    "generated_at_utc": "2027-01-01T05:22:07Z",
-    "generated_at_hkt": "2027-01-01T13:22:07+08:00",
+    "run_id": "2027-01-01T1723_HKT",
+    "generated_at_utc": "2027-01-01T09:23:30Z",
+    "generated_at_hkt": "2027-01-01T17:23:30+08:00",
     "validation_status": "PASS",
     "composite_score": 53,
     "composite_score_raw": 52.78,
