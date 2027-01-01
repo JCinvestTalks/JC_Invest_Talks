@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "run_id": "2027-01-01T2251_HKT",
-  "generated_at_utc": "2027-01-01T14:51:43Z",
-  "generated_at_hkt": "2027-01-01T22:51:43+08:00",
+  "run_id": "2027-01-02T0556_HKT",
+  "generated_at_utc": "2027-01-01T21:56:28Z",
+  "generated_at_hkt": "2027-01-02T05:56:28+08:00",
   "session": "intraday",
   "validation_status": "PASS",
   "cross_asset": [
@@ -230,19 +230,19 @@
       "source": "yfinance_fallback:CNY=X",
       "asset_class": "fx",
       "as_of_date": "2027-01-01",
-      "latest_close": 6.665,
+      "latest_close": 6.6543,
       "prev_close": 6.7052,
       "week_ago_close": 6.7052,
-      "daily_chg_pct": -0.6,
-      "weekly_chg_pct": -0.6,
+      "daily_chg_pct": -0.76,
+      "weekly_chg_pct": -0.76,
       "daily_chg_bps": null,
       "unit": "rate",
       "precision": 4,
       "is_holiday_carry": false,
       "formatted": {
-        "close": "6.6650",
-        "daily": "-0.60%",
-        "weekly": "-0.60%",
+        "close": "6.6543",
+        "daily": "-0.76%",
+        "weekly": "-0.76%",
         "daily_bps": null
       }
     },
@@ -302,19 +302,19 @@
       "source": "yfinance",
       "asset_class": "crypto",
       "as_of_date": "2027-01-01",
-      "latest_close": 48889.91,
+      "latest_close": 47683.47,
       "prev_close": 49323.19,
       "week_ago_close": 49236.99,
-      "daily_chg_pct": -0.88,
-      "weekly_chg_pct": -0.7,
+      "daily_chg_pct": -3.32,
+      "weekly_chg_pct": -3.16,
       "daily_chg_bps": null,
       "unit": "USD",
       "precision": 2,
       "is_holiday_carry": false,
       "formatted": {
-        "close": "48,889.91",
-        "daily": "-0.88%",
-        "weekly": "-0.70%",
+        "close": "47,683.47",
+        "daily": "-3.32%",
+        "weekly": "-3.16%",
         "daily_bps": null
       }
     },
@@ -487,10 +487,10 @@
       "source_type": "direct",
       "proxy_note": null,
       "as_of_date": "2027-01-01",
-      "latest_close": 6.665,
-      "daily_chg_pct": -0.6,
-      "formatted_close": "6.6650",
-      "formatted_daily": "-0.60%"
+      "latest_close": 6.6543,
+      "daily_chg_pct": -0.76,
+      "formatted_close": "6.6543",
+      "formatted_daily": "-0.76%"
     }
   },
   "economic_calendar": {
